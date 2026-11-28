@@ -335,7 +335,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
   <p class="draghint">Drag a photo onto another to swap them · <button id="w2reset-c">Reset order</button></p></div>
   <div class="side"><div class="dunplan vchk" id="w2chk-c"></div><div class="dunplan" id="w2plan-c"></div><div class="dunplan"><h4>Ready for Week 3 · Chelmsford</h4><p style="font-size:13.5px;color:#4A423D;margin-bottom:10px">Did not fit this week's 14-post structure, already made, goes into Week 3.</p><div class="w2extra" id="w2extra-c"></div></div></div>
 </div>
-<div class="wrap feedhead" id="week2-dun"><div class="caps">Instagram feed · Great Dunmow · Week 2</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">14 posts, 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">Our weekly structure, white 76 logo: 6 hair (Madison, Gabriella, Nicky + 2 still needed from the girls), 1 makeup look (Kelsey's glowy base), 1 makeup lesson (1:1 collab, Option 5), 1 gift voucher (Option 2), 1 trend reel, 1 tip (wet hair), 1 salon, 1 team, 1 review.</p></div>
+<div class="wrap feedhead" id="week2-dun"><div class="caps">Instagram feed · Great Dunmow · Week 2</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">14 posts, 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">Our weekly structure, white 76 logo: 6 hair (Madison, Gabriella, Nicky + 2 still needed from the girls), 1 makeup look (Kelsey's glowy base), 1 makeup lesson (Kelsey's "Inside our 1:1 lesson" carousel), 1 gift voucher (Option 2), 1 trend reel, 1 tip (wet hair), 1 salon, 1 team, 1 review.</p></div>
 <div class="wrap main">
   <div class="phone">
     <div class="ig-head"><div class="av" style="background:#fff"><img src="../img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><small>SEVENTYSIX | GREAT DUNMOW SALON</small><small>Beauty, cosmetic &amp; personal care</small></div></div>
@@ -504,7 +504,12 @@ To book with Claudia, WhatsApp or text 07432 027611 💕
  ['sleek','photo','Sleek, glossy blonde · Nicky','../img/wk2/d-nickywork.jpg',[],'',`Sleek, glossy blonde by our amazing stylist Nicky ✨
 
 #seventysixsalon #blondehair #glossyhair #dunmowhair #essexhairdresser`,'Check the service name'],
- ['mua5','photo','Makeup 1:1 · Option 5 · collab','../img/makeup/mua-w1-k.jpg',[],'',DRCAP.mua],
+ ['mua5','carousel','Inside our 1:1 Makeup Lesson · Kelsey · collab','../img/wk2/kel-lesson/1.jpg',[2,3,4,5,6,7,8,9,10,11].map(i=>`../img/wk2/kel-lesson/${i}.jpg`),'',`Inside our 1:1 makeup lesson with our amazing makeup artist Kelsey 💄
+Swipe to see how it works ➡️
+
+Collab: @khillbeauty
+
+#seventysixsalon #makeuplesson #makeupartist #dunmowmakeup #essexmakeup`], /* Maria 28 Nov: Kelsey's real Dunmow lesson carousel replaces the Option 5 photo */
  ['shop','photo','76 Dunmow · Salon','../img/wk2/d-shop.jpg',[],'',`Come and see us at 76 Great Dunmow 🌿
 
 WhatsApp or text 07432 027611 to book ✨
@@ -539,7 +544,7 @@ W2C.keep=['crev','after','autumn','trust','gta','cvch','rachartist','nickysanta'
 /* the weekly videos to make (Maria tells Claude each week), listed above the posting plan */
 /* full week, 14 per salon (weekly structure); a '✓' at the start = already made, ticked by default */
 W2C.VID=['Trendy video transformation · Kimmy','✓Trendy video transformation · Emma','✓Trendy video transformation · Nicky · Dear Santa','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Autumn brunette · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','Makeup look · Kelsey','Makeup lesson · 1:1 collab (Option 5)','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','Team post','✓Review · What Chelmsford girls are saying'];
-W2D.VID=['Trendy video transformation · Kimmy','Trendy video transformation · Nicky','✓Trendy video transformation · Claudia','Trendy video transformation · Leah','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','Trendy video · general (salon)','✓Makeup look · The perfect glowy base · Kelsey','Makeup lesson · 1:1 collab (Option 5)','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
+W2D.VID=['Trendy video transformation · Kimmy','Trendy video transformation · Nicky','✓Trendy video transformation · Claudia','Trendy video transformation · Leah','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','Trendy video · general (salon)','✓Makeup look · The perfect glowy base · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
