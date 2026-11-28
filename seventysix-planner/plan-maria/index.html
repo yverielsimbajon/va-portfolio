@@ -325,7 +325,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 <body>
 <nav class="pnav2"><div class="wrap"><b>76 · Our planning</b><div><a href="#week2-chelm">Chelmsford</a><a href="#week2-dun">Dunmow</a></div></div></nav>
 <div class="wrap wk2top" id="week2"><div class="caps">Next week · Week 2</div><h2 class="serif">Week 2 · 30 November to 6 December</h2><div class="tba">Editing / To be Arranged</div><p>Next week's Instagram feeds for both salons, 14 posts each, 2 a day (6:30 am and 8:30 pm UK). Still being edited. Tap any post, or any line in the posting plan, to open it with its caption.</p></div>
-<div class="wrap feedhead" id="week2-chelm"><div class="caps">Instagram feed · Chelmsford · Week 2</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">14 posts, 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">Our weekly structure: 6 hair (Rachael's bright blonde reel, Kimmy, Emma and Rachael), 1 makeup look (Kelsey's glowy base + lesson CTA), 1 makeup lesson (Kelsey's 1:1 lesson carousel), 1 gift voucher (Option 4), 1 trend reel, 1 tip (blonde aftercare), 1 salon, 1 extra salon trend reel ("rich in life", team photo moved to Week 3), 1 review.</p></div>
+<div class="wrap feedhead" id="week2-chelm"><div class="caps">Instagram feed · Chelmsford · Week 2</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">14 posts, 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">Our weekly structure: 6 hair (Kimmy, Emma, Nicky, Claudia and Rachael + the "your sign to go brunette" salon reel), 1 makeup look (Kelsey's glowy base + lesson CTA), 1 makeup lesson (Kelsey's 1:1 lesson carousel), 1 gift voucher (Option 4), 1 trend reel, 1 tip (blonde aftercare), 1 salon, 1 extra salon trend reel ("rich in life", team photo moved to Week 3), 1 review.</p></div>
 <div class="wrap main">
   <div class="phone">
     <div class="ig-head"><div class="av" style="background:#000"><img src="../img/logo-white.png" alt=""></div><div><b>seventysixsalon</b><small>SEVENTYSIX | CHELMSFORD SALON</small><small>Beauty, cosmetic &amp; personal care</small></div></div>
@@ -374,12 +374,10 @@ const W2REV=`Love notes ✨ Thank you so much for your kind words, we loved havi
 #seventysixsalon #clientlove #essexhairdresser`;
 /* posts listed Mon 6:30 am first; O = newest top-left */
 const W2C={L:[
- ['bright','reel','Bright blonde highlights · Rachael','../img/wk2/c-bright.jpg',[],'../video/wk2-rachael-bright-blonde.mp4',`Bright blonde highlights by our amazing stylist Rachael ✨
-Watch to the end to see the before and after ➡️
+ ['brunette','reel','TREND · “your sign to go brunette” · Salon','../img/wk2/c-brunette.jpg',[],'../video/wk2-brunette-sign.mp4',`Your sign to go brunette 🤎
+Rich, glossy brunettes by our amazing team ✨
 
-To book with Rachael, WhatsApp or text 07432 027611 💕
-
-#seventysixsalon #chelmsfordhair #blondehighlights #essexhairdresser #blondehair`],
+#seventysixsalon #brunettehair #chelmsfordhair #brunettebalayage #essexhairdresser`], /* Maria 28 Nov: 'your sign to go brunette' salon trend reel (Touch My Body from 0:52, HD 21:33 / 4K 21:41), fills Mon 6:30 am; Rachael bright blonde reel moved to Ready for Week 3 */
  ['crev','carousel','What Chelmsford girls are saying · Reviews','../img/wk2/reviews/1.jpg',[2,3,4,5].map(i=>`../img/wk2/reviews/${i}.jpg`),'',`What our Chelmsford clients are saying about the whole team 😊
 Thank you for every kind word, it means the world to us!
 
@@ -441,6 +439,12 @@ Hair by our amazing Chelmsford team 🤎
 
 #seventysixsalon #chelmsfordhair #chelmsfordhairdresser #balayage #hairtransformation`]], /* Maria 28 Nov: 'rich in life' salon trend reel (inspo-27 sound, HD 20:18 / 4K 20:36), replaces the Team photo (moved to Ready for Week 3) */
  X:[
+ ['bright','reel','Bright blonde highlights · Rachael','../img/wk2/c-bright.jpg',[],'../video/wk2-rachael-bright-blonde.mp4',`Bright blonde highlights by our amazing stylist Rachael ✨
+Watch to the end to see the before and after ➡️
+
+To book with Rachael, WhatsApp or text 07432 027611 💕
+
+#seventysixsalon #chelmsfordhair #blondehighlights #essexhairdresser #blondehair`],
  ['cmkpold','photo','Makeup look · Kelsey (khillbeauty)','../img/wk2/c-makeup.jpg',[],'',`Glowy, fresh makeup by our amazing makeup artist ✨
 
 #seventysixsalon #makeupartist #chelmsfordmakeup #essexmakeup #glowmakeup`],
@@ -561,10 +565,10 @@ WhatsApp or text 07432 027611 to book with Leah ✨
  [...X.L,...(X.X||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
  X.O=[]});
 /* Maria 28 Nov: Chelmsford feed keeps only these posts for now */
-W2C.keep=['cmkp','crev','after','autumn','trust','gta','cvch','rachartist','nickysanta','claudia','richlife','kimmyxmas','mua5'];
+W2C.keep=['brunette','cmkp','crev','after','autumn','trust','gta','cvch','rachartist','nickysanta','claudia','richlife','kimmyxmas','mua5'];
 /* the weekly videos to make (Maria tells Claude each week), listed above the posting plan */
 /* full week, 14 per salon (weekly structure); a '✓' at the start = already made, ticked by default */
-W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','✓Trendy video transformation · Nicky · Dear Santa','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Autumn brunette · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · The perfect glowy base + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Trendy video · general (salon) · Rich in life','✓Review · What Chelmsford girls are saying'];
+W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','✓Trendy video transformation · Nicky · Dear Santa','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Autumn brunette · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · The perfect glowy base + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Trendy video · general (salon) · Rich in life','✓Trendy video · general (salon) · Your sign to go brunette','✓Review · What Chelmsford girls are saying'];
 W2D.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','Trendy video transformation · Nicky','✓Trendy video transformation · Claudia','Trendy video transformation · Leah','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','Trendy video · general (salon)','✓Makeup look · The perfect glowy base + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';
