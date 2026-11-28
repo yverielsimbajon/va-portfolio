@@ -560,7 +560,9 @@ function renderW2(){
   if(X.X)$('#w2extra-'+id).innerHTML=X.X.map(r=>tile(r[0])).join('');
   drawVid(X,nm);
   const L=$('#w2plan-'+id);
-  L.innerHTML='<h4>'+nm+' posting plan (UK time)</h4><ol>'+X.L.map(([k],i)=>{const d=i>>1,am=i%2===0;
+  /* Maria 28 Nov: Chelmsford posting plan (UK time) list removed from the planner */
+  if(id==='c'){L.innerHTML='';L.style.display='none'}
+  else L.innerHTML='<h4>'+nm+' posting plan (UK time)</h4><ol>'+X.L.map(([k],i)=>{const d=i>>1,am=i%2===0;
    return `<li><b>${f(d)}, ${am?'6:30 am':'8:30 pm'}</b> · ${X.O.includes(k)?`<a href="#" data-k="${k}">${X.W[k]}</a>`:`<span style="color:#8a8079">${X.W[k]} · to make</span>`}${X.N[k]?` <span class="need2">· ${X.N[k]}</span>`:''}<span class="phx"><br>🇵🇭 PH: <b>${am?f(d)+', 2:30 pm':f(d+1)+', 4:30 am'}</b></span></li>`}).join('')+'</ol>';
   document.querySelectorAll('#w2grid-'+id+' .t, '+(X.X?'#w2extra-'+id+' .t, ':'')+'#w2plan-'+id+' a').forEach(el=>{el.onclick=e=>{e.preventDefault();if(W2DRAG.done){W2DRAG.done=false;return}openW2(X,el.dataset.k)}});})}
 const w2f=d=>{const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],x=new Date(2026,10,30+d);return DN[(x.getDay()+6)%7]+' '+x.getDate()+' '+(x.getMonth()===10?'Nov':'Dec')};
