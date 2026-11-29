@@ -431,7 +431,13 @@ Lightening opens up your hair follicles, so your blonde will need a little extra
 Swipe for our easy tips and save this for your next wash day ✨
 
 #seventysixsalon #blondehair #haircaretips #chelmsfordhair #essexhairdresser`],
- ['wedteam','photo','Wedding or team photo · NEEDED','../img/wk2/c-need-wedteam.jpg',[],'',`Caption to write when Kimmy's photos arrive`,'NEEDED: Kimmy sending wedding / team pics today'], /* Kimmy 29 Nov: Nicky Dear Santa reel moved to Dunmow (Nicky doesn't work at Chelmsford); post a wedding one or some of the team here */
+ ['emilyswe','carousel','Swedish blonde, face framing money piece · Emily · collab','../img/wk2/emily-swedish/1.jpg',[2,3,4].map(i=>`../img/wk2/emily-swedish/${i}.jpg`),'',`Swedish blonde with a face framing money piece by our amazing stylist Emily ✨
+Swipe to see the detail ➡️
+
+To book with Emily, WhatsApp or text 07432 027611 💕
+Collab: @hair_byemilye
+
+#swedishblonde #moneypiece #blondehighlights #chelmsfordhair #seventysixsalon`], /* Maria 29 Nov: Emily Swedish blonde carousel (4 slides, slide 1 = just the photo) fills the wedding/team NEEDED slot, Thu 3 Dec 8:30 pm */
  ['mua6','carousel','Plum smokey eye · Makeup lesson · Kelsey','../img/wk2/kel-plum/1.jpg',[2,3,4,5,6,7].map(i=>`../img/wk2/kel-plum/${i}.jpg`),'',`Learn this plum smokey eye in a 1 to 1 makeup lesson with our amazing makeup artist Kelsey 💄
 Swipe to see each step ➡️
 
@@ -573,7 +579,7 @@ WhatsApp or text 07432 027611 to book with Leah ✨
  [...X.L,...(X.X||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
  X.O=[]});
 /* Maria 28 Nov: Chelmsford feed keeps only these posts for now */
-W2C.keep=['brunette','cmkp','crev','after','autumn','trust','gta','cvch','rachartist','wedteam','claudia','cvch4','kimmyxmas','mua5'];
+W2C.keep=['brunette','cmkp','crev','after','autumn','trust','gta','cvch','rachartist','emilyswe','claudia','cvch4','kimmyxmas','mua5'];
 /* the weekly videos to make (Maria tells Claude each week), listed above the posting plan */
 /* full week, 14 per salon (weekly structure); a '✓' at the start = already made, ticked by default */
 W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','Wedding or team photo · Kimmy sending pics today','Emily · post her work when she sends it','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Autumn brunette · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)','✓Trendy video · general (salon) · Your sign to go brunette','✓Review · What Chelmsford girls are saying'];
@@ -584,7 +590,7 @@ W2C.id='c';W2D.id='d';
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>!X.keep||X.keep.includes(k))};
 /* drag and drop: a saved order (same posts only) is put back on load */
-[W2C,W2D].forEach(X=>{const o=w2ls('w2ord-'+X.id);if(o){try{const MV=X.id==='c'?{nickysanta:'wedteam'}:{sleek:'nickysanta'}/* Kimmy 29 Nov: keep her saved order after the Nicky move */,ks=JSON.parse(o).map(k=>MV[k]||k),cur=X.L.map(r=>r[0]);
+[W2C,W2D].forEach(X=>{const o=w2ls('w2ord-'+X.id);if(o){try{const MV=X.id==='c'?{nickysanta:'emilyswe',wedteam:'emilyswe'}:{sleek:'nickysanta'}/* Kimmy 29 Nov: keep her saved order after the Nicky move */,ks=JSON.parse(o).map(k=>MV[k]||k),cur=X.L.map(r=>r[0]);
  if(ks.length===cur.length&&ks.every(k=>cur.includes(k)))X.L=ks.map(k=>X.L.find(r=>r[0]===k))}catch(e){}}w2O(X)});
 function renderW2(){
  const f=w2f;
