@@ -601,14 +601,32 @@ W2D.VK={'Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelmsf
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 /* deleted posts (saved in this browser): gone from the feed and Week 3 list, their posting slot shows as open */
 [W2C,W2D].forEach(X=>{X.DEL=new Set();try{JSON.parse(w2ls('w2del-'+X.id)||'[]').forEach(k=>X.DEL.add(k))}catch(e){}});
-const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>(!X.keep||X.keep.includes(k))&&!X.DEL.has(k))};
+/* every post's data row by key; an open posting slot is the row [''] */
+[W2C,W2D].forEach(X=>{X.ROW={};[...X.L,...(X.X||[])].forEach(r=>X.ROW[r[0]]=r);X.X=X.X||[];X.DEFL=X.L.map(r=>r[0]);X.WAS={}});
+const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>k&&(!X.keep||X.keep.includes(k)||!X.DEFL.includes(k))&&!X.DEL.has(k))};
 const w2XL=X=>(X.X||[]).map(r=>r[0]).filter(k=>!X.DEL.has(k));
+/* the matching checklist line goes (hide) / comes back with its post */
+function w2vk(X,k,hide){const t=Object.keys(X.VK||{}).find(t=>X.VK[t]===k);if(!t||!X.VH)return;
+ if(hide){if(!X.VH.includes(t))X.VH.push(t)}else if(X.VH.includes(t))X.VH.splice(X.VH.indexOf(t),1);w2ls('w2vid-wk2-'+X.id+'-hid',JSON.stringify(X.VH))}
 function w2del(X,k,on){if(on)X.DEL.add(k);else X.DEL.delete(k);w2ls('w2del-'+X.id,JSON.stringify([...X.DEL]));
- /* the matching checklist line goes / comes back with its post */
- const t=Object.keys(X.VK||{}).find(t=>X.VK[t]===k);if(t&&X.VH){if(on){if(!X.VH.includes(t))X.VH.push(t)}else if(X.VH.includes(t))X.VH.splice(X.VH.indexOf(t),1);w2ls('w2vid-wk2-'+X.id+'-hid',JSON.stringify(X.VH))}
- w2O(X);renderW2()}
+ w2vk(X,k,on);w2O(X);renderW2()}
+/* Maria 29 Nov: Move to Week 3 / Add to Week 2 buttons; the layout (14 slots + Week 3 list) is saved in this browser */
+const w2save=X=>w2ls('w2lay-'+X.id,JSON.stringify({L:X.L.map(r=>r[0]),X:X.X.map(r=>r[0]),was:X.WAS,dL:X.DEFL}));
+function w2toW3(X,k){const i=X.L.findIndex(r=>r[0]===k);if(i<0)return;
+ X.L[i]=[''];X.WAS[i]=k;X.X.unshift(X.ROW[k]);w2vk(X,k,true);w2save(X);w2O(X);renderW2()}
+function w2toW2(X,k,i){const j=X.X.findIndex(r=>r[0]===k);if(j<0||!X.L[i])return;const out=X.L[i][0];
+ X.X.splice(j,1);if(out&&!X.DEL.has(out)){X.X.splice(j,0,X.ROW[out]);w2vk(X,out,true)}/* a swapped-out post takes its place in the Week 3 list */
+ X.L[i]=X.ROW[k];delete X.WAS[i];w2vk(X,k,false);w2save(X);w2O(X);renderW2()}
+/* load: the saved layout first (posts Claude added or moved since then follow the new data), else the old saved drag order */
+function w2lay(X){let lay=null;try{lay=JSON.parse(w2ls('w2lay-'+X.id)||'null')}catch(e){}
+ if(!lay||!Array.isArray(lay.L)||lay.L.length!==X.L.length)return false;const def=X.DEFL,dL=lay.dL||def,seen=new Set();
+ const ok=k=>k&&X.ROW[k]&&!seen.has(k)&&dL.includes(k)===def.includes(k);
+ const L=lay.L.map(k=>ok(k)?(seen.add(k),k):''),XX=(lay.X||[]).filter(k=>ok(k)&&(seen.add(k),true));
+ Object.keys(X.ROW).forEach(k=>{if(seen.has(k))return;const i=def.indexOf(k);if(i>=0&&L[i]==='')L[i]=k;else XX.push(k)});
+ X.L=L.map(k=>k?X.ROW[k]:['']);X.X=XX.map(k=>X.ROW[k]);
+ Object.entries(lay.was||{}).forEach(([i,k])=>{if(X.L[i]&&X.L[i][0]===''&&X.ROW[k])X.WAS[i]=k});return true}
 /* drag and drop: a saved order (same posts only) is put back on load */
-[W2C,W2D].forEach(X=>{const o=w2ls('w2ord-'+X.id);if(o){try{const MV=X.id==='c'?{nickysanta:'emilyswe',wedteam:'emilyswe',autumn:'bob',cvch4:'mua6'}:{sleek:'nickysanta'}/* Kimmy 29 Nov: keep her saved order after the Nicky move */,ks=JSON.parse(o).map(k=>MV[k]||k),cur=X.L.map(r=>r[0]);
+[W2C,W2D].forEach(X=>{const o=w2lay(X)?null:w2ls('w2ord-'+X.id);if(o){try{const MV=X.id==='c'?{nickysanta:'emilyswe',wedteam:'emilyswe',autumn:'bob',cvch4:'mua6'}:{sleek:'nickysanta'}/* Kimmy 29 Nov: keep her saved order after the Nicky move */,ks=JSON.parse(o).map(k=>MV[k]||k),cur=X.L.map(r=>r[0]);
  if(ks.length===cur.length&&ks.every(k=>cur.includes(k)))X.L=ks.map(k=>X.L.find(r=>r[0]===k))}catch(e){}}w2O(X)});
 function renderW2(){
  const f=w2f;
@@ -661,7 +679,9 @@ const W2DRAG={done:false};
  document.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(st&&st.touch)e.preventDefault()});
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',()=>{if(st&&st.on)return;end()});
- [W2C,W2D].forEach(X=>{const b=$('#w2reset-'+X.id);if(b)b.onclick=()=>{if(!confirm('Reset this feed? Puts back the original order and undoes Move to Week 3 / Add to Week 2.'))return;try{localStorage.removeItem('w2ord-'+X.id);localStorage.removeItem('w2lay-'+X.id)}catch(e){}location.reload()}});
+ [W2C,W2D].forEach(X=>{const b=$('#w2reset-'+X.id);if(b)b.onclick=()=>{if(!confirm('Reset this feed? Puts back the original order and undoes Move to Week 3 / Add to Week 2.'))return;try{localStorage.removeItem('w2ord-'+X.id);localStorage.removeItem('w2lay-'+X.id)}catch(e){}
+  /* checklist lines hidden by a move come back (lines of deleted posts stay hidden) */
+  if(X.VH){X.VH=X.VH.filter(t=>!(X.VK&&X.VK[t]&&!X.DEL.has(X.VK[t])));w2ls('w2vid-wk2-'+X.id+'-hid',JSON.stringify(X.VH))}location.reload()}});
 })();
 /* Maria 28 Nov: GTA 6 reel cover options (1 tools flatlay dark, 2 straightener dark, 3 salon chair no overlay); pick saved per browser */
 /* Maria 28 Nov: Rachael "I'm an artist" reel cover options (1 current, 2 Sophie IMG_9990, 3 balayage IMG_0857) */
@@ -703,7 +723,7 @@ function openW2(X,k){CUR={X,k};SI=0;
   <div class="pact"><div class="icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0112 7.6a4.4 4.4 0 018 2.5c0 5.8-8 10.4-8 10.4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1121 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3L9.2 10.8M22 3l-7 18-3.8-8.2L3 9z"/></svg><svg class="sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V4a1 1 0 011-1h12a1 1 0 011 1z"/></svg></div>
   <div class="dt">${when.split(' · ')[0]} · ${ty==='reel'?'Reel':ty==='carousel'?'Carousel':'Photo'}</div>${li<0?`<button class="pmove" id="pmv">Add to Week 2</button><div class="slotpick" id="spk" hidden><p>Pick its Week 2 slot (green = open). A post already there moves to Week 3.</p>${X.L.map(([s],i)=>`<button data-i="${i}" class="${!s||X.DEL.has(s)?'op':''}"><b>${w2f(i>>1)}, ${i%2?'8:30 pm':'6:30 am'}</b>${!s?'Open slot':X.DEL.has(s)?'Deleted · slot open':'Swap with: '+esc(X.W[s])}</button>`).join('')}</div>`:`<button class="pmove" id="pmv">Move to Week 3</button>`}<button class="pdel" id="pdel">Delete from planner</button></div></div>`;
  document.querySelectorAll('#pc .cov').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;w2ls('w2cov-'+X.id+'-'+k,String(j));X.I[k]=X.CO[k][j];renderW2();openW2(X,k)});
- $('#pmv').onclick=()=>{if(li>=0){closePop();w2toW3(X,k);return}const s=$('#spk');s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({block:'nearest'})};
+ $('#pmv').onclick=()=>{if(li>=0){closePop();w2toW3(X,k);return}const s=$('#spk');s.hidden=!s.hidden;if(!s.hidden){const o=s.querySelector('.op');if(o)s.scrollTop=o.offsetTop-40;s.scrollIntoView({block:'nearest'})}};
  document.querySelectorAll('#spk button').forEach(b=>b.onclick=()=>{closePop();w2toW2(X,k,+b.dataset.i)});
  $('#pdel').onclick=()=>{if(!confirm('Delete this from the planner? '+X.W[k]+' (you can Undo it in the posting plan)'))return;closePop();w2del(X,k,true)};
  $('#pop').classList.add('on');document.body.style.overflow='hidden';
