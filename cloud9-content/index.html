@@ -174,6 +174,9 @@ body.li nav .links{visibility:hidden}
 .lid .nv.p{left:10px}.lid .nv.n{right:10px}.lid .nv[disabled]{opacity:0;pointer-events:none}
 .liacts{display:flex;justify-content:space-around;border-top:1px solid #E0DFDC;margin:0 12px;font-size:14px;font-weight:600;color:#666}
 .liacts span{padding:12px 8px}
+.liopts{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
+.liopts button{border:1px solid #E0DFDC;background:#fff;border-radius:14px;padding:4px 12px;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#666;cursor:pointer}
+.liopts button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -225,7 +228,7 @@ body.li nav .links{visibility:hidden}
   <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for this week, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
   <div class="lifeed">
     <div class="linote"><b>Posting schedule</b>
-      <table><tr><td>Mon 30 Nov</td><td>Why we clean with pure water</td></tr><tr><td>Wed 2 Dec</td><td>Multi-storey glass, cleaned properly (carousel)</td></tr><tr><td>Fri 4 Dec</td><td>Meet Ryan, our Team Leader</td></tr></table>
+      <table><tr><td>Mon 30 Nov</td><td>Welcome James Spenceley (3 caption options)</td></tr><tr><td>Wed 2 Dec</td><td>Multi-storey glass, cleaned properly (carousel)</td></tr><tr><td>Fri 4 Dec</td><td>Meet Ryan, our Team Leader</td></tr></table>
     </div>
     <div id="li-feed"></div>
   </div>
@@ -670,16 +673,42 @@ document.addEventListener('keydown',e=>{if(!$('#pop').classList.contains('on'))r
 /* LinkedIn company page posts, this week (same captions as /cloud9-linkedin/) */
 const LIMG='../cloud9-linkedin/img/';
 const LI=[
- {date:'Mon 30 Nov',tag:'Image post',type:'Industry insight',img:LIMG+'post-3-pure-water.jpg?v=6',
-  cap:`Why we clean glass with pure water.
+ {date:'Mon 30 Nov',tag:'Image post',type:'Welcome James Spenceley',img:LIMG+'post-james-welcome-c.jpg?v=1',
+  opts:{A:`We're proud to welcome James Spenceley to Cloud 9 Window Cleaning as an investor.
 
-Tap water carries minerals. When it dries on glass, those minerals can stay behind as spots.
+James founded Vocus and grew it into a major Australian telecommunications company, worth around $5 billion by the time he stepped down as CEO.
 
-Our deionised water system filters the water pure before it reaches your windows. It rinses clean and dries without residue.
+Since then, he has become a well-known venture investor. He was a seed investor in Airtasker and later its chairman, has served on the board of Kogan.com, and once owned the Illawarra Hawks basketball team.
 
-The result is streak-free glass that stays clearer for longer, with a 100% chemical-free process.
+James loves backing young companies early. He sees Cloud 9 as the future of residential cleaning in Australia, and he's backing our 22-year-old founder, Daniel, to build it.
 
-#WindowCleaning #Sydney #Sustainability`},
+Welcome to the team, James. The next chapter starts now.
+
+#Leadership #Investment #Sydney`,
+  B:`From founding Vocus to backing Cloud 9.
+
+James Spenceley built Vocus into a company worth around $5 billion. He went on to back Airtasker from its seed round and chair its board, serve on the board of Kogan.com, and even own the Illawarra Hawks.
+
+Now he's investing in Cloud 9 Window Cleaning.
+
+James backs young companies with big potential. He sees Cloud 9 as the future of residential cleaning in Australia, and he's backing our 22-year-old founder, Daniel.
+
+Welcome aboard, James.
+
+#Investment #Growth #Sydney`,
+  C:`Big news: James Spenceley is investing in Cloud 9 Window Cleaning.
+
+A few things about James:
+•  Founded Vocus and grew it to a value of around $5 billion
+•  Seed investor in Airtasker, and its former chairman
+•  Has served on the board of Kogan.com
+•  Once owned the Illawarra Hawks basketball team
+
+James loves finding young companies early. He believes Cloud 9 is the future of residential cleaning in Australia, and he's backing our 22-year-old founder, Daniel, to lead it.
+
+We're excited for what's ahead. Welcome, James.
+
+#Investment #Entrepreneurship #Sydney`}},
  {date:'Wed 2 Dec',tag:'Document carousel',type:'Service explainer',doc:'Multi-storey glass, cleaned properly',
   imgs:[1,2,3,4,5].map(i=>LIMG+`post-2-slide-${i}.jpg?v=6`),
   cap:`Looking after a larger home or building in Sydney?
@@ -712,9 +741,11 @@ You may also recognise him from our Instagram, where he shares what a day on the
   const el=document.createElement('article');el.className='lic';
   el.innerHTML=`<div class="lit"><b style="color:#2F6BFF">${k+1}</b> ${p.tag} · ${p.type}<span class="dt">${p.date} · 8:00 AM</span></div>
    <div class="lih"><div class="lia"><img src="img/logo-blue.png" alt="Cloud 9"></div><div class="who"><b>Cloud 9 Window Cleaning</b>Window cleaning · Sydney, NSW<br>Now · 🌐</div><span class="fl">+ Follow</span></div>
-   <div class="licap">${esc(p.cap).replace(/#(\w+)/g,'<span class="h">#$1</span>')}</div>${media}
+   ${p.opts?`<div class="liopts">${Object.keys(p.opts).map((o,i)=>`<button data-o="${o}"${i?'':' class="on"'}>Caption ${o}</button>`).join('')}</div>`:''}<div class="licap"></div>${media}
    <div class="liacts"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>`;
   f.appendChild(el);
+  const lc=el.querySelector('.licap'),setC=c=>lc.innerHTML=esc(c).replace(/#(\w+)/g,'<span class="h">#$1</span>');setC(p.cap||p.opts.A);
+  if(p.opts)el.querySelectorAll('.liopts button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.liopts button').forEach(x=>x.classList.toggle('on',x===b));setC(p.opts[b.dataset.o])});
   if(p.imgs){const tr=el.querySelector('.trk'),pg=el.querySelector('.pg'),pv=el.querySelector('.nv.p'),nx=el.querySelector('.nv.n'),n=p.imgs.length;
    const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
    const upd=()=>{const c=cur();pg.textContent=`${c+1} / ${n}`;pv.disabled=c===0;nx.disabled=c===n-1};
