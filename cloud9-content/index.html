@@ -437,7 +437,7 @@ That's why we rinse with pure, filtered water. With nothing left in the water, n
 Spot-free windows across the North Shore, Northern Beaches, Sutherland Shire and beyond.
 📞 0485 013 333 · cloud9windowcleaning.com.au
 
-#Cloud9WindowCleaning #WindowCleaningSydney #PureWater`,{slides:S('img/w4-water-spots',4)}),
+#Cloud9WindowCleaning #WindowCleaningSydney #PureWater`,{slides:S('img/w4-water-spots',4),covers:[['A','img/w4-water-spots-1.jpg'],['B','img/w4-water-spots-cover-B.jpg'],['C','img/w4-water-spots-cover-C.jpg'],['D','img/w4-water-spots-cover-D.jpg']],coverKey:'c9-water-spots-cover'}),
  C('carousel','Tue 1 Dec','img/w4-salt-air-1.jpg',`Living by the beach? Your glass feels it. 🌊
 
 Sea breeze carries tiny drops of salty water. They land on your windows, dry, and leave a fine salt film behind.
@@ -498,7 +498,7 @@ We clean windows, frames, tracks and sills, so the whole window is clean, not ju
 /* cover picker: remember the chosen cover in this browser */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-for(const p of [...NEXT]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c)p.img=c[1]}}
+for(const p of [...NEXT,...DEC]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
  'ig-dec':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
  'ig-next':[...NEXT].reverse().concat([W2[5],JAMES]),
@@ -549,6 +549,7 @@ function wire(p){
   p.img=b.dataset.u; lsSet(p.coverKey,b.dataset.l);
   document.querySelectorAll('.cpk button').forEach(x=>x.classList.toggle('on',x===b));
   const v=$('#pv'); if(v) v.poster=p.img;
+  if(p.slides){p.slides[0]=p.img;const a=document.querySelector('#pm img.sz'),b=document.querySelector('#pm .track img');if(a)a.src=p.img;if(b)b.src=p.img}
   document.querySelectorAll('.tile').forEach(t=>{const q=GRIDS[t.dataset.g][+t.dataset.i];if(q===p)t.querySelector('img').src=p.img});
  });
  const tk=$('#tk');
