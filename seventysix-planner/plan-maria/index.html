@@ -522,7 +522,7 @@ Swipe to learn how to recreate it ➡️
 WhatsApp or text 07432 027611 to book with Nicky ✨
 
 #seventysixsalon #team76 #dunmowhair #essexhairdresser`],
- ['claudia','reel','TREND · “working hard to make everyone hotter” · Claudia','../img/wk2/claudia-hotter.jpg',[],'../video/wk2-claudia-hotter-d.mp4',`Working hard to make everyone hotter 🔥 Hair by our amazing stylist Claudia ✨
+ ['claudia','reel','TREND · NEW Dunmow trend video · Claudia','../img/wk2/d-need.jpg',[],'',`Working hard to make everyone hotter 🔥 Hair by our amazing stylist Claudia ✨
 
 To book with Claudia, WhatsApp or text 07432 027611 💕
 
@@ -544,7 +544,7 @@ Collab: @khillbeauty
 WhatsApp or text 07432 027611 to book ✨
 
 #seventysixsalon #greatdunmow #dunmowhair #essexhairdresser`],
- ['kimmyxmas','reel','TREND · “what do you want for Christmas?” · Kimmy','../img/wk2/kimmy-christmas.jpg',[],'../video/wk2-kimmy-christmas-d.mp4?v=2',`Fresh coloured hair & a bouncy blowdry by our amazing stylist Kimmy 🎄✨
+ ['kimmyxmas','reel','TREND · NEW Dunmow trend video · Kimmy','../img/wk2/d-need.jpg',[],'',`Fresh coloured hair & a bouncy blowdry by our amazing stylist Kimmy 🎄✨
 
 #seventysixsalon #haircolour #essexhair #christmashair #blowdry`], /* Maria 28 Nov: Kimmy 'what do you want for Christmas' trend reel (4K 20:43), replaces the 'Dunmow hair · needed' placeholder */
   ['wet','carousel','Why you should never straighten wet hair · Learn','../img/wk2/wet/1.jpg',[2,3,4,5,6,7].map(i=>`../img/wk2/wet/${i}.jpg`),'',`Why you should never straighten wet hair 💛
@@ -576,7 +576,8 @@ W2C.keep=['brunette','cmkp','crev','after','autumn','trust','gta','cvch','rachar
 /* the weekly videos to make (Maria tells Claude each week), listed above the posting plan */
 /* full week, 14 per salon (weekly structure); a '✓' at the start = already made, ticked by default */
 W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','Wedding or team photo · Kimmy sending pics today','Emily · post her work when she sends it','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Autumn brunette · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Gift voucher post (Option 4) · instead of Rich in life reel (moved to Week 3)','✓Trendy video · general (salon) · Your sign to go brunette','✓Review · What Chelmsford girls are saying'];
-W2D.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Nicky · Dear Santa','✓Trendy video transformation · Claudia','Trendy video transformation · Leah','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','Trendy video · general (salon)','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
+/* Maria 29 Nov: no Chelmsford video copied to Dunmow in the same week (trend can be reused next week) */
+W2D.VID=['Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelmsford Christmas one)','✓Trendy video transformation · Nicky · Dear Santa','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)','Trendy video transformation · Leah','Trendy video · general (salon) · What a privilege it is to be someone’s hair girl','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','✓Hair carousel · Bright blonde curls · Gabriella','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
