@@ -308,6 +308,10 @@ body.kim .st-row figcaption b{font-size:22px}
 .vchk label{flex:1;cursor:pointer;line-height:1.4}.vchk li.dn label b{text-decoration:line-through;color:#8a8079;font-weight:500}
 .vchk .st{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:1px;background:#2F3B2F;color:#fff}.vchk .st.ok{background:#E3EDE6;color:#2F5D46}
 .pdel{margin-top:12px;width:100%;padding:9px 12px;border:1.5px solid #B4453A;background:#fff;color:#B4453A;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer}.pdel:hover{background:#B4453A;color:#fff}
+.pmove{margin-top:12px;width:100%;padding:9px 12px;border:1.5px solid #2F3B2F;background:#2F3B2F;color:#fff;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer}.pmove:hover{background:#1f281f}.pmove+.pdel,.slotpick+.pdel{margin-top:8px}
+.slotpick{margin-top:8px;border:1px solid var(--line);border-radius:8px;max-height:260px;overflow:auto;background:#fff}.slotpick p{font-size:12.5px;color:#4A423D;padding:8px 10px 4px;margin:0}
+.slotpick button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:#fff;padding:8px 10px;font:inherit;font-size:12.5px;line-height:1.35;cursor:pointer;color:#2F3B2F}.slotpick button:hover{background:#F3EFE9}.slotpick button.op{background:#E3EDE6}.slotpick button b{display:block;font-size:12px}
+.openslot{color:#2F5D46;font-weight:700}
 .deln{color:#B4453A}.undel{background:none;border:0;color:#2F3B2F;text-decoration:underline;font-size:12.5px;cursor:pointer;padding:0 2px}
 .vchk .vx{background:none;border:0;color:#8a8079;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}.vchk .vx:hover{color:var(--warn)}
 .vadd{display:flex;gap:8px;margin-top:10px}.vadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px;background:#fff}.vadd button{border:0;border-radius:8px;background:#2F3B2F;color:#fff;font-weight:700;font-size:13px;padding:0 14px;cursor:pointer}
@@ -384,11 +388,11 @@ Rich, glossy brunettes by our amazing team ✨
 Thank you for every kind word, it means the world to us!
 
 #seventysixsalon #chelmsford #chelmsfordhair #hairsalon #clientreviews`], /* Maria 27 Nov: reviews slide 1 (19:49 render) */
- ['autumn','carousel','Autumn brunette · Kimmy','../img/wk2/c-autumn-1.jpg',w2s('c-autumn',3),'',`Autumn brunette by our amazing stylist Kimmy 🤎
+ ['bob','carousel','Restyle bob · Kimmy','../img/wk2/c-bob-1.jpg',w2s('c-bob',4),'',`Restyle by our amazing stylist Kimmy ✂️
 
-Look at that shine ✨
+Swipe to see the before 👉
 
-#seventysixsalon #brunettehair #darkchocolate #chelmsfordhair #essexhairdresser`],
+#seventysixsalon #restyle #bob #longtoshort #essexhairdresser`], /* Maria 29 Nov: Kimmy restyle bob carousel back in Week 2 (Tue 1 Dec 6:30 am), replaces Autumn brunette (moved to Ready for Week 3) */
  ['cvch','photo','Christmas gift vouchers · Option 2','../img/voucher-ad/ad2-feed-brunette.jpg',[],'',DRCAP.voucher],
  ['trust','reel','TREND · “Can I see some of your work?” → “Yes” · Emma','../img/wk2/c-emmawork.jpg?v=1',[],'../video/wk2-emma-work.mp4?v=2',`Just look 👀
 
@@ -460,11 +464,11 @@ To book with Rachael, WhatsApp or text 07432 027611 💕
  ['cmkpold','photo','Makeup look · Kelsey (khillbeauty)','../img/wk2/c-makeup.jpg',[],'',`Glowy, fresh makeup by our amazing makeup artist ✨
 
 #seventysixsalon #makeupartist #chelmsfordmakeup #essexmakeup #glowmakeup`],
- ['bob','carousel','Restyle bob · Kimmy','../img/wk2/c-bob-1.jpg',w2s('c-bob',4),'',`Restyle by our amazing stylist Kimmy ✂️
+ ['autumn','carousel','Autumn brunette · Kimmy','../img/wk2/c-autumn-1.jpg',w2s('c-autumn',3),'',`Autumn brunette by our amazing stylist Kimmy 🤎
 
-Swipe to see the before 👉
+Look at that shine ✨
 
-#seventysixsalon #restyle #bob #longtoshort #essexhairdresser`],
+#seventysixsalon #brunettehair #darkchocolate #chelmsfordhair #essexhairdresser`],
  ['team','photo','The 76 Chelmsford girls · Team','../img/wk2/c-team.jpg',[],'',`The 76 Chelmsford girls 💕
 
 Colour, cut, extensions and makeup, all under one roof. WhatsApp or text 07432 027611 to book ✨
@@ -581,16 +585,16 @@ WhatsApp or text 07432 027611 to book with Leah ✨
  [...X.L,...(X.X||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
  X.O=[]});
 /* Maria 28 Nov: Chelmsford feed keeps only these posts for now */
-W2C.keep=['brunette','cmkp','crev','after','autumn','trust','gta','cvch','rachartist','emilyswe','claudia','cvch4','kimmyxmas','mua5'];
+W2C.keep=['brunette','cmkp','crev','after','bob','trust','gta','cvch','rachartist','emilyswe','claudia','mua6','kimmyxmas','mua5'];
 /* the weekly videos to make (Maria tells Claude each week), listed above the posting plan */
 /* full week, 14 per salon (weekly structure); a '✓' at the start = already made, ticked by default */
-W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','Wedding or team photo · Kimmy sending pics today','Emily · post her work when she sends it','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Autumn brunette · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)','✓Trendy video · general (salon) · Your sign to go brunette','✓Review · What Chelmsford girls are saying'];
+W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','Wedding or team photo · Kimmy sending pics today','Emily · post her work when she sends it','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Restyle bob · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)','✓Trendy video · general (salon) · Your sign to go brunette','✓Review · What Chelmsford girls are saying'];
 /* Maria 29 Nov: no Chelmsford video copied to Dunmow in the same week (trend can be reused next week) */
 W2D.VID=['Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelmsford Christmas one)','✓Trendy video transformation · Nicky · Dear Santa','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)','Trendy video transformation · Leah','✓Trendy carousel · general (salon) · It’s never just hair','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','✓Hair carousel · Bright blonde curls · Gabriella','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';
 /* Maria 29 Nov: checklist line -> its post, so the × on a line also deletes that post from the planner */
-W2C.VK={'Trendy video transformation · Kimmy · What do you want for Christmas':'kimmyxmas','Trendy video transformation · Emma':'trust','Emily · post her work when she sends it':'emilyswe','Trendy video transformation · Claudia':'claudia','Trendy video transformation · Rachael':'rachartist','Hair carousel · Autumn brunette · Kimmy':'autumn','Trendy video · general (salon) · GTA 6 extensions':'gta','Makeup look · Perfect full glam makeup + lesson CTA · Kelsey':'cmkp','Makeup lesson · Inside our 1:1 lesson carousel · Kelsey':'mua5','Gift voucher post (Option 2)':'cvch','Tip · Why does blonde hair need aftercare?':'after','Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)':'mua6','Trendy video · general (salon) · Your sign to go brunette':'brunette','Review · What Chelmsford girls are saying':'crev'};
+W2C.VK={'Trendy video transformation · Kimmy · What do you want for Christmas':'kimmyxmas','Trendy video transformation · Emma':'trust','Emily · post her work when she sends it':'emilyswe','Trendy video transformation · Claudia':'claudia','Trendy video transformation · Rachael':'rachartist','Hair carousel · Restyle bob · Kimmy':'bob','Trendy video · general (salon) · GTA 6 extensions':'gta','Makeup look · Perfect full glam makeup + lesson CTA · Kelsey':'cmkp','Makeup lesson · Inside our 1:1 lesson carousel · Kelsey':'mua5','Gift voucher post (Option 2)':'cvch','Tip · Why does blonde hair need aftercare?':'after','Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)':'mua6','Trendy video · general (salon) · Your sign to go brunette':'brunette','Review · What Chelmsford girls are saying':'crev'};
 W2D.VK={'Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelmsford Christmas one)':'kimmyxmas','Trendy video transformation · Nicky · Dear Santa':'nickysanta','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)':'claudia','Trendy carousel · general (salon) · It’s never just hair':'dtrend','Hair carousel · Blonde with extensions · Madison':'madi','Hair photo · Soft blonde waves · Gabriella':'waves','Hair carousel · Bright blonde curls · Gabriella':'curls','Makeup look · Perfect full glam makeup + lesson CTA · Kelsey':'base','Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)':'mua5','Gift voucher post (Option 2)':'dvch','Tip · Why you should never straighten wet hair':'wet','Salon · 76 Dunmow shop':'shop','Team · Meet Nicky':'nicky','Review · new Goldie review needed':'drev1'};
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 /* deleted posts (saved in this browser): gone from the feed and Week 3 list, their posting slot shows as open */
@@ -602,7 +606,7 @@ function w2del(X,k,on){if(on)X.DEL.add(k);else X.DEL.delete(k);w2ls('w2del-'+X.i
  const t=Object.keys(X.VK||{}).find(t=>X.VK[t]===k);if(t&&X.VH){if(on){if(!X.VH.includes(t))X.VH.push(t)}else if(X.VH.includes(t))X.VH.splice(X.VH.indexOf(t),1);w2ls('w2vid-wk2-'+X.id+'-hid',JSON.stringify(X.VH))}
  w2O(X);renderW2()}
 /* drag and drop: a saved order (same posts only) is put back on load */
-[W2C,W2D].forEach(X=>{const o=w2ls('w2ord-'+X.id);if(o){try{const MV=X.id==='c'?{nickysanta:'emilyswe',wedteam:'emilyswe'}:{sleek:'nickysanta'}/* Kimmy 29 Nov: keep her saved order after the Nicky move */,ks=JSON.parse(o).map(k=>MV[k]||k),cur=X.L.map(r=>r[0]);
+[W2C,W2D].forEach(X=>{const o=w2ls('w2ord-'+X.id);if(o){try{const MV=X.id==='c'?{nickysanta:'emilyswe',wedteam:'emilyswe',autumn:'bob',cvch4:'mua6'}:{sleek:'nickysanta'}/* Kimmy 29 Nov: keep her saved order after the Nicky move */,ks=JSON.parse(o).map(k=>MV[k]||k),cur=X.L.map(r=>r[0]);
  if(ks.length===cur.length&&ks.every(k=>cur.includes(k)))X.L=ks.map(k=>X.L.find(r=>r[0]===k))}catch(e){}}w2O(X)});
 function renderW2(){
  const f=w2f;
@@ -613,9 +617,10 @@ function renderW2(){
   drawVid(X,nm);
   const L=$('#w2plan-'+id);
   L.innerHTML='<h4>'+nm+' posting plan (UK time)</h4><ol>'+X.L.map(([k],i)=>{const d=i>>1,am=i%2===0;
-   return `<li><b>${f(d)}, ${am?'6:30 am':'8:30 pm'}</b> · ${X.DEL.has(k)?`<span class="deln">Deleted · slot open</span> <s style="color:#8a8079">${X.W[k]}</s> <button class="undel" data-k="${k}">Undo</button>`:X.O.includes(k)?`<a href="#" data-k="${k}">${X.W[k]}</a>`:`<span style="color:#8a8079">${X.W[k]} · to make</span>`}${X.N[k]&&!X.DEL.has(k)?` <span class="need2">· ${X.N[k]}</span>`:''}<span class="phx"><br>🇵🇭 PH: <b>${am?f(d)+', 2:30 pm':f(d+1)+', 4:30 am'}</b></span></li>`}).join('')+'</ol>';
+   return `<li><b>${f(d)}, ${am?'6:30 am':'8:30 pm'}</b> · ${!k?`<span class="openslot">Open slot</span>${X.WAS[i]&&w2XL(X).includes(X.WAS[i])?` · <s style="color:#8a8079">${X.W[X.WAS[i]]}</s> moved to Week 3 <button class="unmv" data-i="${i}">Undo</button>`:''} <span style="color:#8a8079;font-size:12.5px">(tap a Week 3 post, then Add to Week 2)</span>`:X.DEL.has(k)?`<span class="deln">Deleted · slot open</span> <s style="color:#8a8079">${X.W[k]}</s> <button class="undel" data-k="${k}">Undo</button>`:X.O.includes(k)?`<a href="#" data-k="${k}">${X.W[k]}</a>`:`<span style="color:#8a8079">${X.W[k]} · to make</span>`}${X.N[k]&&!X.DEL.has(k)?` <span class="need2">· ${X.N[k]}</span>`:''}<span class="phx"><br>🇵🇭 PH: <b>${am?f(d)+', 2:30 pm':f(d+1)+', 4:30 am'}</b></span></li>`}).join('')+'</ol>';
   document.querySelectorAll('#w2grid-'+id+' .t, '+(X.X?'#w2extra-'+id+' .t, ':'')+'#w2plan-'+id+' a').forEach(el=>{el.onclick=e=>{e.preventDefault();if(W2DRAG.done){W2DRAG.done=false;return}openW2(X,el.dataset.k)}});
-  L.querySelectorAll('.undel').forEach(b=>b.onclick=()=>w2del(X,b.dataset.k,false));})}
+  L.querySelectorAll('.undel').forEach(b=>b.onclick=()=>w2del(X,b.dataset.k,false));
+  L.querySelectorAll('.unmv').forEach(b=>b.onclick=()=>w2toW2(X,X.WAS[b.dataset.i],+b.dataset.i));})}
 const w2f=d=>{const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],x=new Date(2026,10,30+d);return DN[(x.getDay()+6)%7]+' '+x.getDate()+' '+(x.getMonth()===10?'Nov':'Dec')};
 /* videos checklist: base list from the week + her own added lines, ticks saved in this browser */
 function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;
@@ -644,7 +649,7 @@ const W2DRAG={done:false};
   const t=tileAt(x,y);const ok=t&&t!==st.el&&t.parentNode===st.grid?t:null;if(over!==ok){if(over)over.classList.remove('dragover');over=ok;if(over)over.classList.add('dragover')}};
  const end=()=>{clearTimeout(timer);if(st&&st.on){W2DRAG.done=true;setTimeout(()=>W2DRAG.done=false,400);
    if(over){const X=X4(st.grid),a=st.el.dataset.k,b=over.dataset.k,ia=X.L.findIndex(r=>r[0]===a),ib=X.L.findIndex(r=>r[0]===b);
-    [X.L[ia],X.L[ib]]=[X.L[ib],X.L[ia]];w2ls('w2ord-'+X.id,JSON.stringify(X.L.map(r=>r[0])));w2O(X);renderW2()}}
+    [X.L[ia],X.L[ib]]=[X.L[ib],X.L[ia]];w2save(X);w2O(X);renderW2()}}
   if(ghost)ghost.remove();ghost=null;if(over)over.classList.remove('dragover');over=null;document.querySelectorAll('.dragsrc').forEach(e=>e.classList.remove('dragsrc'));st=null};
  document.addEventListener('pointerdown',e=>{const t=e.target.closest('.grid .t.w2');if(!t||e.button>0)return;
   st={el:t,grid:t.parentNode,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse'};
@@ -654,7 +659,7 @@ const W2DRAG={done:false};
  document.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(st&&st.touch)e.preventDefault()});
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',()=>{if(st&&st.on)return;end()});
- [W2C,W2D].forEach(X=>{const b=$('#w2reset-'+X.id);if(b)b.onclick=()=>{try{localStorage.removeItem('w2ord-'+X.id)}catch(e){}location.reload()}});
+ [W2C,W2D].forEach(X=>{const b=$('#w2reset-'+X.id);if(b)b.onclick=()=>{if(!confirm('Reset this feed? Puts back the original order and undoes Move to Week 3 / Add to Week 2.'))return;try{localStorage.removeItem('w2ord-'+X.id);localStorage.removeItem('w2lay-'+X.id)}catch(e){}location.reload()}});
 })();
 /* Maria 28 Nov: GTA 6 reel cover options (1 tools flatlay dark, 2 straightener dark, 3 salon chair no overlay); pick saved per browser */
 /* Maria 28 Nov: Rachael "I'm an artist" reel cover options (1 current, 2 Sophie IMG_9990, 3 balayage IMG_0857) */
@@ -694,8 +699,10 @@ function openW2(X,k){CUR={X,k};SI=0;
   ${X.CO&&X.CO[k]?`<div class="covs"><b>Cover</b>${X.CO[k].map((u,j)=>`<button class="cov${X.I[k]===u?' on':''}" data-j="${j}" aria-label="Cover option ${j+1}"><img src="${u}" alt=""><span>Option ${j+1}</span></button>`).join('')}</div>`:''}
   <div class="pbody">${X.N[k]?`<div class="draft">Note: ${X.N[k]}</div>`:''}<div class="pcap">${AV}<div class="tx"><b>${collab?'seventysixsalon':HN}</b> ${fmt(X.CAP[k])}<span class="when">${when}</span></div></div>${collab?'<div class="tagl"><b>Collab:</b> posted from @seventysixsalon (Chelmsford), invite @seventysixsalon_dunmow as collaborator, it shows on both feeds</div>':''}</div>
   <div class="pact"><div class="icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0112 7.6a4.4 4.4 0 018 2.5c0 5.8-8 10.4-8 10.4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1121 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3L9.2 10.8M22 3l-7 18-3.8-8.2L3 9z"/></svg><svg class="sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V4a1 1 0 011-1h12a1 1 0 011 1z"/></svg></div>
-  <div class="dt">${when.split(' · ')[0]} · ${ty==='reel'?'Reel':ty==='carousel'?'Carousel':'Photo'}</div><button class="pdel" id="pdel">Delete from planner</button></div></div>`;
+  <div class="dt">${when.split(' · ')[0]} · ${ty==='reel'?'Reel':ty==='carousel'?'Carousel':'Photo'}</div>${li<0?`<button class="pmove" id="pmv">Add to Week 2</button><div class="slotpick" id="spk" hidden><p>Pick its Week 2 slot (green = open). A post already there moves to Week 3.</p>${X.L.map(([s],i)=>`<button data-i="${i}" class="${!s||X.DEL.has(s)?'op':''}"><b>${w2f(i>>1)}, ${i%2?'8:30 pm':'6:30 am'}</b>${!s?'Open slot':X.DEL.has(s)?'Deleted · slot open':'Swap with: '+esc(X.W[s])}</button>`).join('')}</div>`:`<button class="pmove" id="pmv">Move to Week 3</button>`}<button class="pdel" id="pdel">Delete from planner</button></div></div>`;
  document.querySelectorAll('#pc .cov').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;w2ls('w2cov-'+X.id+'-'+k,String(j));X.I[k]=X.CO[k][j];renderW2();openW2(X,k)});
+ $('#pmv').onclick=()=>{if(li>=0){closePop();w2toW3(X,k);return}const s=$('#spk');s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({block:'nearest'})};
+ document.querySelectorAll('#spk button').forEach(b=>b.onclick=()=>{closePop();w2toW2(X,k,+b.dataset.i)});
  $('#pdel').onclick=()=>{if(!confirm('Delete this from the planner? '+X.W[k]+' (you can Undo it in the posting plan)'))return;closePop();w2del(X,k,true)};
  $('#pop').classList.add('on');document.body.style.overflow='hidden';
  const F=w2list(X,k),i=F.indexOf(k);$('#pp').disabled=i<=0;$('#pn').disabled=i>=F.length-1;
