@@ -137,14 +137,6 @@ footer{text-align:center;padding:30px 16px 50px;color:var(--soft);font-size:13px
  .px{color:#000;top:8px;right:8px}
  .pnav{display:none}
 }
-.tile.mv{cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.tile.mv img{-webkit-user-drag:none}
-.tile.src{opacity:.35}
-.tile.tgt{outline:3px solid #FDC840;outline-offset:-3px}
-.tile.ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;box-shadow:0 14px 34px rgba(15,37,71,.35);transform:scale(1.05)}
-.dragbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
-.dragbar .rst{flex:none;border:1.5px solid #2F6BFF;background:#fff;color:#2F6BFF;font:inherit;font-weight:700;padding:6px 14px;border-radius:30px;cursor:pointer}
-.dragbar .rst[hidden]{display:none}
 /* platform switch */
 .plat{display:inline-flex;gap:10px;margin-top:26px;background:rgba(255,255,255,.14);padding:5px;border-radius:40px}
 .plat button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font-size:15px;font-weight:700;padding:10px 22px;border-radius:30px;cursor:pointer}
@@ -505,15 +497,6 @@ We clean windows, frames, tracks and sills, plus glass balustrades, so your ocea
 📞 0485 013 333 · cloud9windowcleaning.com.au
 
 #NorthernBeaches #WindowCleaningSydney #Cloud9WindowCleaning`,{slides:S('img/w4-salt-air',4)}),
- C('carousel','Wed 2 Dec','img/w4-bird-droppings-1.jpg',`Bird droppings on glass? Act early. 🐦
-
-Fresh droppings wipe off easily. Left in the Sydney sun, they dry hard and bake onto the glass, and get much tougher to shift.
-
-A gentle, early clean is kinder to your windows than scrubbing later.
-
-Book your clean on 0485 013 333 or at cloud9windowcleaning.com.au
-
-#WindowCleaningSydney #Cloud9WindowCleaning #GlassCare`,{slides:S('img/w4-bird-droppings',4)}),
  C('reel','Wed 2 Dec','img/reel-christmas-partner.jpg',`Cute Christmas idea: your partner books your window clean... and pays for it ✨🎄
 
 Sparkling glass just in time for the guests, the tree and the summer light.
@@ -533,6 +516,15 @@ Thank you Mary, Catherine and Sofia for taking the time to share your experience
 Ready for your own spotless glass? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:['img/w4-reviews-1.jpg?v=2',...S('img/w4-reviews',5).slice(1)]}),
+ C('carousel','Fri 4 Dec','img/w4-bird-droppings-1.jpg',`Bird droppings on glass? Act early. 🐦
+
+Fresh droppings wipe off easily. Left in the Sydney sun, they dry hard and bake onto the glass, and get much tougher to shift.
+
+A gentle, early clean is kinder to your windows than scrubbing later.
+
+Book your clean on 0485 013 333 or at cloud9windowcleaning.com.au
+
+#WindowCleaningSydney #Cloud9WindowCleaning #GlassCare`,{slides:S('img/w4-bird-droppings',4)}),
  C('reel','Sat 5 Dec','img/reel-warming-up.jpg',`Warming up to make your windows sparkle ✨
 
 Stretched, smiling and ready to go. The Cloud 9 team is all warmed up for summer cleans across the North Shore, Northern Beaches, Sutherland Shire and beyond.
@@ -586,71 +578,14 @@ const HEAD=`<div class="ig-head"><div class="av"><img src="img/logo-white.png" a
 <div class="ig-bio">Trusted window cleaning team in Sydney<br>North Shore · Northern Beaches · Sutherland Shire · 0485 013 333</div>
 <div class="ig-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span></div>`;
 const $=s=>document.querySelector(s);
-/* drag to rearrange: upcoming posts only, days stay with the slot, order saved in this browser */
-const MOVABLE={'ig-dec':new Set(DEC)};
-const SLOTDAY={},DEFAULT={};
-for(const [id,list] of Object.entries(GRIDS)){
- SLOTDAY[id]=list.map(p=>p.day);DEFAULT[id]=[...list];
- if(!MOVABLE[id])continue;
- try{const o=JSON.parse(lsGet('c9order:'+id)||'null');
-  if(Array.isArray(o)&&o.length===list.length&&new Set(o).size===list.length&&o.every(k=>DEFAULT[id][k]))GRIDS[id]=o.map(k=>DEFAULT[id][k]);}catch(e){}
-}
+const SLOTDAY={};
+for(const [id,list] of Object.entries(GRIDS))SLOTDAY[id]=list.map(p=>p.day);
 function dayOf(g,i){return (SLOTDAY[g]&&SLOTDAY[g][i])||GRIDS[g][i].day}
-function canMove(g,p){return !!(MOVABLE[g]&&MOVABLE[g].has(p))}
-function saveOrder(g){lsSet('c9order:'+g,JSON.stringify(GRIDS[g].map(p=>DEFAULT[g].indexOf(p))))}
-function isDefault(g){return GRIDS[g].every((p,i)=>p===DEFAULT[g][i])}
-let dragJust=false;
+
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>`<button class="tile${canMove(id,p)?' mv':''}" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+((id==='ig-dec')?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+'</div>'
-  +(MOVABLE[id]?`<div class="dragbar"><span>Hold and drag a post to move it. The days stay in place.</span><button class="rst"${isDefault(id)?' hidden':''}>Reset order</button></div>`:'');
- $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=e=>{if(dragJust){e.preventDefault();return}openPost(b.dataset.g,+b.dataset.i)};if(b.classList.contains('mv'))dragWire(b)});
- const r=$('#'+id+' .rst');if(r)r.onclick=()=>{GRIDS[id]=[...DEFAULT[id]];try{localStorage.removeItem('c9order:'+id)}catch(e){}renderGrid(id)};
-}
-function dragWire(t){
- let st=null,timer=null,ghost=null,on=false,over=null;
- const g=t.dataset.g;
- const begin=()=>{
-  on=true;t.classList.add('src');
-  const r=t.getBoundingClientRect();
-  ghost=t.cloneNode(true);ghost.className='tile ghost';
-  Object.assign(ghost.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});
-  ghost._dx=st.x-r.left;ghost._dy=st.y-r.top;document.body.appendChild(ghost);
-  if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}
- };
- const move=(x,y)=>{
-  ghost.style.left=(x-ghost._dx)+'px';ghost.style.top=(y-ghost._dy)+'px';
-  ghost.style.display='none';const el=document.elementFromPoint(x,y);ghost.style.display='';
-  const tg=el&&el.closest('.tile.mv');const ok=tg&&tg.dataset.g===g&&tg!==t?tg:null;
-  if(over!==ok){if(over)over.classList.remove('tgt');over=ok;if(over)over.classList.add('tgt')}
- };
- const end=()=>{
-  clearTimeout(timer);timer=null;
-  window.removeEventListener('pointermove',pm);window.removeEventListener('pointerup',pu);window.removeEventListener('pointercancel',pu);
-  document.removeEventListener('touchmove',tm,{passive:false});
-  if(!on){st=null;return}
-  on=false;ghost.remove();ghost=null;t.classList.remove('src');
-  dragJust=true;setTimeout(()=>dragJust=false,60);
-  if(over){const a=+t.dataset.i,b=+over.dataset.i,L=GRIDS[g];const [p]=L.splice(a,1);L.splice(b,0,p);saveOrder(g);renderGrid(g)}
-  over=null;st=null;
- };
- const pm=e=>{
-  if(!st)return;
-  if(!on){const d=Math.hypot(e.clientX-st.x,e.clientY-st.y);
-   if(st.touch){if(d>10)end();return}
-   if(d>6)begin();else return}
-  move(e.clientX,e.clientY);
- };
- const pu=()=>end();
- const tm=e=>{if(on)e.preventDefault()};
- t.addEventListener('pointerdown',e=>{
-  if(e.button>0)return;
-  st={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse'};
-  window.addEventListener('pointermove',pm);window.addEventListener('pointerup',pu);window.addEventListener('pointercancel',pu);
-  document.addEventListener('touchmove',tm,{passive:false});
-  if(st.touch)timer=setTimeout(()=>{timer=null;begin();move(st.x,st.y)},320);
- });
- t.addEventListener('contextmenu',e=>{if(on||timer)e.preventDefault()});
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+((id==='ig-dec')?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+'</div>';
+ $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=()=>openPost(b.dataset.g,+b.dataset.i)});
 }
 for(const id of Object.keys(GRIDS))renderGrid(id);
 
