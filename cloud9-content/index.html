@@ -531,7 +531,7 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 for(const p of [...NEXT,...DEC]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov','Fri 27 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
+ 'ig-dec':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
  'ig-next':[...NEXT].reverse().concat([W2[5],JAMES]),
  'ig-w2':[...W2].reverse().concat([...W1].reverse().slice(0,3)),
  'ig-w1':[...W1].reverse()
@@ -556,7 +556,7 @@ function isDefault(g){return GRIDS[g].every((p,i)=>p===DEFAULT[g][i])}
 let dragJust=false;
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>`<button class="tile${p.live&&id==='ig-next'?' live':''}${canMove(id,p)?' mv':''}" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+(id==='ig-next'?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+'</div>'
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>`<button class="tile${p.live&&id==='ig-next'?' live':''}${canMove(id,p)?' mv':''}" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+((id==='ig-next'||id==='ig-dec')?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+'</div>'
   +(MOVABLE[id]?`<div class="dragbar"><span>Hold and drag a post to move it. The days stay in place.</span><button class="rst"${isDefault(id)?' hidden':''}>Reset order</button></div>`:'');
  $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=e=>{if(dragJust){e.preventDefault();return}openPost(b.dataset.g,+b.dataset.i)};if(b.classList.contains('mv'))dragWire(b)});
  const r=$('#'+id+' .rst');if(r)r.onclick=()=>{GRIDS[id]=[...DEFAULT[id]];try{localStorage.removeItem('c9order:'+id)}catch(e){}renderGrid(id)};
