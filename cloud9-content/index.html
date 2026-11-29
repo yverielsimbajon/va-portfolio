@@ -138,7 +138,9 @@ footer{text-align:center;padding:30px 16px 50px;color:var(--soft);font-size:13px
  .pnav{display:none}
 }
 /* platform switch */
-.plat{display:inline-flex;gap:10px;margin-top:26px;background:rgba(255,255,255,.14);padding:5px;border-radius:40px}
+.hero{padding-bottom:150px}
+.platbar{position:sticky;top:68px;z-index:19;display:flex;justify-content:center;margin:-124px 0 72px;pointer-events:none}
+.plat{display:inline-flex;gap:10px;background:#4C80FF;padding:5px;border-radius:40px;pointer-events:auto;box-shadow:0 6px 20px rgba(15,37,71,.18)}
 .plat button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font-size:15px;font-weight:700;padding:10px 22px;border-radius:30px;cursor:pointer}
 .plat button svg{width:18px;height:18px}
 .plat button.on{background:#fff;color:var(--royal)}
@@ -185,11 +187,14 @@ body.li nav .links{visibility:hidden}
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
   <div class="date">November 30 to December 6</div>
-  <div class="plat" role="tablist">
+
+</div></header>
+<div class="platbar">
+<div class="plat" role="tablist">
     <button class="on" data-v="ig" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
     <button data-v="li" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.770 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</button>
   </div>
-</div></header>
+</div>
 
 <div id="v-ig">
 <section id="next"><div class="wrap">
