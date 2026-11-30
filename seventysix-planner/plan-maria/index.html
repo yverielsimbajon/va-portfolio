@@ -660,7 +660,7 @@ function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;
  const items=X.VID.filter(t=>!hid.includes(t)).concat(add);
  const got=t=>{if(t in X.VM)return X.VM[t];const v=w2ls(kb+'|'+t);return v===null?X.VDEF.has(t):v==='1'};
  const n=items.filter(got).length;
- CK.innerHTML=`<h4>${nm} this week to make (14) <span class="cnt">${n} of ${items.length} done</span></h4><ol>`+items.map((t,i)=>{const ok=got(t);
+ CK.innerHTML=`<h4>${nm} this week to make (${X.ONE?7:14}) <span class="cnt">${n} of ${items.length} done</span></h4><ol>`+items.map((t,i)=>{const ok=got(t);
   return `<li class="${ok?'dn':''}"><input type="checkbox" id="vk-${X.id}-${i}" data-i="${i}"${ok?' checked':''}><label for="vk-${X.id}-${i}"><b>${t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</b></label><button class="vx" data-i="${i}" aria-label="Delete" title="Delete from the planner">×</button></li>`}).join('')+
   `</ol><form class="vadd"><input type="text" placeholder="Add a video, e.g. Trendy video transformation · Emma" aria-label="Add a video"><button>Add</button></form>`;
  CK.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const t=items[c.dataset.i];X.VM[t]=c.checked;w2ls(kb+'|'+t,c.checked?'1':'0');drawVid(X,nm)});
