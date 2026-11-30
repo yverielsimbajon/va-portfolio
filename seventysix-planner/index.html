@@ -375,7 +375,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
     </div>
   </div>
 </section>
-<div class="wrap feedhead" id="week2-dun"><div class="caps">Instagram feed · Great Dunmow</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">Great Dunmow · 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">14 posts, 2 a day (6:30 am and 8:30 pm UK), white 76 logo: the girls' hair by Kimmy, Madison, Gabriella, Nicky, Claudia and Leah, trend reels and the "It's never just hair" carousel, Kelsey's statement smokey liner and the 1:1 makeup lesson carousel, a gift voucher, a wet hair tip, meet Nicky, why Dunmow clients choose Seventy Six and a lovely client review. Tap any post, or any line in the schedule, to see it with its caption.</p></div>
+<div class="wrap feedhead" id="week2-dun"><div class="caps">Instagram feed · Great Dunmow</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">Great Dunmow · 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">14 posts, 2 a day (6:30 am and 8:30 pm UK), white 76 logo: the girls' hair by Kimmy, Madison, Gabriella, Nicky, Claudia and Leah, trend reels including a cute Christmas gift voucher idea, the "It's never just hair" carousel, Kelsey's statement smokey liner and the 1:1 makeup lesson carousel, a gift voucher, a wet hair tip, why Dunmow clients choose Seventy Six and a lovely client review. Tap any post, or any line in the schedule, to see it with its caption.</p></div>
 <div class="wrap main">
   <div class="phone">
     <div class="ig-head"><div class="av" style="background:#fff"><img src="img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><small>SEVENTYSIX | GREAT DUNMOW SALON</small><small>Beauty, cosmetic &amp; personal care</small></div></div>
@@ -467,7 +467,7 @@ Swipe to learn how to recreate it ➡️
 1 to 1 makeup lessons at 76 Chelmsford, WhatsApp or text 07432 027611 to book 💄
 
 #seventysixsalon #makeupartist #fullglam #chelmsfordmakeup #makeuplesson`], /* Maria 28 Nov: same Kelsey full glam (was 'glowy base', Kimmy 29 Nov) + lesson CTA carousel as Dunmow (slide 3 logo already black), replaces the single makeup photo (moved to Ready for Week 3) */
- ['gta','reel','TREND · GTA 6 = a fresh set of extensions · Salon','img/wk2/c-gta-madi.jpg',[],'video/wk2-gta-extensions.mp4?v=3',`Fresh set of extensions, fresh level of excited 🖤
+ ['gta','reel','TREND · GTA 6 = a fresh set of extensions · Salon','img/wk2/c-gta-madi-cover.jpg',[],'video/wk2-gta-extensions.mp4?v=3',`Fresh set of extensions, fresh level of excited 🖤
 
 Extensions at 76 Chelmsford, WhatsApp or text 07432 027611 to book 💕
 
@@ -681,6 +681,8 @@ W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christ
 W2D.VID=['✓Hair carousel · Autumn brunette · Kimmy (moved from Chelmsford)','✓Trendy video transformation · Nicky · Dear Santa','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)','✓Hair carousel · Rich autumn copper · Claudia','✓Trendy video transformation · Leah · New clothes are nice','✓Trendy video transformation · Madison · I trust you','✓Trendy video transformation · Gabriella · Can I see some of your work','✓Trendy carousel · general (salon) · It’s never just hair','✓Trendy video · general (salon / team) · Cute Christmas idea','✓Hair carousel · Blonde with extensions · Madison','✓Hair carousel · Bright blonde curls · Gabriella','✓Makeup look · Statement smokey liner + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','✓Review · Siobhan · short bob'];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';
+/* Maria 30 Nov: Dunmow Week 2 order = Maria's plan-maria arrangement (Mon 6:30 am first) */
+{const R={};[...W2D.L,...W2D.X].forEach(r=>R[r[0]]=r);const O=['drev1','wet','madtrust','dvch','base','leahclothes','gabswork','shop','dtrend','mua5','nickysanta','dautumn','copper','xmasidea'];W2D.X=[...W2D.L,...W2D.X].filter(r=>!O.includes(r[0]));W2D.L=O.map(k=>R[k]);O.forEach(k=>delete W2D.N[k])}
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>!X.keep||X.keep.includes(k))};
 [W2C,W2D].forEach(w2O);
