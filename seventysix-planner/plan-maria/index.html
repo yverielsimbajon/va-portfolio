@@ -114,7 +114,7 @@ header p{color:#4A423D;margin-top:8px}
 .pm .sz{visibility:hidden}
 .pm .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pm .track::-webkit-scrollbar{display:none}
-.pm .track img{flex:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
+.pm .track img,.track video{flex:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
 .pm .sa{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:opacity .2s}
 .pm .sa svg{width:14px;height:14px}.pm .sa.p{left:12px}.pm .sa.n{right:12px}
 .pm .dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:4px}
@@ -555,11 +555,13 @@ Swipe to see each step ➡️
 Collab: @khillbeauty
 
 #seventysixsalon #makeuplesson #makeupartist #dunmowmakeup #essexmakeup`], /* Maria 28 Nov: Kelsey 1:1 lesson carousel v4 (9 slides) on Dunmow Fri 4 Dec 8:30 pm, replaces the Option 5 photo */
- ['shop','photo','76 Dunmow · Salon','../img/wk2/d-shop.jpg',[],'',`Come and see us at 76 Great Dunmow 🌿
+ ['shop','carousel','Why Dunmow clients keep choosing Seventy Six · Salon','../img/wk2/d-why/1.jpg',[2,3,4,5,6].map(i=>`../img/wk2/d-why/${i}.${i==3||i==5?'mp4':'jpg'}`),'',`Why Dunmow clients keep choosing Seventy Six ✨
 
-WhatsApp or text 07432 027611 to book ✨
+Swipe to see why ➡️
 
-#seventysixsalon #greatdunmow #dunmowhair #essexhairdresser`],
+Ready for your glow-up? WhatsApp or text 07432 027611 💕
+
+#seventysixsalon #greatdunmow #dunmowhair #essexhairdresser #hairsalon`], /* Maria 30 Nov: 6-slide salon carousel (shopfront from khillbeauty IG DZuU-Q4MOoV + inside DaGcQOBNJ4A, slides 3 + 5 = boomerang videos Gabs/Madi with overlay), replaces the single shop photo */
  ['kimmyxmas','reel','TREND · NEW Dunmow trend video · Kimmy','../img/wk2/d-need.jpg',[],'',`Fresh coloured hair & a bouncy blowdry by our amazing stylist Kimmy 🎄✨
 
 #seventysixsalon #haircolour #essexhair #christmashair #blowdry`], /* Maria 28 Nov: Kimmy 'what do you want for Christmas' trend reel (4K 20:43), replaces the 'Dunmow hair · needed' placeholder */
@@ -606,7 +608,7 @@ W2D.VID=['Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelms
 W2C.id='c';W2D.id='d';
 /* Maria 29 Nov: checklist line -> its post, so the × on a line also deletes that post from the planner */
 W2C.VK={'Trendy video transformation · Kimmy · What do you want for Christmas':'kimmyxmas','Trendy video transformation · Emma':'trust','Emily · post her work when she sends it':'emilyswe','Trendy video transformation · Claudia':'claudia','Trendy video transformation · Rachael':'rachartist','Hair carousel · Restyle bob · Kimmy':'bob','Trendy video · general (salon) · GTA 6 extensions':'gta','Makeup look · Perfect full glam makeup + lesson CTA · Kelsey':'cmkp','Makeup lesson · Inside our 1:1 lesson carousel · Kelsey':'mua5','Gift voucher post (Option 2)':'cvch','Tip · Why does blonde hair need aftercare?':'after','Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)':'mua6','Trendy video · general (salon) · Your sign to go brunette':'brunette','Review · What Chelmsford girls are saying':'crev'};
-W2D.VK={'Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelmsford Christmas one)':'kimmyxmas','Trendy video transformation · Nicky · Dear Santa':'nickysanta','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)':'claudia','Trendy carousel · general (salon) · It’s never just hair':'dtrend','Trendy video · general (salon / team) · Cute Christmas idea':'xmasidea','Hair carousel · Blonde with extensions · Madison':'madi','Trendy video transformation · Gabriella · Can I see some of your work':'gabswork','Hair carousel · Bright blonde curls · Gabriella':'curls','Makeup look · Statement smokey liner + lesson CTA · Kelsey':'base','Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)':'mua5','Gift voucher post (Option 2)':'dvch','Tip · Why you should never straighten wet hair':'wet','Salon · 76 Dunmow shop':'shop','Team · Meet Nicky':'nicky','Review · Siobhan · short bob':'drev1'};
+W2D.VK={'Trendy video transformation · Kimmy · NEW for Dunmow (not the Chelmsford Christmas one)':'kimmyxmas','Trendy video transformation · Nicky · Dear Santa':'nickysanta','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)':'claudia','Trendy carousel · general (salon) · It’s never just hair':'dtrend','Trendy video · general (salon / team) · Cute Christmas idea':'xmasidea','Hair carousel · Blonde with extensions · Madison':'madi','Trendy video transformation · Gabriella · Can I see some of your work':'gabswork','Hair carousel · Bright blonde curls · Gabriella':'curls','Makeup look · Statement smokey liner + lesson CTA · Kelsey':'base','Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)':'mua5','Gift voucher post (Option 2)':'dvch','Tip · Why you should never straighten wet hair':'wet','Salon · Why Dunmow clients keep choosing Seventy Six (carousel)':'shop','Team · Meet Nicky':'nicky','Review · Siobhan · short bob':'drev1'};
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 /* deleted posts (saved in this browser): gone from the feed and Week 3 list, their posting slot shows as open */
 [W2C,W2D].forEach(X=>{X.DEL=new Set();try{JSON.parse(w2ls('w2del-'+X.id)||'[]').forEach(k=>X.DEL.add(k))}catch(e){}});
@@ -723,7 +725,7 @@ function openW2(X,k){CUR={X,k};SI=0;
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 3':w2f(li>>1)+' · '+(li%2===0?'6:30 am':'8:30 pm')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
-  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
+  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
  const AV=chelm?'<div class="pav" style="background:#000"><img src="../img/logo-white.png" alt=""></div>':'<div class="pav" style="background:#fff"><img src="../img/logo-black.png" alt=""></div>';
  const HN=chelm?'seventysixsalon':'seventysixsalon_dunmow';
  $('#pc').innerHTML=`<div class="pm">${media}</div><div class="ps">
