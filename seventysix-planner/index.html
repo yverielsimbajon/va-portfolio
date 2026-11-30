@@ -114,7 +114,7 @@ header p{color:#4A423D;margin-top:8px}
 .pm .sz{visibility:hidden}
 .pm .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pm .track::-webkit-scrollbar{display:none}
-.pm .track img{flex:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
+.pm .track img,.pm .track video{flex:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
 .pm .sa{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:opacity .2s}
 .pm .sa svg{width:14px;height:14px}.pm .sa.p{left:12px}.pm .sa.n{right:12px}
 .pm .dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:4px}
@@ -314,7 +314,7 @@ body.kim .st-row figcaption b{font-size:22px}
 .draghint{font-size:12.5px;color:#4A423D;text-align:center;margin:8px 0 0}.draghint button{background:none;border:0;color:var(--green);text-decoration:underline;cursor:pointer;font:inherit;font-size:12.5px}
 .vchk .sm{display:block;font-size:12.5px;color:#4A423D}.vchk .cnt{float:right;font-size:12.5px;letter-spacing:0;text-transform:none;color:#4A423D;font-weight:600}
 body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{display:none!important}
-.stplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(21,21,21,.55);color:#fff;font-size:18px;line-height:46px;text-align:center;padding-left:3px}
+.stplay{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:rgba(21,21,21,.55);color:#fff;font-size:13px;line-height:32px;text-align:center;padding-left:3px}
 .stbox video{max-height:84vh;max-width:100%;border-radius:10px}
 .tbabox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:46px 20px;text-align:center;margin-top:18px}
 .tbabox b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,5vw,44px);line-height:1.05}
@@ -331,18 +331,18 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 <body class="kim">
 <nav class="knav"><div class="wrap">
  <a class="brand" href="#top"><img src="img/logo-black.png" alt="76"><span>Seventy Six</span></a>
- <div class="links"><a href="#week2-chelm">Chelmsford feed</a><a href="#stories">Chelmsford stories</a><a href="#week2-dun">Dunmow</a></div>
+ <div class="links"><a href="#week2-chelm">Chelmsford feed</a><a href="#stories">Chelmsford stories</a><a href="#week2-dun">Dunmow feed</a><a href="#stories-dun">Dunmow stories</a><a href="#week3">Week 3</a></div>
 </div></nav>
 <section class="khero" id="top"><div class="wrap">
  <img src="img/logo-black.png" alt="Seventy Six Salon logo">
  <div class="name">Seventy Six Salon</div>
  <div class="sub">Chelmsford · Great Dunmow</div>
  <h1>Your Week<br>30 November to 6 December</h1>
- <p>Hi Kimmy! Here is next week for Chelmsford, all in the Soft Nude, forest green and black style: the Instagram feed with every post, reel and caption, the posting schedule, and the stories for each day. Great Dunmow is being arranged and will be added here soon. Tap anything to see it big.</p>
+ <p>Hi Kimmy! Here is this week for Chelmsford and Great Dunmow, all in the Soft Nude, forest green and black style: each Instagram feed with every post, reel and caption, the posting schedules, and the stories for each day. Week 3 is being arranged and will be added here soon. Tap anything to see it big.</p>
  <div class="for">Prepared for Kimmy</div>
  <div class="by">by Maria · The Maria Office</div>
 </div></section>
-<div class="wrap feedhead" id="week2-chelm"><div class="caps">Instagram feed · Chelmsford</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">Chelmsford · 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">14 posts, 2 a day (6:30 am and 8:30 pm UK): the girls\' hair by Kimmy, Emma, Emily, Claudia and Rachael, trend reels, Kelsey\'s makeup and two 1:1 makeup lesson carousels, a gift voucher, a blonde aftercare tip and your lovely reviews. Tap any post, or any line in the schedule, to see it with its caption.</p></div>
+<div class="wrap feedhead" id="week2-chelm"><div class="caps">Instagram feed · Chelmsford</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">Chelmsford · 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">14 posts, 2 a day (6:30 am and 8:30 pm UK): the girls' hair by Kimmy, Emma, Emily, Claudia and Rachael, trend reels, Kelsey's makeup and two 1:1 makeup lesson carousels, a gift voucher, a blonde aftercare tip and your lovely reviews. Tap any post, or any line in the schedule, to see it with its caption.</p></div>
 <div class="wrap main">
   <div class="phone">
     <div class="ig-head"><div class="av" style="background:#000"><img src="img/logo-white.png" alt=""></div><div><b>seventysixsalon</b><small>SEVENTYSIX | CHELMSFORD SALON</small><small>Beauty, cosmetic &amp; personal care</small></div></div>
@@ -375,10 +375,43 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
     </div>
   </div>
 </section>
-<section class="wrap sec" id="week2-dun">
-  <div class="caps">Instagram feed + stories · Great Dunmow</div>
-  <h2>Great Dunmow · 30 November to 6 December</h2>
-  <div class="tbabox"><b>To be arranged</b><span>Dunmow's feed, stories and schedule for this week are being put together and will be added here soon.</span></div>
+<div class="wrap feedhead" id="week2-dun"><div class="caps">Instagram feed · Great Dunmow</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">Great Dunmow · 30 November to 6 December</h2><p style="color:#4A423D;margin-top:6px">14 posts, 2 a day (6:30 am and 8:30 pm UK), white 76 logo: the girls' hair by Kimmy, Madison, Gabriella, Nicky, Claudia and Leah, trend reels and the "It's never just hair" carousel, Kelsey's statement smokey liner and the 1:1 makeup lesson carousel, a gift voucher, a wet hair tip, meet Nicky, why Dunmow clients choose Seventy Six and a lovely client review. Tap any post, or any line in the schedule, to see it with its caption.</p></div>
+<div class="wrap main">
+  <div class="phone">
+    <div class="ig-head"><div class="av" style="background:#fff"><img src="img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><small>SEVENTYSIX | GREAT DUNMOW SALON</small><small>Beauty, cosmetic &amp; personal care</small></div></div>
+    <div class="ig-bio">HAIR • MAKEUP • BRIDAL<br>Colour, Cut &amp; Extension specialists</div>
+    <div class="ig-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span></div>
+    <div class="grid" id="w2grid-d"></div>
+  </div>
+  <div class="side"><div class="dunplan" id="w2plan-d"></div></div>
+</div>
+<section class="wrap sec" id="stories-dun">
+  <div class="caps">Stories · Great Dunmow</div>
+  <h2>Great Dunmow stories · 30 November to 6 December</h2>
+  <p class="lead">Two stories every day at <b>8 am</b> and <b>12 pm UK</b>, swapping each day: availability (every day before today crossed off as fully booked), plus an engagement story (poll, question box or emoji slider), the gift vouchers or the 1:1 makeup lesson. Posted by hand each morning with music, stickers added in Instagram. Tap any story to see it big.</p>
+  <div class="st-salon"><h3>Great Dunmow <span>White 76 logo</span></h3>
+    <div class="st-row">
+      <figure><button style="position:relative" data-vid="video/wk2-story-d-1-am.mp4"><img src="img/wk2/stories-d/1-am-poster.jpg" alt="Availability this week (video)" loading="lazy"><span class="stplay" aria-hidden="true">&#9654;</span></button><figcaption><b>Mon 8 am</b> · Availability this week (video)</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/1-pm.jpg" alt="Question box: what's your hair plan for Christmas? · Madi's blonde" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add question</span></button><figcaption><b>Mon 12 pm</b> · Question box: what's your hair plan for Christmas? · Madi's blonde</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/2-am.jpg" alt="1:1 makeup lesson" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add WhatsApp</span></button><figcaption><b>Tue 8 am</b> · 1:1 makeup lesson</figcaption></figure>
+      <figure><button style="position:relative" data-vid="video/wk2-story-d-2-pm.mp4"><img src="img/wk2/stories-d/2-pm-poster.jpg" alt="Availability this week (video)" loading="lazy"><span class="stplay" aria-hidden="true">&#9654;</span></button><figcaption><b>Tue 12 pm</b> · Availability this week (video)</figcaption></figure>
+      <figure><button style="position:relative" data-vid="video/wk2-story-d-3-am.mp4"><img src="img/wk2/stories-d/3-am-poster.jpg" alt="Availability (Tue fully booked) (video)" loading="lazy"><span class="stplay" aria-hidden="true">&#9654;</span></button><figcaption><b>Wed 8 am</b> · Availability (Tue fully booked) (video)</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/3-pm.jpg" alt="Poll: sleek or bouncy for the Christmas party?" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add poll</span></button><figcaption><b>Wed 12 pm</b> · Poll: sleek or bouncy for the Christmas party?</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/4-am.jpg" alt="Gift vouchers · Christmas sorted" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add WhatsApp</span></button><figcaption><b>Thu 8 am</b> · Gift vouchers · Christmas sorted</figcaption></figure>
+      <figure><button style="position:relative" data-vid="video/wk2-story-d-4-pm.mp4"><img src="img/wk2/stories-d/4-pm-poster.jpg" alt="Availability (Tue + Wed fully booked) (video)" loading="lazy"><span class="stplay" aria-hidden="true">&#9654;</span></button><figcaption><b>Thu 12 pm</b> · Availability (Tue + Wed fully booked) (video)</figcaption></figure>
+      <figure><button style="position:relative" data-vid="video/wk2-story-d-5-am.mp4"><img src="img/wk2/stories-d/5-am-poster.jpg" alt="Availability · last spots today (Tue + Wed + Thu fully booked) (video)" loading="lazy"><span class="stplay" aria-hidden="true">&#9654;</span></button><figcaption><b>Fri 8 am</b> · Availability · last spots today (Tue + Wed + Thu fully booked) (video)</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/5-pm.jpg" alt="Emoji slider: how much do you love this hair? · Gabriella's blonde waves" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add slider</span></button><figcaption><b>Fri 12 pm</b> · Emoji slider: how much do you love this hair? · Gabriella's blonde waves</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/6-am.jpg" alt="Question box: got a hair question? · Claudia's creamy blonde" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add question</span></button><figcaption><b>Sat 8 am</b> · Question box: got a hair question? · Claudia's creamy blonde</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/6-pm.jpg" alt="Poll: cool or warm blonde this winter?" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add poll</span></button><figcaption><b>Sat 12 pm</b> · Poll: cool or warm blonde this winter?</figcaption></figure>
+      <figure><button style="position:relative" data-vid="video/wk2-story-c-7-am.mp4"><img src="img/wk2/stories-c/7-am-poster.jpg" alt="Gift vouchers · The gift of great hair (video)" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add WhatsApp</span><span class="stplay" aria-hidden="true">&#9654;</span></button><figcaption><b>Sun 8 am</b> · Gift vouchers · The gift of great hair (video)</figcaption></figure>
+      <figure><button style="position:relative"><img src="img/wk2/stories-d/7-pm.jpg" alt="Emoji slider: how much do you love this hair? · Madi's copper" loading="lazy"><span style="position:absolute;left:6px;top:6px;background:rgba(248,243,239,.94);font:700 9.5px/1 'Open Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px">Add slider</span></button><figcaption><b>Sun 12 pm</b> · Emoji slider: how much do you love this hair? · Madi's copper</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="wrap sec" id="week3">
+  <div class="caps">Next week · Week 3</div>
+  <h2>Week 3 · 7 to 13 December</h2>
+  <div class="tbabox"><b>To be arranged</b><span>Next week's feeds, stories and schedules for Chelmsford and Great Dunmow are being put together and will be added here soon.</span></div>
 </section>
 <div class="stbox" id="stbox"><button class="sx" aria-label="Close">×</button><button class="snav sprev" aria-label="Previous story">‹</button><img alt=""><video playsinline loop controls style="display:none"></video><button class="snav snext" aria-label="Next story">›</button><div class="slbl"></div><div class="sdots"></div></div>
 <footer>Prepared for Kimmy · by Maria · The Maria Office<br><a class="lastwk" href="week-1/">Last week · 23 to 29 November</a></footer>
@@ -423,7 +456,7 @@ Swipe to see the before 👉
 
 #seventysixsalon #restyle #bob #longtoshort #essexhairdresser`], /* Maria 29 Nov: Kimmy restyle bob carousel back in Week 2 (Tue 1 Dec 6:30 am), replaces Autumn brunette (moved to Ready for Week 3) */
  ['cvch','photo','Christmas gift vouchers · Option 2','img/voucher-ad/ad2-feed-brunette.jpg',[],'',DRCAP.voucher],
- ['trust','reel','TREND · “Can I see some of your work?” → “Yes” · Emma','img/wk2/c-emmawork.jpg?v=1',[],'video/wk2-emma-work.mp4?v=2',`Just look 👀
+ ['trust','reel','TREND · “Can I see some of your work?” → “Yes” · Emma','img/wk2/c-emmawork.jpg?v=1',[],'video/wk2-emma-work-bold.mp4?v=2',`Just look 👀
 
 Hair by our amazing stylist Emma ✨
 
@@ -438,7 +471,7 @@ Swipe to learn how to recreate it ➡️
 
 Extensions at 76 Chelmsford, WhatsApp or text 07432 027611 to book 💕
 
-#seventysixsalon #chelmsfordhair #hairextensions #essexhairdresser #hairgoals`], /* Maria 28 Nov: GTA 6 extensions trend reel (HD 11:43), replaces the 'Can I see some of your work' trend placeholder */
+#seventysixsalon #chelmsfordhair #hairextensions #essexhairdresser #hairgoals`], /* Maria 28 Nov: GTA 6 extensions trend reel (HD 11:43), replaces the 'Can I see some of your work' trend placeholder. Kimmy 30 Nov: not all clips were extensions -> every shot + cover now Madi's own extension posts (IG DerqHXqih9E, DbbHxxujMAE, DcWgTHTDHYy); then before -> after slider reveals (make_slider.py, before = DbbHxxujMAE-4); v8 clean: still photos, one smooth sweep, no video */
  ['rachartist','reel','TREND · “I’m an artist!” → “What kind of art?” · Rachael','img/wk2/c-rachartist.jpg',[],'video/wk2-rachael-artist.mp4',`Every client is a new canvas 🎨
 
 Hair by our amazing stylist Rachael ✨
@@ -493,11 +526,6 @@ To book with Rachael, WhatsApp or text 07432 027611 💕
  ['cmkpold','photo','Makeup look · Kelsey (khillbeauty)','img/wk2/c-makeup.jpg',[],'',`Glowy, fresh makeup by our amazing makeup artist ✨
 
 #seventysixsalon #makeupartist #chelmsfordmakeup #essexmakeup #glowmakeup`],
- ['autumn','carousel','Autumn brunette · Kimmy','img/wk2/c-autumn-1.jpg',w2s('c-autumn',3),'',`Autumn brunette by our amazing stylist Kimmy 🤎
-
-Look at that shine ✨
-
-#seventysixsalon #brunettehair #darkchocolate #chelmsfordhair #essexhairdresser`],
  ['team','photo','The 76 Chelmsford girls · Team','img/wk2/c-team.jpg',[],'',`The 76 Chelmsford girls 💕
 
 Colour, cut, extensions and makeup, all under one roof. WhatsApp or text 07432 027611 to book ✨
@@ -544,58 +572,93 @@ To book with Emma, WhatsApp or text 07432 027611 💕
 
 #seventysixsalon #chelmsfordhair #blondehighlights #essexhairdresser #blowdry`]]};
 const W2D={L:[
- ['drev1','photo','Client review','img/wk2/review-black.jpg',[],'',W2REV.replace('#essex','#dunmowhair #essex'),'Need 1 new Goldie review'],
+ ['drev1','photo','Client review · Siobhan · short bob','img/wk2/d-review-siobhan.jpg',[],'',`Love notes ✨ Thank you so much Siobhan for your kind words, we're so happy you love your new short bob 💕
+
+#seventysixsalon #clientlove #shortbob #dunmowhair #essexhairdresser`], /* Maria 29 Nov: Siobhan's review (22 Oct 2026), black review poster, Mon 30 Nov 6:30 am */
  ['madi','carousel','Blonde with extensions · Madison','img/wk2/d-madi-1.jpg',w2s('d-madi',3),'',`Blonde with extensions by our amazing stylist Madison ✨
 
 #seventysixsalon #hairextensions #blondehair #dunmowhair #essexhairdresser`],
- ['base','carousel','Perfect full glam makeup · Kelsey · + 1:1 lesson CTA','img/wk2/d-base-cta/1.jpg',['img/wk2/d-base-cta/2.jpg?v=2','img/wk2/d-base-cta/3.jpg'],'',`Perfect full glam makeup by our amazing makeup artist Kelsey, modelled by Kelsey ✨
+ ['base','carousel','Statement smokey liner · Kelsey · + 1:1 lesson CTA','img/wk2/d-smokey-liner/1.jpg',['img/wk2/d-smokey-liner/2.jpg','img/wk2/d-smokey-liner/3.jpg?v=2'],'',`A statement smokey liner by our amazing makeup artist Kelsey ✨
 Swipe to learn how to recreate it ➡️
 
 1 to 1 makeup lessons at 76 Dunmow, WhatsApp or text 07432 027611 to book 💄
 
-#seventysixsalon #makeupartist #fullglam #dunmowmakeup #makeuplesson`], /* Maria 28 Nov: designed 3-slide version, slide 3 = makeup 1:1 lesson CTA */
+#seventysixsalon #makeupartist #smokeyliner #dunmowmakeup #makeuplesson`], /* Maria 30 Nov: Kelsey's statement smokey liner (her IG post DXZTNNNjLSD, watermark removed) + lesson CTA, replaces the full glam carousel on Dunmow (full glam stays on Chelmsford) */
  ['dvch','photo','Christmas gift vouchers · Option 2','img/voucher-ad/ad2-feed-brunette.jpg',[],'',DRCAP.voucher],
- ['waves','photo','Soft blonde waves · Gabriella','img/wk2/d-gabswaves.jpg',[],'',`Soft blonde waves by our amazing stylist Gabriella ✨
+ ['gabswork','reel','TREND · “Can I see some of your work?” “Yes” · Gabriella','img/wk2/d-gabswork.jpg',[],'video/wk2-gabs-work-d.mp4',`Can I see some of your work? Of course 🥹
+Hair by our amazing stylist Gabriella ✨
 
-#seventysixsalon #blondehair #softwaves #dunmowhair #essexhairdresser`],
+#seventysixsalon #dunmowhair #greatdunmow #blondehair #essexhair`], /* Maria 30 Nov: Gabriella trend reel (inspo-22, Beauty And A Beat from 0:42), cover = her green-top soft blonde photo; takes the Wed 2 Dec 6:30 am slot, soft waves photo (already a tile in the reel) moved to extras */
  ['nicky','photo','Meet Nicky · Team','img/wk2/d-nicky.jpg',[],'',`Meet Nicky 💕 One of the lovely girls at 76 Great Dunmow.
 
 WhatsApp or text 07432 027611 to book with Nicky ✨
 
 #seventysixsalon #team76 #dunmowhair #essexhairdresser`],
- ['claudia','reel','TREND · “working hard to make everyone hotter” · Claudia','img/wk2/claudia-hotter.jpg',[],'video/wk2-claudia-hotter-d.mp4',`Working hard to make everyone hotter 🔥 Hair by our amazing stylist Claudia ✨
+ ['copper','carousel','Rich autumn copper · Claudia','img/wk2/d-copper/1.jpg',[2,3,4].map(i=>`img/wk2/d-copper/${i}.jpg`),'',`Rich autumn copper and Remi Cachet extensions by our amazing stylist Claudia 🧡🤎
+Swipe to see every angle ➡️
 
-To book with Claudia, WhatsApp or text 07432 027611 💕
+#seventysixsalon #copperhair #remicachet #hairextensions #essexhair`], /* Maria 30 Nov: Claudia autumn copper carousel (4 slides, old slide 2 removed, her IG post DeMu3Ryjh6Z) takes the Claudia slot; the Claudia trend reel placeholder moved to extras */
+ ['dtrend','carousel','TREND · “It’s never just hair” carousel','img/wk2/d-neverhair/1.jpg?v=2',[2,3,4,5,6,7,8,9,10,11].map(i=>`img/wk2/d-neverhair/${i}.jpg`),'',`It's never just hair ✨
+Swipe through, which one is you? 👀
 
-#seventysixsalon #dunmowhair #greatdunmow #essexhairdresser #hairgoals`], /* Maria 28 Nov: Claudia trend reel (Dunmow 4K 19:54), fills the first 'Dunmow hair needed' gap */
- ['dtrend','reel','TREND · “What a privilege it is to be someone’s hair girl”','img/wk2/d-trend.jpg',[],'',`Best job ever 🥹🤍
+#seventysixsalon #greatdunmow #dunmowhairdresser #essexhairsalon #blowdry`], /* Maria 29 Nov: 'It's never just hair' trend carousel (11 slides, dark overlay) fills Thu 3 Dec 8:30 pm; 'hair girl' trend reel still to make, moved to Week 3 */
+ ['nickysanta','reel','TREND · “Dear Santa, make my blonde look like this” · Nicky','img/wk2/c-nickysanta.jpg?v=2',[],'video/wk2-nicky-santa-d.mp4',`Dear Santa... 🎄 Blonde by our amazing stylist Nicky ✨
 
-#seventysixsalon #dunmowhair #greatdunmow #essexhairdresser #hairgirl`,'To make: trend reel, one line on screen over a real hair video'],
- ['sleek','photo','Sleek, glossy blonde · Nicky','img/wk2/d-nickywork.jpg',[],'',`Sleek, glossy blonde by our amazing stylist Nicky ✨
-
-#seventysixsalon #blondehair #glossyhair #dunmowhair #essexhairdresser`,'Check the service name'],
+#seventysixsalon #blondehair #dunmowhair #essexhair #christmashair`], /* Kimmy 29 Nov: moved from Chelmsford (Nicky doesn't work at Chelmsford), Dunmow 4K 18:42 / HD 18:40, replaces Nicky sleek photo (moved to extras) */
  ['mua5','carousel','Inside our 1:1 Makeup Lesson · Kelsey · collab','img/wk2/kel-lesson-v4/1.jpg',[2,3,4,5,6,7,8,9].map(i=>`img/wk2/kel-lesson-v4/${i}.jpg${i==9?"?v=2":""}`),'',`Inside our 1:1 makeup lesson with our amazing makeup artist Kelsey 💄
 Swipe to see each step ➡️
 
 Collab: @khillbeauty
 
 #seventysixsalon #makeuplesson #makeupartist #dunmowmakeup #essexmakeup`], /* Maria 28 Nov: Kelsey 1:1 lesson carousel v4 (9 slides) on Dunmow Fri 4 Dec 8:30 pm, replaces the Option 5 photo */
- ['shop','photo','76 Dunmow · Salon','img/wk2/d-shop.jpg',[],'',`Come and see us at 76 Great Dunmow 🌿
+ ['shop','carousel','Why Dunmow clients keep choosing Seventy Six · Salon','img/wk2/d-why/1.jpg',[2,3,4,5,6].map(i=>`img/wk2/d-why/${i}.${i==3||i==5?'mp4':'jpg'}`),'',`Why Dunmow clients keep choosing Seventy Six ✨
 
-WhatsApp or text 07432 027611 to book ✨
+Swipe to see why ➡️
 
-#seventysixsalon #greatdunmow #dunmowhair #essexhairdresser`],
- ['kimmyxmas','reel','TREND · “what do you want for Christmas?” · Kimmy','img/wk2/kimmy-christmas.jpg',[],'video/wk2-kimmy-christmas-d.mp4?v=2',`Fresh coloured hair & a bouncy blowdry by our amazing stylist Kimmy 🎄✨
+Ready for your glow-up? WhatsApp or text 07432 027611 💕
 
-#seventysixsalon #haircolour #essexhair #christmashair #blowdry`], /* Maria 28 Nov: Kimmy 'what do you want for Christmas' trend reel (4K 20:43), replaces the 'Dunmow hair · needed' placeholder */
+#seventysixsalon #greatdunmow #dunmowhair #essexhairdresser #hairsalon`], /* Maria 30 Nov: 6-slide salon carousel (shopfront from khillbeauty IG DZuU-Q4MOoV + inside DaGcQOBNJ4A, slides 3 + 5 = boomerang videos Gabs/Madi with overlay), replaces the single shop photo */
+ ['dautumn','carousel','Autumn brunette · Kimmy','img/wk2/d-autumn-1.jpg',w2s('d-autumn',3),'',`Autumn brunette by our amazing stylist Kimmy 🤎
+
+Look at that shine ✨
+
+#seventysixsalon #brunettehair #darkchocolate #dunmowhair #essexhairdresser`], /* Maria 30 Nov: Kimmy autumn brunette carousel moved from Chelmsford (Ready for Week 3) to Dunmow Sat 5 Dec 8:30 pm; slide 3 = Great Dunmow + 'Bring Back the Shine', slide 2 white logo no tile. Kimmy trend reel placeholder moved to extras */
   ['wet','carousel','Why you should never straighten wet hair · Learn','img/wk2/wet/1.jpg',[2,3,4,5,6,7].map(i=>`img/wk2/wet/${i}.jpg`),'',`Why you should never straighten wet hair 💛
 That sizzle is the water boiling inside your hair! Swipe for the easy science and save this for your next hair day ✨
 
 #seventysixsalon #dunmowhair #greatdunmow #haircaretips #essexhairdresser`],
+ ['leahclothes','reel','TREND · “New clothes are nice, but you wear your hair every day” · Leah','img/wk2/d-leahclothes.jpg',[],'video/wk2-leah-clothes-d.mp4',`Hair by our amazing stylist Leah 🥹✨
+New clothes are nice, but you wear your hair every day 💕
+
+#seventysixsalon #dunmowhair #greatdunmow #balayage #hairinspo`]], /* Maria 30 Nov: Leah trend reel (inspo-16 audio, Pexels blowdry intro + Leah photos), takes Sun 6 Dec 8:30 pm; Gabriella curls carousel moved to extras (Gabs already has the see-my-work reel) */
+ X:[
+ ['kimmyxmas','reel','TREND · NEW Dunmow trend video · Kimmy','img/wk2/d-need.jpg',[],'',`Fresh coloured hair & a bouncy blowdry by our amazing stylist Kimmy 🎄✨
+
+#seventysixsalon #haircolour #essexhair #christmashair #blowdry`,'Placeholder · NEW Dunmow Kimmy reel not made yet (Chelmsford Christmas reel saved in Week 3 Ready from Week 2/Dunmow)'], /* Maria 30 Nov: moved to extras, Autumn brunette carousel takes Kimmy's Sat 5 Dec 8:30 pm slot */
+ ['claudia','reel','TREND · NEW Dunmow trend video · Claudia','img/wk2/d-need.jpg',[],'',`Working hard to make everyone hotter 🔥 Hair by our amazing stylist Claudia ✨
+
+To book with Claudia, WhatsApp or text 07432 027611 💕
+
+#seventysixsalon #dunmowhair #greatdunmow #essexhairdresser #hairgoals`,'Placeholder · reel not made yet'], /* Maria 28 Nov: Claudia trend reel (Dunmow 4K 19:54), fills the first 'Dunmow hair needed' gap */
  ['curls','carousel','Bright blonde curls · Gabriella','img/wk2/d-curls-1.jpg',['img/wk2/d-curls-2.jpg'],'',`Bright blonde curls by our amazing stylist Gabriella ✨
 
-#seventysixsalon #blondehair #curls #dunmowhair #essexhairdresser`,'Check: not the 27 Nov client']],
- X:[
+#seventysixsalon #blondehair #curls #dunmowhair #essexhairdresser`,'Check: not the 27 Nov client'],
+ ['waves','photo','Soft blonde waves · Gabriella','img/wk2/d-gabswaves.jpg',[],'',`Soft blonde waves by our amazing stylist Gabriella ✨
+
+#seventysixsalon #blondehair #softwaves #dunmowhair #essexhairdresser`],
+ ['xmasidea','reel','TREND · Salon & team · “Cute Christmas idea”','img/wk2/d-xmasidea.jpg',[],'video/wk2-xmas-idea-d.mp4',`Cute Christmas idea 🎄 Gift vouchers for Seventy Six Dunmow are here ✨
+
+WhatsApp or text 07432 027611 💕
+
+#seventysixsalon #dunmowhair #greatdunmow #christmasgiftideas #giftvoucher`,'Same sound as Nicky Dear Santa · Week 3, or change the sound if added to Week 2'], /* Maria 30 Nov: salon/team trend reel (inspo-23 sound, HD 10:38 / 4K 10:44), Nicky, Pexels blowdry, Gabs, Madi, Pexels cut, Leah, Kimmy, Madi + gift voucher outro; cover = Pexels combs photo */
+ ['madtrust','reel','TREND · “I trust you” / “The trust” · Madison','img/wk2/d-madi-trust.jpg',[],'video/wk2-madi-trust-d.mp4',`The trust 🤎 Hair by our amazing stylist Madison ✨
+
+To book with Madison, WhatsApp or text 07432 027611 💕
+
+#seventysixsalon #dunmowhair #greatdunmow #hairtransformation #brunettehair`,'Ready for Week 3 · same sound as the old Emma trust reel'], /* Maria 30 Nov: Madison 'I trust you' -> 'The trust' trend reel (inspo-04 sound, her IG post Dcs0kaVM2Df, 4K 12:11, bigger SemiBold text), cover = after at 6 s */
+ ['sleek','photo','Sleek, glossy blonde · Nicky','img/wk2/d-nickywork.jpg',[],'',`Sleek, glossy blonde by our amazing stylist Nicky ✨
+
+#seventysixsalon #blondehair #glossyhair #dunmowhair #essexhairdresser`,'Check the service name'],
  ['plum','photo','Plum smokey eye · Kelsey','img/wk2/d-plum.jpg',[],'',`Plum smokey eye by our amazing makeup artist Kelsey 💜
 Perfect for making blue or green eyes pop ✨
 
@@ -614,7 +677,8 @@ W2C.keep=['brunette','cmkp','crev','after','bob','trust','gta','cvch','rachartis
 /* the weekly videos to make (Maria tells Claude each week), listed above the posting plan */
 /* full week, 14 per salon (weekly structure); a '✓' at the start = already made, ticked by default */
 W2C.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','✓Trendy video transformation · Emma','Wedding or team photo · Kimmy sending pics today','Emily · post her work when she sends it','✓Trendy video transformation · Claudia','✓Trendy video transformation · Rachael','✓Hair carousel · Restyle bob · Kimmy','✓Trendy video · general (salon) · GTA 6 extensions','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why does blonde hair need aftercare?','Salon / equipment post','✓Makeup lesson · Plum smokey eye carousel · Kelsey · instead of Rich in life reel (moved to Week 3)','✓Trendy video · general (salon) · Your sign to go brunette','✓Review · What Chelmsford girls are saying'];
-W2D.VID=['✓Trendy video transformation · Kimmy · What do you want for Christmas','Trendy video transformation · Nicky','✓Trendy video transformation · Claudia','Trendy video transformation · Leah','✓Hair carousel · Blonde with extensions · Madison','✓Hair photo · Soft blonde waves · Gabriella','Trendy video · general (salon)','✓Makeup look · Perfect full glam makeup + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','Review · new Goldie review needed'];
+/* Maria 29 Nov: no Chelmsford video copied to Dunmow in the same week (trend can be reused next week) */
+W2D.VID=['✓Hair carousel · Autumn brunette · Kimmy (moved from Chelmsford)','✓Trendy video transformation · Nicky · Dear Santa','Trendy video transformation · Claudia · NEW for Dunmow (not the Chelmsford hotter one)','✓Hair carousel · Rich autumn copper · Claudia','✓Trendy video transformation · Leah · New clothes are nice','✓Trendy video transformation · Madison · I trust you','✓Trendy video transformation · Gabriella · Can I see some of your work','✓Trendy carousel · general (salon) · It’s never just hair','✓Trendy video · general (salon / team) · Cute Christmas idea','✓Hair carousel · Blonde with extensions · Madison','✓Hair carousel · Bright blonde curls · Gabriella','✓Makeup look · Statement smokey liner + lesson CTA · Kelsey','✓Makeup lesson · Inside our 1:1 lesson carousel · Kelsey (collab)','✓Gift voucher post (Option 2)','✓Tip · Why you should never straighten wet hair','✓Salon · 76 Dunmow shop','✓Team · Meet Nicky','✓Review · Siobhan · short bob'];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -622,7 +686,7 @@ const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>!X.keep||X.keep.includes(
 [W2C,W2D].forEach(w2O);
 function renderW2(){
  const f=w2f;
- [['W2C',W2C,'c','Chelmsford']].forEach(([T,X,id,nm])=>{
+ [['W2C',W2C,'c','Chelmsford'],['W2D',W2D,'d','Dunmow']].forEach(([T,X,id,nm])=>{
   const tile=k=>`<div class="t w2" data-k="${k}"><img src="${X.I[k]}" alt="" draggable="false">${ICO[X.TY[k]||'photo']}${X.TY[k]==='reel'&&!X.V[k]?'<span class="tmk">To make</span>':''}</div>`;
   $('#w2grid-'+id).innerHTML=X.O.map(tile).join('');
   if(X.X&&$('#w2extra-'+id))$('#w2extra-'+id).innerHTML=X.X.map(r=>tile(r[0])).join('');
@@ -676,7 +740,7 @@ function openW2(X,k){CUR={X,k};SI=0;
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 3':w2f(li>>1)+' · '+(li%2===0?'6:30 am':'8:30 pm')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
-  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
+  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
  const AV=chelm?'<div class="pav" style="background:#000"><img src="img/logo-white.png" alt=""></div>':'<div class="pav" style="background:#fff"><img src="img/logo-black.png" alt=""></div>';
  const HN=chelm?'seventysixsalon':'seventysixsalon_dunmow';
  $('#pc').innerHTML=`<div class="pm">${media}</div><div class="ps">
