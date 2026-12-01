@@ -28,7 +28,7 @@ const isOwnerKey = async (key) => !!key && (await sha(key)) === OWNER_HASH;
 // Maria's home WiFi (Maria, 2026-11-26): any device on it gets through without the cookie.
 // Kept as SHA-256 of "<public IP>|<STATS_KEY secret>" so her home IP is not readable in this public repo.
 // If her WiFi's public IP changes (router restart), make the new hash the same way and replace it here.
-const OWNER_IP_HASHES = new Set(["fedc328e7bad963b314e36a804c77a46392b378f0eaf198bfb9df283ad22e151"]);
+const OWNER_IP_HASHES = new Set(["fedc328e7bad963b314e36a804c77a46392b378f0eaf198bfb9df283ad22e151", "622fbea19cacc6b775032435248b4c300673012ed81f0716d33373b485ca28cc"]);
 const isOwnerIp = async (ip, env) => !!ip && !!env.STATS_KEY && OWNER_IP_HASHES.has(await sha(ip + "|" + env.STATS_KEY));
 const BLOCKED_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Not available</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4FCFC;font-family:system-ui,sans-serif;color:#173042;text-align:center;padding:24px"><div><h1 style="color:#0B6E7F;font-size:1.5rem;margin:0 0 10px">This page is not available</h1><p style="margin:0;color:#5B7482">Thank you for stopping by.</p></div></body></html>`;
 
