@@ -33,7 +33,7 @@ const isOwnerIp = async (ip, env) => !!ip && !!env.STATS_KEY && OWNER_IP_HASHES.
 // Maria's password (Maria, 2026-12-03): the blocked page has a small password box, so she can let any
 // browser in by typing it instead of opening the unlock link. Kept as SHA-256 of "pw|<password>|<STATS_KEY>"
 // (the secret makes the hash useless to anyone reading this public repo). The password is in her private notes.
-const OWNER_PW_HASH = "ffe41274987bee6b7ac5111f2b707593f6e81a323ecbfa67084d278640d73155";
+const OWNER_PW_HASH = "cff39ce9cc04cbca2cabd0813aa9f07783e5681c50e57af731c9b983dfa07afd";
 const isOwnerPassword = async (pw, env) => !!pw && !!env.STATS_KEY && (await sha("pw|" + pw + "|" + env.STATS_KEY)) === OWNER_PW_HASH;
 // Cookie value given after the password: a token only the worker can make (needs the STATS_KEY secret)
 const ownerToken = async (env) => (env.STATS_KEY ? await sha("owner-cookie|" + env.STATS_KEY) : "");
