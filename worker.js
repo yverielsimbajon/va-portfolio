@@ -30,7 +30,30 @@ const isOwnerKey = async (key) => !!key && (await sha(key)) === OWNER_HASH;
 // If her WiFi's public IP changes (router restart), make the new hash the same way and replace it here.
 const OWNER_IP_HASHES = new Set(["fedc328e7bad963b314e36a804c77a46392b378f0eaf198bfb9df283ad22e151", "622fbea19cacc6b775032435248b4c300673012ed81f0716d33373b485ca28cc"]);
 const isOwnerIp = async (ip, env) => !!ip && !!env.STATS_KEY && OWNER_IP_HASHES.has(await sha(ip + "|" + env.STATS_KEY));
-const BLOCKED_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Not available</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4FCFC;font-family:system-ui,sans-serif;color:#173042;text-align:center;padding:24px"><div><h1 style="color:#0B6E7F;font-size:1.5rem;margin:0 0 10px">This page is not available</h1><p style="margin:0;color:#5B7482">Thank you for stopping by.</p></div></body></html>`;
+// Maria's password (Maria, 2026-12-03): the blocked page has a small password box, so she can let any
+// browser in by typing it instead of opening the unlock link. Kept as SHA-256 of "pw|<password>|<STATS_KEY>"
+// (the secret makes the hash useless to anyone reading this public repo). The password is in her private notes.
+const OWNER_PW_HASH = "ffe41274987bee6b7ac5111f2b707593f6e81a323ecbfa67084d278640d73155";
+const isOwnerPassword = async (pw, env) => !!pw && !!env.STATS_KEY && (await sha("pw|" + pw + "|" + env.STATS_KEY)) === OWNER_PW_HASH;
+// Cookie value given after the password: a token only the worker can make (needs the STATS_KEY secret)
+const ownerToken = async (env) => (env.STATS_KEY ? await sha("owner-cookie|" + env.STATS_KEY) : "");
+const isOwnerCookie = async (request, env) => {
+  const c = cookieValue(request, OWNER_COOKIE);
+  if (!c) return false;
+  if (await isOwnerKey(c)) return true;
+  const t = await ownerToken(env);
+  return !!t && c === t;
+};
+const ownerCookieHeader = (value) => `${OWNER_COOKIE}=${value}; Max-Age=34560000; Path=/; Secure; HttpOnly; SameSite=Lax`;
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+// Only same-site paths, never "//other.site"
+const safeNext = (n) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") && !n.includes("\\") ? n : "/");
+const blockedPage = (next, wrong) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Not available</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4FCFC;font-family:system-ui,sans-serif;color:#173042;text-align:center;padding:24px"><div><h1 style="color:#0B6E7F;font-size:1.5rem;margin:0 0 10px">This page is not available</h1><p style="margin:0;color:#5B7482">Thank you for stopping by.</p><form method="post" action="/me" style="margin:40px auto 0;display:flex;gap:6px;justify-content:center;opacity:.75"><input type="hidden" name="next" value="${esc(next)}"><input type="password" name="pw" placeholder="Password" autocomplete="current-password" required style="width:150px;padding:7px 10px;border:1px solid #C9DDE0;border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:#173042"><button type="submit" style="padding:7px 12px;border:0;border-radius:8px;background:#0B6E7F;color:#fff;font:inherit;font-size:.9rem;cursor:pointer">Enter</button></form>${wrong ? '<p style="margin:10px 0 0;color:#A04B4B;font-size:.85rem">Wrong password, please try again.</p>' : ""}</div></body></html>`;
+const blockedHtml = (html) => new Response(html, {
+  status: 403,
+  headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+});
+const withMe = (path) => path + (path.includes("?") ? "&" : "?") + "me=1";
 
 const sha = async (text) => {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -130,7 +153,7 @@ async function blockedResponse(request, env, ctx, pathname) {
   const ip = request.headers.get("cf-connecting-ip") || "";
   const vid = (await sha(ip + "|" + ua + "|" + (env.STATS_KEY || ""))).slice(0, 10);
   if (!BLOCKED_VISITORS.has(vid) && !BLOCKED_COUNTRIES.has(cf.country)) return null;
-  if (await isOwnerKey(cookieValue(request, OWNER_COOKIE))) return null;
+  if (await isOwnerCookie(request, env)) return null;
   if (!BLOCKED_VISITORS.has(vid) && (await isOwnerIp(ip, env))) return null;
   const isPage = (request.headers.get("accept") || "").includes("text/html");
   if (isPage && env.EVENTS) {
@@ -142,10 +165,8 @@ async function blockedResponse(request, env, ctx, pathname) {
     ctx.waitUntil(env.EVENTS.put(key, "1", { metadata: ev, expirationTtl: TTL }));
   }
   if (!isPage) return new Response(null, { status: 403 });
-  return new Response(BLOCKED_PAGE, {
-    status: 403,
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
-  });
+  const u = new URL(request.url);
+  return blockedHtml(blockedPage(u.pathname + u.search, false));
 }
 
 export default {
@@ -154,18 +175,31 @@ export default {
     if (pathname === "/api/stats") return statsPage(request, env);
     // Maria's unlock link: marks this browser as hers (about 13 months), then opens the home page
     // with ?me=1 so protect.js also stops logging her visits
-    if (pathname === "/me") {
+    if (pathname === "/me" && request.method === "GET") {
       const key = new URL(request.url).searchParams.get("k") || "";
       if (await isOwnerKey(key)) {
         return new Response(null, {
           status: 302,
-          headers: {
-            Location: "/?me=1",
-            "Set-Cookie": `${OWNER_COOKIE}=${key}; Max-Age=34560000; Path=/; Secure; HttpOnly; SameSite=Lax`,
-            "cache-control": "no-store",
-          },
+          headers: { Location: "/?me=1", "Set-Cookie": ownerCookieHeader(key), "cache-control": "no-store" },
         });
       }
+    }
+    // Password box on the blocked page: right password marks this browser as hers and opens the page she wanted
+    if (pathname === "/me" && request.method === "POST") {
+      let pw = "", next = "/";
+      try {
+        const form = await request.formData();
+        pw = String(form.get("pw") || "");
+        next = safeNext(String(form.get("next") || "/"));
+      } catch {}
+      if (await isOwnerPassword(pw, env)) {
+        return new Response(null, {
+          status: 303,
+          headers: { Location: withMe(next), "Set-Cookie": ownerCookieHeader(await ownerToken(env)), "cache-control": "no-store" },
+        });
+      }
+      await new Promise((r) => setTimeout(r, 1500)); // slows down guessing
+      return blockedHtml(blockedPage(next, true));
     }
     const blocked = await blockedResponse(request, env, ctx, pathname);
     if (blocked) return blocked;
