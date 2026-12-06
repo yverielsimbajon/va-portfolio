@@ -302,17 +302,22 @@ html,body{overflow-x:clip}
 .rd-screen iframe{width:100%;height:100%;border:0;display:block}
 .rd-open{margin-top:22px}
 /* live results (S.proof) + price card (S.offer) */
-.pf-card{padding:22px 24px;margin:6px 0 22px}
-.pf-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
-.pf-site{font-weight:700;color:var(--deep)}.pf-date{color:var(--muted)}
-.pf-row{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));align-items:start;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
-.pf-dev{align-self:center;font-weight:700;color:var(--primary);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.pf-cell{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:600;color:var(--muted)}
-.pf-g{--c:#0cce6b;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e3f8ec 0)}
-.pf-g.mid{--c:#ffa400}
-.pf-g b{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:#08a04f;font-variant-numeric:tabular-nums}
-.pf-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin:0 0 26px}
-.pf-pt{display:flex;gap:12px;align-items:flex-start}.pf-pt p{margin:0;line-height:1.55}
+
+.pf-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 20px 9px 12px;box-shadow:var(--shadow);margin-bottom:16px}
+.pf-glogo{width:34px;height:34px;flex:none}
+.pf-badge span{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(14px,1.6vw,17px);background:linear-gradient(90deg,#4285F4,#34A853 45%,#FBBC05 70%,#EA4335);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf-zooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:8px 0 26px}
+.pf-zoom{margin:0;padding:18px 18px 16px}
+.pf-zoom figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.pf-zoom img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pf-dev{font-weight:800;color:var(--primary);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.pf-date{color:var(--muted);font-size:13px}
+.pf-rep{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--primary)}
+.pf-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px}
+.pf-sc{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-left:5px solid #0cce6b;border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.pf-num{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#08a04f;background:#e3f8ec;border:4px solid #0cce6b;font-variant-numeric:tabular-nums}
+.pf-sc b{display:block;font-size:16px;line-height:1.3}
+.pf-rate{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#08a04f;background:#e3f8ec;border-radius:999px;padding:4px 12px}
 .pf-ck{flex:0 0 24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:1px}
 .pf-ck svg{width:14px;height:14px;fill:none;stroke:var(--primary);stroke-width:3}
 .pf-shots{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -328,7 +333,8 @@ html,body{overflow-x:clip}
 .of-step{padding:20px}.of-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
 .of-step b{display:block;margin-bottom:6px}.of-step p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
 @media (max-width:900px){.pf-shots,.of-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.of-grid,.pf-views{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.pf-row{grid-template-columns:repeat(4,minmax(0,1fr))}.pf-dev{grid-column:1/-1}.pf-g{width:56px;height:56px}.pf-g b{width:46px;height:46px;font-size:17px}.pf-cell{font-size:11.5px}.pf-list,.pf-shots,.of-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.pf-zooms{grid-template-columns:minmax(0,1fr)}.pf-scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.pf-scores,.pf-shots,.of-steps{grid-template-columns:minmax(0,1fr)}.pf-badge{padding:8px 16px 8px 10px}.pf-glogo{width:28px;height:28px}}
 
 @media (max-width:960px){.rd-grid{grid-template-columns:minmax(0,1fr)}.rd-phonecol{text-align:center}}
 @media (max-width:480px){.rd-phone{border-radius:38px;padding:10px}.rd-screen{border-radius:28px;height:min(72vh,640px)}}
@@ -707,8 +713,8 @@ footer{background:#031f26;color:rgba(255,255,255,.6);font-size:13px;padding:18px
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261206a"></script>
-<script src="jobs.js?v=20261206a"></script>
+<script src="data.js?v=20261206b"></script>
+<script src="jobs.js?v=20261206b"></script>
 <script>
 (function(){
 if(window.__RESUME_OFF) return;
@@ -862,14 +868,15 @@ S.redesign = () => { const R = J.redesign;
     <a class="btn line rd-open" href="${esc(R.url)}" target="_blank" rel="noopener">Open the full concept in a new tab &#8599;</a>
   </div></section>`; };
 
-// ---- live website results (J.proof): PageSpeed gauges + report screenshots, Google listing, computer + phone views
-S.proof = () => { const P = J.proof, ring = v => `<span class="pf-g${v >= 90 ? "" : " mid"}" style="--v:${v}"><b>${v}</b></span>`;
-  const row = (lab, arr) => `<div class="pf-row"><span class="pf-dev">${esc(lab)}</span>${["Performance", "Accessibility", "Best Practices", "SEO"].map((n, i) => `<div class="pf-cell">${ring(arr[i])}<span>${n}</span></div>`).join("")}</div>`;
+// ---- live website results (J.proof): Google badge, zoomed real PageSpeed screenshots, score list, Google listing, computer + phone views
+const GLOGO = `<svg class="pf-glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+S.proof = () => { const P = J.proof;
   return `<section class="block" id="proof"><div class="wrap">
-    <div class="eyebrow">${esc(P.eyebrow || "Live website results")}</div><h2 class="title">${esc(P.title)}</h2>
+    <div class="pf-badge">${GLOGO}<span>Real results from Google</span></div>
+    <h2 class="title">${esc(P.title)}</h2>
     <p class="lede">${esc(P.lede)}</p>
-    <div class="pf-card card"><div class="pf-head"><span class="pf-site">${esc(P.domain)}</span><span class="pf-date">${esc(P.date)}</span></div>${row("Phone", P.mobile)}${row("Computer", P.desktop)}</div>
-    <div class="pf-list">${P.points.map(t => `<div class="pf-pt"><span class="pf-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><p>${esc(t)}</p></div>`).join("")}</div>
+    <div class="pf-zooms">${P.zoom.map(z => `<figure class="pf-zoom card"><figcaption><span class="pf-dev">${esc(z.label)}</span><span class="pf-date">${esc(P.date)}</span></figcaption><a href="${IMG + z.src}" target="_blank" rel="noopener"><img src="${IMG + z.src}" alt="Google PageSpeed Insights scores for ${esc(P.domain)} on ${esc(z.label.toLowerCase())}" loading="lazy"></a>${z.report ? `<a class="pf-rep" href="${esc(z.report)}" target="_blank" rel="noopener">Open the live Google report &#8599;</a>` : ""}</figure>`).join("")}</div>
+    <div class="pf-scores">${P.scores.map(r => `<div class="pf-sc"><span class="pf-num${r.score < 100 ? " vg" : ""}">${r.score}</span><div><b>${esc(r.name)}</b><span class="pf-rate">${esc(r.rate)}</span></div></div>`).join("")}</div>
     <div class="rd-shots pf-shots">${P.shots.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
     ${P.desk ? `<h3 class="rd-sub">Computer and phone, built responsive</h3><div class="pf-views"><a class="rd-shot" href="${IMG + P.desk}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(P.domain)}</span></div><img src="${IMG + P.desk}" alt="${esc(P.domain)} on a computer" loading="lazy"></div><span class="rd-cap">Computer view</span></a><a class="rd-shot" href="${IMG + P.phone}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + P.phone}" alt="${esc(P.domain)} on a phone" loading="lazy"><span class="rd-cap">Phone view</span></a></div>` : ""}
     ${P.url ? `<a class="btn line rd-open" href="${esc(P.url)}" target="_blank" rel="noopener">Visit ${esc(P.domain)} &#8599;</a>` : ""}
@@ -1049,7 +1056,7 @@ const WB = {
   crm: n => loopBlock("crm", "CRM screenshot"),
   smm: n => loopBlock("smm", "Content planning screenshot"),
   admin: n => loopBlock("admin", "Admin screenshot"),
-  websites: n => B.webProjects ? `<h2 class="title wsub">Website Design Concepts I Created</h2><p class="blurb">${J.webProjectsHide && J.webProjectsHide.includes("Landscaping Services in Australia") ? "Website design concepts" : "Real client website and design concepts"}. Tap a picture to enlarge it, or open the site in a pop-up without leaving this page.</p>${webCards()}` : loopBlock("websites", "Website screenshot")
+  websites: n => B.webProjects ? `${J.webIntro === false ? "" : `<h2 class="title wsub">Website Design Concepts I Created</h2><p class="blurb">${J.webProjectsHide && J.webProjectsHide.includes("Landscaping Services in Australia") ? "Website design concepts" : "Real client website and design concepts"}. Tap a picture to enlarge it, or open the site in a pop-up without leaving this page.</p>`}${webCards()}` : loopBlock("websites", "Website screenshot")
 };
 
 S.experience = () => {
