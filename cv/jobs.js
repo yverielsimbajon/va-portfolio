@@ -5073,7 +5073,7 @@ window.RESUME_JOBS = {
     resultsShots: "none",
     stats: ["years", "brands"],
     redesign: { eyebrow: "Website redesign concept", title: "Your Website, Redesigned.", hint: "Scroll inside to try the redesign I created for FECAE", domain: "fecae.com (redesign concept)", url: "../concepts/fecae/",
-      desk: [{ src: "web-fecae-desk-home.jpg", cap: "Home" }, { src: "web-fecae-desk-programs.jpg", cap: "Programs" }, { src: "web-fecae-desk-offices.jpg", cap: "Offices and areas served" }, { src: "web-fecae-desk-contact.jpg", cap: "Families' words and Request Services" }],
+      deskSlider: true, desk: [{ src: "web-fecae-desk-home.jpg", cap: "Home" }, { src: "web-fecae-desk-programs.jpg", cap: "Programs" }, { src: "web-fecae-desk-offices.jpg", cap: "Offices and areas served" }, { src: "web-fecae-desk-contact.jpg", cap: "Families' words and Request Services" }],
       phoneBig: true, phone: [{ src: "web-fecae-phone-1.jpg", cap: "Home" }, { src: "web-fecae-phone-2.jpg", cap: "Programs" }] },
     proof: {
       eyebrow: "Live website results",
@@ -5081,8 +5081,8 @@ window.RESUME_JOBS = {
       lede: "DMWRIGHT Solutions is a live construction company website I designed, built and launched this year. These are its real Google PageSpeed scores, tested on December 6, 2026.",
       domain: "dmwrightsolutions.com", url: "https://dmwrightsolutions.com/", date: "Google PageSpeed Insights · December 6, 2026",
       zoom: [
-        { label: "Phone", src: "dmwright-psi-zoom-mobile.jpg", srcM: "dmwright-psi-zoom-mobile-m.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=mobile" },
-        { label: "Computer", src: "dmwright-psi-zoom-desktop.jpg", srcM: "dmwright-psi-zoom-desktop-m.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=desktop" }
+        { label: "Phone", src: "dmwright-pagespeed-mobile.jpg", srcM: "dmwright-pagespeed-mobile-m.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=mobile" },
+        { label: "Computer", src: "dmwright-pagespeed-desktop.jpg", srcM: "dmwright-pagespeed-desktop-m.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=desktop" }
       ],
       scores: [
         { name: "Performance on phone", score: 96, rate: "Very good", img: "dmwright-psi-ring-perf-phone.jpg" },
@@ -5093,8 +5093,6 @@ window.RESUME_JOBS = {
         { name: "Google Search Console", score: "✓", rate: "Set up, sitemap submitted", google: true }
       ],
       shots: [
-        { src: "dmwright-pagespeed-mobile.jpg", srcM: "dmwright-pagespeed-mobile-m.jpg", cap: "PageSpeed on phone: 96, 100, 100, 100" },
-        { src: "dmwright-pagespeed-desktop.jpg", srcM: "dmwright-pagespeed-desktop-m.jpg", cap: "PageSpeed on computer: 100, 100, 100, 100" },
         { src: "dmwright-google-indexed.jpg", cap: "Live pages showing on Google Search" }
       ],
       viewsTitle: "Computer and Phone, I Built Responsive",
