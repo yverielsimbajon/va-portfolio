@@ -301,6 +301,35 @@ html,body{overflow-x:clip}
 .rd-screen{border-radius:34px;overflow:hidden;background:#fff;height:min(78vh,740px)}
 .rd-screen iframe{width:100%;height:100%;border:0;display:block}
 .rd-open{margin-top:22px}
+/* live results (S.proof) + price card (S.offer) */
+.pf-card{padding:22px 24px;margin:6px 0 22px}
+.pf-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.pf-site{font-weight:700;color:var(--deep)}.pf-date{color:var(--muted)}
+.pf-row{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));align-items:start;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.pf-dev{align-self:center;font-weight:700;color:var(--primary);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.pf-cell{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:600;color:var(--muted)}
+.pf-g{--c:#0cce6b;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e3f8ec 0)}
+.pf-g.mid{--c:#ffa400}
+.pf-g b{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:#08a04f;font-variant-numeric:tabular-nums}
+.pf-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin:0 0 26px}
+.pf-pt{display:flex;gap:12px;align-items:flex-start}.pf-pt p{margin:0;line-height:1.55}
+.pf-ck{flex:0 0 24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:1px}
+.pf-ck svg{width:14px;height:14px;fill:none;stroke:var(--primary);stroke-width:3}
+.pf-shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-views{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.of-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:8px}
+.of-price{padding:30px;background:linear-gradient(160deg,var(--deep),var(--primary));color:#fff;border:0}
+.of-tag{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.of-num{font-size:clamp(54px,7vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:18px 0 10px}
+.of-sub{color:rgba(255,255,255,.85);margin:0 0 22px;line-height:1.55}
+.of-inc{padding:28px}.of-inc h3{margin:0 0 14px;font-size:20px}
+.of-inc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.of-inc li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+.of-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.of-step{padding:20px}.of-n{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
+.of-step b{display:block;margin-bottom:6px}.of-step p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
+@media (max-width:900px){.pf-shots,.of-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.of-grid,.pf-views{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.pf-row{grid-template-columns:repeat(4,minmax(0,1fr))}.pf-dev{grid-column:1/-1}.pf-g{width:56px;height:56px}.pf-g b{width:46px;height:46px;font-size:17px}.pf-cell{font-size:11.5px}.pf-list,.pf-shots,.of-steps{grid-template-columns:minmax(0,1fr)}}
+
 @media (max-width:960px){.rd-grid{grid-template-columns:minmax(0,1fr)}.rd-phonecol{text-align:center}}
 @media (max-width:480px){.rd-phone{border-radius:38px;padding:10px}.rd-screen{border-radius:28px;height:min(72vh,640px)}}
 .site-modal{position:fixed;z-index:110;inset:0;display:grid;padding:6vh 5vw;visibility:hidden;place-items:center;background:rgba(9,24,34,0);opacity:0;transition:opacity .35s,background .35s,visibility .35s}
@@ -678,8 +707,8 @@ footer{background:#031f26;color:rgba(255,255,255,.6);font-size:13px;padding:18px
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261119e"></script>
-<script src="jobs.js?v=20261119e"></script>
+<script src="data.js?v=20261206a"></script>
+<script src="jobs.js?v=20261206a"></script>
 <script>
 (function(){
 if(window.__RESUME_OFF) return;
@@ -831,6 +860,29 @@ S.redesign = () => { const R = J.redesign;
         <div class="rd-phone"><div class="rd-screen"><iframe src="${esc(R.url)}" title="${esc(R.title)} phone view" loading="lazy"></iframe></div></div></div>
     </div>
     <a class="btn line rd-open" href="${esc(R.url)}" target="_blank" rel="noopener">Open the full concept in a new tab &#8599;</a>
+  </div></section>`; };
+
+// ---- live website results (J.proof): PageSpeed gauges + report screenshots, Google listing, computer + phone views
+S.proof = () => { const P = J.proof, ring = v => `<span class="pf-g${v >= 90 ? "" : " mid"}" style="--v:${v}"><b>${v}</b></span>`;
+  const row = (lab, arr) => `<div class="pf-row"><span class="pf-dev">${esc(lab)}</span>${["Performance", "Accessibility", "Best Practices", "SEO"].map((n, i) => `<div class="pf-cell">${ring(arr[i])}<span>${n}</span></div>`).join("")}</div>`;
+  return `<section class="block" id="proof"><div class="wrap">
+    <div class="eyebrow">${esc(P.eyebrow || "Live website results")}</div><h2 class="title">${esc(P.title)}</h2>
+    <p class="lede">${esc(P.lede)}</p>
+    <div class="pf-card card"><div class="pf-head"><span class="pf-site">${esc(P.domain)}</span><span class="pf-date">${esc(P.date)}</span></div>${row("Phone", P.mobile)}${row("Computer", P.desktop)}</div>
+    <div class="pf-list">${P.points.map(t => `<div class="pf-pt"><span class="pf-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><p>${esc(t)}</p></div>`).join("")}</div>
+    <div class="rd-shots pf-shots">${P.shots.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
+    ${P.desk ? `<h3 class="rd-sub">Computer and phone, built responsive</h3><div class="pf-views"><a class="rd-shot" href="${IMG + P.desk}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(P.domain)}</span></div><img src="${IMG + P.desk}" alt="${esc(P.domain)} on a computer" loading="lazy"></div><span class="rd-cap">Computer view</span></a><a class="rd-shot" href="${IMG + P.phone}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + P.phone}" alt="${esc(P.domain)} on a phone" loading="lazy"><span class="rd-cap">Phone view</span></a></div>` : ""}
+    ${P.url ? `<a class="btn line rd-open" href="${esc(P.url)}" target="_blank" rel="noopener">Visit ${esc(P.domain)} &#8599;</a>` : ""}
+  </div></section>`; };
+
+// ---- price card (J.offer)
+S.offer = () => { const O = J.offer;
+  return `<section class="block" id="offer"><div class="wrap">
+    <div class="eyebrow">${esc(O.eyebrow || "My proposal")}</div><h2 class="title">${esc(O.title)}</h2>
+    <p class="lede">${esc(O.lede)}</p>
+    <div class="of-grid"><div class="of-price card"><span class="of-tag">${esc(O.tag)}</span><div class="of-num">${esc(O.price)}</div><p class="of-sub">${esc(O.sub)}</p>${O.cta ? `<a class="btn gold" href="${esc(O.cta.href)}">${esc(O.cta.text)}</a>` : ""}</div>
+      <div class="of-inc card"><h3>${esc(O.incTitle || "What is included")}</h3><ul>${O.items.map(t => `<li><span class="pf-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>${esc(t)}</li>`).join("")}</ul></div></div>
+    ${O.steps ? `<h3 class="rd-sub">${esc(O.stepsTitle || "Timeline")}</h3><div class="of-steps">${O.steps.map((t, i) => `<div class="of-step card"><span class="of-n">${esc(t.when)}</span><b>${esc(t.title)}</b><p>${esc(t.text)}</p></div>`).join("")}</div>` : ""}
   </div></section>`; };
 
 S.work2 = () => { if (!J.workSplit) return "";
@@ -1070,7 +1122,7 @@ if (J.introAfter){ const a = document.getElementById(J.introAfter), iv0 = docume
 if (J.heroCarousels){ const hc = $("#heroCar"); if (J.heroReel){ hc.insertAdjacentHTML("beforeend", reelsBlock(J.heroReel)); const st = hc.querySelector(".reels-stage"); if (st) st.insertAdjacentHTML("afterbegin", `<div class="scrollcue" aria-hidden="true"><small>✨</small>scroll down<br>for more<svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div><div class="scrollcue r" aria-hidden="true"><small>✨</small>scroll down<br>for more<svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>`); } if (J.heroFeed) hc.insertAdjacentHTML("beforeend", stacked(J.heroFeed)); }
 
 // nav links from the sections that exist
-const NAME = { beauty: "Beauty experience", results: "Results", redesign: "Website redesign", work: "Work samples", education: "Education", experience: "Experience", skills: "Skills", why: "About me", contact: "Contact" };
+const NAME = { beauty: "Beauty experience", results: "Results", redesign: "Website redesign", proof: "Live results", offer: "Proposal", work: "Work samples", education: "Education", experience: "Experience", skills: "Skills", why: "About me", contact: "Contact" };
 $("#links").innerHTML = [...order, "contact"].filter((k, i, a) => a.indexOf(k) === i && NAME[k]).map(k => `<a href="#${k}" data-s="${k}">${NAME[k]}</a>`).join("");
 const secs = [...order, "contact"].map(k => document.getElementById(k)).filter(Boolean);
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#links a").forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family &amp; Early Childhood Anglophone East | Partners in Parenting</title>
+<meta name="description" content="Free, voluntary and confidential early intervention for families with children 0 to 8 across Anglophone East, New Brunswick. Home visits, parenting groups, screening and school transition support.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-puzzle.png">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#10294f;--navy2:#173a6b;--blue:#4f91cd;--sky:#e9f2fb;--ivory:#faf7f2;--sand:#f1ebe1;--ink:#1c2533;--mute:#5a6578;--line:#e3e0d8;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.serif{font-weight:700;letter-spacing:-.03em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.1;color:var(--navy)}
+.lead{color:var(--mute);font-size:18px;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;transition:.2s;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:#3a7cbb}
+.btn-w{background:#fff;color:var(--navy)}.btn-w:hover{background:var(--sky)}
+.btn-o{border-color:rgba(255,255,255,.55);color:#fff}.btn-o:hover{background:rgba(255,255,255,.12)}
+.btn-n{background:var(--navy);color:#fff}.btn-n:hover{background:var(--navy2)}
+/* top bar + nav */
+.top{background:var(--navy);color:#cfdcef;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+.top a{color:#fff;font-weight:500}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:auto}
+.brand b{display:block;font-size:15px;letter-spacing:.06em;color:var(--navy);line-height:1.15;font-weight:700}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;color:var(--blue);font-weight:600}
+.links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500;color:var(--ink)}
+.links a:not(.btn):hover{color:var(--blue)}
+.links .btn{padding:11px 20px;font-size:15px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);margin:5px auto;transition:.25s}
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,52,.88) 0%,rgba(10,26,52,.62) 45%,rgba(10,26,52,.1) 100%),linear-gradient(0deg,rgba(10,26,52,.55),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;padding:90px 0 60px}
+.hero .eyebrow{color:#a9cdf0}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.04;margin:16px 0 20px;max-width:760px}
+.hero p{font-size:19px;max-width:560px;color:#e5edf8}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:54px;border:1px solid rgba(255,255,255,.22);border-radius:var(--r);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);max-width:920px}
+.facts div{padding:18px 22px;border-left:1px solid rgba(255,255,255,.18)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-size:17px}
+.facts span{font-size:14px;color:#c9d7ea}
+/* intro */
+section{padding:110px 0}
+.intro{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.intro .pic{position:relative}
+.intro .pic img{border-radius:24px;aspect-ratio:4/3.4;object-fit:cover;object-position:18% 50%;width:100%}
+.badge{position:absolute;left:-26px;bottom:-26px;background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 20px 50px rgba(16,41,79,.16);max-width:260px}
+.badge b{font-size:40px;color:var(--navy);line-height:1}
+.badge span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.intro h2{margin:14px 0 20px}
+.intro p+p{margin-top:16px}
+.checks{list-style:none;margin:28px 0 34px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.checks li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f91cd' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;margin-top:2px}
+/* programs */
+.programs{background:var(--ivory)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+.head h2{margin-top:12px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(16,41,79,.1)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card .in{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.card h3{font-size:22px;color:var(--navy);line-height:1.2}
+.card p{color:var(--mute);font-size:16px}
+.card .more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--navy);font-size:15px}
+.card .more::after{content:" \2192"}
+.card.feature{grid-column:1/-1;flex-direction:row}
+.card.feature img{width:52%;aspect-ratio:3/2;height:auto;object-position:50% 40%}
+.card.feature .in{padding:48px;justify-content:center}
+.card.feature h3{font-size:34px}
+.card.feature p{font-size:17px;max-width:460px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.step{padding:34px;border-radius:var(--r);background:var(--sky);position:relative}
+.step i{font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--navy);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+.step h3{color:var(--navy);font-size:21px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:16px}
+/* stats band */
+.band{background:var(--navy);color:#fff;padding:80px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.stats b{font-size:clamp(40px,5vw,58px);display:block;line-height:1;color:#fff}
+.stats span{color:#b9cbe4;font-size:15px;display:block;margin-top:10px;max-width:220px}
+/* groups */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split img{border-radius:24px;aspect-ratio:5/4;object-fit:cover;width:100%}
+.split h2{margin:14px 0 18px}
+.pill-list{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.pill-list span{padding:9px 16px;border-radius:999px;background:var(--ivory);border:1px solid var(--line);font-size:15px;font-weight:500;color:var(--navy)}
+/* offices */
+.offices{background:var(--ivory)}
+.off-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.off{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.off .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.off h3{font-size:22px;color:var(--navy);margin:8px 0}
+.off p{color:var(--mute);font-size:15px}
+.off a{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--navy)}
+.area{margin-top:34px;padding:26px 30px;border-radius:var(--r);background:var(--sky);color:var(--navy);font-size:16px}
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.q{border:1px solid var(--line);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:22px}
+.q p{font-size:20px;line-height:1.45;color:var(--navy)}
+.q b{margin-top:auto;font-size:15px}
+.q small{display:block;color:var(--mute);font-weight:400}
+.q .mark{font-size:60px;line-height:.5;color:var(--blue);font-family:Georgia,serif;height:24px}
+/* team */
+.team-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:660px;margin:0 0 36px}.team-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);display:block}@media(max-width:560px){.team-photos{gap:8px}}
+.team{background:var(--ivory)}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:46px}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;gap:22px}
+.person .av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;font-size:20px}
+.person h3{color:var(--navy);font-size:20px}
+.person .role{color:var(--blue);font-weight:600;font-size:14px;margin:2px 0 10px}
+.person p{color:var(--mute);font-size:15px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}
+.contact h2{margin:14px 0 18px}
+.lines{display:grid;gap:16px;margin-top:30px}
+.lines a,.lines div{display:flex;gap:14px;align-items:center;font-weight:500}
+.lines .ic{flex:0 0 46px;height:46px;border-radius:12px;background:var(--sky);display:grid;place-items:center}
+.lines small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+form{background:var(--navy);border-radius:24px;padding:40px;color:#fff;display:grid;gap:16px}
+form h3{font-size:26px}
+form p{color:#b9cbe4;font-size:15px;margin-top:-8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:14px;font-weight:500;display:grid;gap:7px;color:#dbe6f5}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;width:100%}
+select option{color:#000}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+form .btn{justify-content:center;margin-top:6px}
+.fine{font-size:13px;color:#9fb3d1}
+.ok{display:none;background:rgba(79,145,205,.2);border-radius:12px;padding:14px;font-size:15px}
+/* footer */
+footer{background:#0b1d39;color:#b9cbe4;padding:70px 0 30px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer li{list-style:none;margin:8px 0}
+footer a:hover{color:#fff}
+.fbrand{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.fbrand img{width:44px}
+.fbrand b{color:#fff;letter-spacing:.06em;font-size:15px;line-height:1.2}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px}
+.concept-note{position:fixed;left:16px;bottom:16px;z-index:60;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+body.clean .concept-note{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* responsive */
+@media (max-width:1040px){
+ .links{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:14px 4vw 24px;gap:4px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.08)}
+ .links a:not(.btn){padding:13px 4px;border-bottom:1px solid var(--line)}
+ .links .btn{justify-content:center;margin-top:12px}
+ header.open .links{display:flex}
+ .burger{display:block}
+ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ header.open .burger span:nth-child(2){opacity:0}
+ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .grid{grid-template-columns:1fr 1fr}
+ .off-grid{grid-template-columns:1fr 1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+ body{font-size:16px}
+ section{padding:72px 0}
+ .top .hide-sm{display:none}
+ .hero{min-height:auto}
+ .hero::after{background:linear-gradient(0deg,rgba(10,26,52,.92) 0%,rgba(10,26,52,.7) 55%,rgba(10,26,52,.35) 100%)}
+ .hero .wrap{padding:120px 0 36px}
+ .hero p{font-size:17px}
+ .hero .btn{flex:1 1 100%;justify-content:center}
+ .facts{grid-template-columns:1fr 1fr;margin-top:36px}
+ .facts div:nth-child(3){border-left:0}
+ .facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}
+ .intro,.split,.contact{grid-template-columns:1fr;gap:44px}
+ .badge{left:14px;bottom:-22px;padding:16px 18px}
+ .badge b{font-size:32px}
+ .grid,.steps,.quotes,.people,.off-grid{grid-template-columns:1fr}
+ .card.feature{grid-column:auto;flex-direction:column}
+ .card.feature img{width:100%;aspect-ratio:16/10}
+ .card.feature .in{padding:26px}
+ .card.feature h3{font-size:24px}
+ .stats{grid-template-columns:1fr 1fr;gap:34px 20px}
+ .split .pic{order:-1}
+ .person{flex-direction:column}
+ form{padding:28px 22px}
+ .row{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+ .q p{font-size:18px}
+ .brand b{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Free · Voluntary · Confidential, for families with children 0 to 8</span><span><span class="hide-sm">Toll free </span><a href="tel:+18552383694">1-855-238-3694</a><span class="hide-sm"> · <a href="mailto:reception@fecae.ca">reception@fecae.ca</a></span></span></div></div>
+<header id="hdr"><div class="wrap nav">
+ <a class="brand" href="#top" aria-label="Family and Early Childhood Anglophone East, home"><img src="img/logo-puzzle.png" alt="" width="46" height="36"><span><b>FAMILY &amp; EARLY CHILDHOOD</b><small>ANGLOPHONE EAST INC.</small></span></a>
+ <nav class="links" aria-label="Main">
+  <a href="#programs">Programs</a><a href="#how">How It Works</a><a href="#groups">Groups</a><a href="#offices">Offices</a><a href="#team">Our Team</a><a class="btn btn-p" href="#contact">Request Services</a>
+ </nav>
+ <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <img src="img/hero.webp" alt="A father reading a picture book with his young daughter" fetchpriority="high" width="2400" height="1600">
+ <div class="wrap">
+  <div class="eyebrow">Partners in Parenting · New Brunswick</div>
+  <h1 class="serif">Helping every child in Anglophone East grow at their own pace.</h1>
+  <p>Free early intervention support for families with children 0 to 8: home visits, parenting groups, screening and help getting ready for school.</p>
+  <div class="cta"><a class="btn btn-p" href="#contact">Request services</a><a class="btn btn-o" href="#programs">Explore our programs</a></div>
+  <div class="facts">
+   <div><b>Free</b><span>No cost to families</span></div>
+   <div><b>Voluntary</b><span>You choose your goals</span></div>
+   <div><b>Confidential</b><span>Shared only with your consent</span></div>
+   <div><b>Ages 0 to 8</b><span>Birth to Grade 3</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="about"><div class="wrap intro">
+ <div class="pic reveal"><img src="img/family-sofa.webp" alt="A mother playing with her toddler at home" loading="lazy" width="1400" height="933"><div class="badge"><b>~300</b><span>children take part in home visits each month across Anglophone East</span></div></div>
+ <div class="reveal">
+  <div class="eyebrow">About FECAE</div>
+  <h2 class="serif">Support for the challenging, wonderful work of raising young children.</h2>
+  <p class="lead">Family and Early Childhood Anglophone East Inc. is one of seven Early Intervention agencies serving families throughout New Brunswick, contracted by the Department of Education and Early Childhood Development.</p>
+  <ul class="checks">
+   <li>Governed by a volunteer Board of Directors, a registered not-for-profit</li>
+   <li>Educators with strong backgrounds in child development</li>
+   <li>Parents, guardians and professionals can all refer a family</li>
+  </ul>
+  <a class="btn btn-n" href="#how">See how it works</a>
+ </div>
+</div></section>
+
+<section class="programs" id="programs"><div class="wrap">
+ <div class="head reveal"><div><div class="eyebrow">Our Programs</div><h2 class="serif">Programs built around your family's needs.</h2></div><p class="lead">Every family is different. After a short screening, we match you with the service that fits your child best.</p></div>
+ <div class="grid">
+  <article class="card feature reveal"><img src="img/home-visiting.webp" alt="An educator meeting with a parent" loading="lazy" width="600" height="400"><div class="in"><span class="tag">Most requested</span><h3>Home Visits</h3><p>An educator visits your home to help you set goals for your child's development, with support, assessments, ideas and a listening ear. Families ask for visits for behaviour, routines, medical needs, family dynamics and more.</p><a class="more" href="#contact">Request a home visit</a></div></article>
+  <article class="card reveal"><img src="img/attachment.webp" alt="A mother kissing her laughing baby" loading="lazy" width="849" height="565"><div class="in"><span class="tag">Infants 6 to 18 months</span><h3>Infant-Parent Attachment</h3><p>Learn how to build a secure attachment so your baby knows they can depend on you. Offered one-on-one through home visits.</p><a class="more" href="#contact">Ask about attachment</a></div></article>
+  <article class="card reveal"><img src="img/play-group.webp" alt="A parent and baby playing with balloons" loading="lazy" width="1200" height="800"><div class="in"><span class="tag">Birth to 8 years</span><h3>Group Parenting Programs</h3><p>Groups for parents and children on infant cues, healthy habits for toddlers, social problem solving, confidence and behaviour.</p><a class="more" href="#groups">See group programs</a></div></article>
+  <article class="card reveal"><img src="img/child-care.webp" alt="Two young children playing with wooden toys" loading="lazy" width="1200" height="800"><div class="in"><span class="tag">Ages 3 to 5</span><h3>Developmental Child Care</h3><p>For children who qualify, funding for up to 12 hours a week of daycare or preschool may be available.</p><a class="more" href="#contact">Check eligibility</a></div></article>
+  <article class="card reveal"><img src="img/school.webp" alt="Happy kindergarten children raising their hands" loading="lazy" width="960" height="640"><div class="in"><span class="tag">Before Kindergarten</span><h3>Transition to School (EYE-DA)</h3><p>We run the Early Years Evaluation at every Anglophone East school and offer follow-up support, including Active Learning Groups.</p><a class="more" href="#contact">Learn about EYE-DA</a></div></article>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="head reveal"><div><div class="eyebrow">How It Works</div><h2 class="serif">Getting support is simple.</h2></div><p class="lead">No forms to print and no waiting room. Start with a phone call, an email or the request form below.</p></div>
+ <div class="steps">
+  <div class="step reveal"><i>1</i><h3>Reach out</h3><p>A parent, guardian or professional (with the family's consent) contacts our office.</p></div>
+  <div class="step reveal"><i>2</i><h3>Short screening</h3><p>We talk with you to confirm eligibility and find the service that best fits your family.</p></div>
+  <div class="step reveal"><i>3</i><h3>Support begins</h3><p>An educator works with you at home, in a group or at school, toward goals you choose together.</p></div>
+ </div>
+</div></section>
+
+<div class="band"><div class="wrap stats">
+ <div><b>~300</b><span>children in home visits each month</span></div>
+ <div><b>0 to 8</b><span>years, from birth to early school age</span></div>
+ <div><b>4</b><span>local offices across Anglophone East</span></div>
+ <div><b>1 of 7</b><span>Early Intervention agencies in New Brunswick</span></div>
+</div></div>
+
+<section id="groups"><div class="wrap split">
+ <div class="reveal">
+  <div class="eyebrow">Groups &amp; Sessions</div>
+  <h2 class="serif">Learn alongside other parents.</h2>
+  <p class="lead">Our group programs bring parents together to share ideas, build confidence and practise new skills with the support of a qualified educator.</p>
+  <div class="pill-list"><span>Infant cues</span><span>Healthy habits for toddlers</span><span>Social problem solving</span><span>Confidence</span><span>Positive behaviour</span><span>Active Learning Groups</span></div>
+  <a class="btn btn-n" href="#contact">Ask about upcoming sessions</a>
+ </div>
+ <div class="pic reveal"><img src="img/parent-group.webp" alt="A father laughing with his daughter at home" loading="lazy" width="1400" height="933"></div>
+</div></section>
+
+<section class="offices" id="offices"><div class="wrap">
+ <div class="head reveal"><div><div class="eyebrow">Our Offices</div><h2 class="serif">Close to home, across Anglophone East.</h2></div><p class="lead">Visit us at one of our four locations, or let an educator come to you.</p></div>
+ <div class="off-grid">
+  <div class="off reveal"><span class="tag">Main office</span><h3>Moncton</h3><p>50 Cameron St, Suite 102<br>Moncton, NB E1C 9A9</p><a href="https://maps.google.com/?q=50+Cameron+St+Suite+102+Moncton+NB" target="_blank" rel="noopener">Get directions</a></div>
+  <div class="off reveal"><span class="tag">Inside McTavy's General Store</span><h3>Salisbury</h3><p>3112 Main St<br>Salisbury, NB E4J 2L6</p><a href="https://maps.google.com/?q=3112+Main+St+Salisbury+NB" target="_blank" rel="noopener">Get directions</a></div>
+  <div class="off reveal"><span class="tag">Hillsborough Elementary</span><h3>Hillsborough</h3><p>31 School Ln<br>Hillsborough, NB E4H 3B8</p><a href="https://maps.google.com/?q=31+School+Ln+Hillsborough+NB" target="_blank" rel="noopener">Get directions</a></div>
+  <div class="off reveal"><span class="tag">Tantramar Regional High</span><h3>Sackville</h3><p>223 Main St<br>Sackville, NB E4L 4B9</p><a href="https://maps.google.com/?q=223+Main+St+Sackville+NB" target="_blank" rel="noopener">Get directions</a></div>
+ </div>
+ <div class="area reveal"><b>Areas we serve:</b> from Havelock in the west to Sainte-Marie-de-Kent in the north, including Salisbury, Petitcodiac, Alma, Hillsborough, Greater Moncton, Dieppe, Cocagne, Shediac, Sackville and Port Elgin.</div>
+</div></section>
+
+<section id="stories"><div class="wrap">
+ <div class="head reveal"><div><div class="eyebrow">Kind Words</div><h2 class="serif">What families say.</h2></div></div>
+ <div class="quotes">
+  <div class="q reveal"><div class="mark">&ldquo;</div><p>Our 4 year old loved it! We can't wait for the toddler play group to start up again.</p><b>Coralie McLean<small>Parent</small></b></div>
+  <div class="q reveal"><div class="mark">&ldquo;</div><p>An awesome program. Wonderful, caring employees who encourage and support families.</p><b>Ruth Boyd<small>Parent</small></b></div>
+  <div class="q reveal"><div class="mark">&ldquo;</div><p>Helping families and loved ones rise strong.</p><b>S. Smith<small>Community member</small></b></div>
+ </div>
+</div></section>
+
+<section class="team" id="team"><div class="wrap">
+ <div class="head reveal"><div><div class="eyebrow">Our Team</div><h2 class="serif">Experienced people who care.</h2></div><p class="lead">Our educators bring years of experience in family and early childhood education.</p></div>
+ <div class="team-photos reveal"><img src="img/team-orange-meeting.png" alt="The FECAE team together in orange shirts" loading="lazy" width="206" height="206"><img src="img/team-garden.png" alt="FECAE team members gardening together" loading="lazy" width="206" height="206"><img src="img/team-birthday.png" alt="The team celebrating a birthday in the office" loading="lazy" width="206" height="206"></div>
+ <div class="people">
+  <div class="person reveal"><div class="av">PW</div><div><h3>Patricia Worthington-LeBlanc, B.A.</h3><div class="role">Executive Director</div><p>Began her career with the YMCA over 20 years ago, with a lifelong passion for supporting children and families.</p></div></div>
+  <div class="person reveal"><div class="av">PG</div><div><h3>Paula Gautreau, A.Ed, RTCT</h3><div class="role">Reflective Supervisor</div><p>Part of the FECAE team since 2013, with 30 years in family and early childhood education.</p></div></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+ <div class="reveal">
+  <div class="eyebrow">Request Services</div>
+  <h2 class="serif">Let's talk about your child.</h2>
+  <p class="lead">If your family, or a family you work with, could benefit from our services, reach out. All information stays confidential.</p>
+  <div class="lines">
+   <a href="tel:+18552383694"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10294f" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>1-855-238-3694<small>Toll free · Local 506-853-3061</small></span></a>
+   <a href="mailto:reception@fecae.ca"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10294f" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span>reception@fecae.ca<small>We reply within one business day</small></span></a>
+   <div><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10294f" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Monday to Friday<small>Office opens 8 AM</small></span></div>
+  </div>
+ </div>
+ <form class="reveal" id="req" novalidate>
+  <h3>Request services</h3>
+  <p>Takes about a minute. We will call or email you back.</p>
+  <div class="row"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <div class="row"><label>I am a<select name="who"><option>Parent or guardian</option><option>Professional referring a family</option></select></label><label>Child's age<select name="age"><option>Under 1</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 8 years</option></select></label></div>
+  <label>How can we help?<textarea name="msg" placeholder="Routines, behaviour, development, starting school..."></textarea></label>
+  <button class="btn btn-p" type="submit">Send request</button>
+  <div class="ok" role="status" id="ok">Thank you. Your email app has opened with your request ready to send to reception@fecae.ca.</div>
+  <span class="fine">Professionals: please confirm you have the family's consent before referring.</span>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><div class="fbrand"><img src="img/logo-puzzle-white.png" alt="" width="44" height="34"><b>FAMILY &amp; EARLY CHILDHOOD<br>ANGLOPHONE EAST INC.</b></div><p>Partners in Parenting. A registered not-for-profit early intervention agency contracted by the Department of Education and Early Childhood Development.</p></div>
+  <div><h4>Programs</h4><ul><li><a href="#programs">Home Visits</a></li><li><a href="#programs">Attachment</a></li><li><a href="#groups">Parenting Groups</a></li><li><a href="#programs">Transition to School</a></li></ul></div>
+  <div><h4>Organization</h4><ul><li><a href="#about">About Us</a></li><li><a href="#team">Our Team</a></li><li><a href="#offices">Offices</a></li><li><a href="https://www.facebook.com/faecae/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="tel:+18552383694">1-855-238-3694</a></li><li><a href="tel:+15068533061">506-853-3061</a></li><li><a href="mailto:reception@fecae.ca">reception@fecae.ca</a></li><li>Fax (506) 853-0600</li></ul></div>
+ </div>
+ <div class="legal"><span>© 2027 Family &amp; Early Childhood Anglophone East Inc.</span><span>50 Cameron St, Suite 102, Moncton, NB</span></div>
+</div></footer>
+<div class="concept-note">Website concept by The Maria Office</div>
+<script>
+(function(){
+ if(/[?&]clean=1/.test(location.search))document.body.classList.add('clean');
+ var h=document.getElementById('hdr'),b=h.querySelector('.burger');
+ b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+ h.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded',false)})});
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('on')});
+ document.getElementById('req').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+  if(!f.name.value.trim()||!f.email.checkValidity()||!f.email.value){(f.name.value.trim()?f.email:f.name).focus();return}
+  var body='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\nI am a: '+f.who.value+'\nChild\'s age: '+f.age.value+'\n\n'+f.msg.value;
+  location.href='mailto:reception@fecae.ca?subject='+encodeURIComponent('Request for services - '+f.name.value)+'&body='+encodeURIComponent(body);
+  document.getElementById('ok').style.display='block'});
+})();
+</script>
+</body>
+</html>

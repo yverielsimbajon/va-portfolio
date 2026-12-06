@@ -4960,5 +4960,94 @@ window.RESUME_JOBS = {
     workTitle: "Graphic Designs I Create for You",
     portfolioLabel: "View my Portfolio",
     emailSubject: "Your Social Media Manager & Video Editor is Here - Maria Simbajon"
+  },
+  "fecae-redesign": {
+    label: "Freelance Website Redesign (Family & Early Childhood Anglophone East Inc., Moncton NB)",
+    headline: "Freelance Website Designer",
+    headlinePill: true,
+    headlineBadge: "5+ Years",
+    sub: "Website Redesign · Wix · Mobile Responsive · Navigation · Accessible · Easy to Update",
+    tagline: "",
+    codeWord: "",
+    summary: "Website designer with 5+ years of experience helping businesses and community organizations reimagine their websites with modern, welcoming design. I build mobile-responsive sites that are fast, easy to navigate and simple to update, and I already created a redesign concept for FECAE.",
+    keywords: ["website redesign", "Wix", "website platforms", "visual design", "organizational branding", "navigation", "layout", "functionality", "intuitive", "accessible", "families", "community partners", "programs", "services", "resources", "mobile responsiveness", "connect with our services", "easily maintained", "updated internally", "proposal", "deliverables", "budget", "timeline", "fee", "PageSpeed", "Google Search Console", "responsive"],
+    focus: ["web", "design", "english", "support"],
+    order: ["redesign", "proof", "offer", "work", "experience", "skills", "why", "contact"],
+    matchTitle: "Your list, my proof",
+    matchIntro: "Here is each point from your call for proposals, and what I have already done. Tap a row for the proof.",
+    match: [
+      { req: "Refresh the website's visual design and strengthen organizational branding", proof: "Done before applying: a full homepage concept in FECAE's own puzzle-piece blue, with your logo, your programs and your families' own words.", status: "yes", tab: "websites", cta: "See the concept" },
+      { req: "Improve navigation, layout and overall functionality", proof: "Five clear menu items, a Request Services button on every screen, and each program one tap away. Every button and form in the concept works.", status: "yes" },
+      { req: "A more intuitive and accessible experience for families and community partners", proof: "My last live website scores 100 for Accessibility on Google PageSpeed, on phone and computer. Large text, strong contrast and keyboard-friendly menus.", status: "yes" },
+      { req: "Better showcase your programs, services and resources", proof: "Home Visits, Attachment, Group Programs, Developmental Child Care and EYE-DA each get their own card with a photo, age range and a clear next step.", status: "yes" },
+      { req: "Improve mobile responsiveness", proof: "Every site I build is designed for phones first and tested on phone and computer. My latest live site scores 96 on phone and 100 on computer for performance.", status: "yes" },
+      { req: "Simplify how visitors access information and connect with your services", proof: "A three-step How It Works section, all four offices with directions, and a short Request Services form that opens a ready email to reception.", status: "yes" },
+      { req: "Easy to maintain and update internally after the project", proof: "You own every account, and I add a simple editing guide for your team. Photo, font and text updates stay included with me as well.", status: "yes" },
+      { req: "Familiarity with Wix or similar website platforms", proof: "I work in Wix, Wix Studio, GoHighLevel and hand-coded sites on Cloudflare. I can keep FECAE on Wix or move it to fast, free hosting in your own account: your choice.", status: "yes", tab: "websites", cta: "See my websites" },
+      { req: "Proposed approach, deliverables within budget, timeline and fee", proof: "$899 fixed, under your budget, delivered in four weeks, with unlimited bug fixes and photo and font updates. Full details in the Proposal section.", status: "yes" }
+    ],
+    workSections: [
+      { type: "block", key: "websites" },
+      { type: "block", key: "designs" }
+    ],
+    workHeads: {
+      websites: { label: "Website Design", title: "Websites That Welcome People In.", text: "Live client websites and redesign concepts, mobile-ready and built around one clear next step." },
+      designs:  { label: "Brand & Graphics", title: "Graphics That Match Your Brand.", text: "Logos, promos and social graphics in one consistent look." }
+    },
+    webProjectsHide: ["Wellness Brand in Australia"],
+    resultsShots: "none",
+    stats: ["years", "brands"],
+    redesign: { eyebrow: "Website redesign concept", title: "Your Website, Redesigned.", hint: "Scroll inside to try the redesign I created for FECAE", domain: "fecae.com (redesign concept)", url: "../concepts/fecae/",
+      desk: [{ src: "web-fecae-desk-home.jpg", cap: "Home" }, { src: "web-fecae-desk-programs.jpg", cap: "Programs" }, { src: "web-fecae-desk-offices.jpg", cap: "Offices and areas served" }, { src: "web-fecae-desk-contact.jpg", cap: "Families' words and Request Services" }],
+      phone: [{ src: "web-fecae-home-phone.jpg", cap: "Home" }, { src: "web-fecae-programs-phone.jpg", cap: "Programs and How It Works" }, { src: "web-fecae-offices-phone.jpg", cap: "Offices, testimonials, team" }, { src: "web-fecae-contact-phone.jpg", cap: "Request Services form" }] },
+    proof: {
+      eyebrow: "Live website results",
+      title: "A Website I Built, Tested by Google.",
+      lede: "DMWRIGHT Solutions is a live construction company website I designed, built and launched this year. These are its real Google PageSpeed scores, tested on December 6, 2026.",
+      domain: "dmwrightsolutions.com", url: "https://dmwrightsolutions.com/", date: "Google PageSpeed Insights · December 6, 2026",
+      mobile: [96, 100, 100, 100], desktop: [100, 100, 100, 100],
+      points: [
+        "Loads in under 3 seconds on a phone and under 1 second on a computer.",
+        "Set up in Google Search Console with the domain verified and the sitemap submitted, so Google can find every page.",
+        "Pages now show on Google Search: home, services, projects, about and more.",
+        "Built mobile responsive: the same site works on phones, tablets and computers.",
+        "The client owns every account: domain, hosting, email and Google.",
+        "Working forms that send each request straight to the owner's inbox."
+      ],
+      shots: [
+        { src: "dmwright-pagespeed-mobile.jpg", cap: "PageSpeed on phone: 96, 100, 100, 100" },
+        { src: "dmwright-pagespeed-desktop.jpg", cap: "PageSpeed on computer: 100, 100, 100, 100" },
+        { src: "dmwright-google-indexed.jpg", cap: "Live pages showing on Google Search" }
+      ],
+      desk: "web-dmwright-live-desk.jpg", phone: "web-dmwright-live-phone.jpg"
+    },
+    offer: {
+      eyebrow: "My proposal",
+      title: "One Fixed Fee, Everything Included.",
+      lede: "A complete redesign of fecae.com for $899, under your $1,000 to $1,500 budget, so more of your funds stay with your families.",
+      tag: "Fixed fee", price: "$899", sub: "The full redesign, launched in four weeks. No hourly billing and no surprise costs.",
+      cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=FECAE%20Website%20Redesign" },
+      incTitle: "What is included",
+      items: [
+        "A full redesign of every page: home, programs, groups and sessions, staff, offices and contact",
+        "Mobile responsive on phones, tablets and computers, tested before launch",
+        "Clear navigation and a Request Services form that reaches your reception inbox",
+        "Your logo, colours and real photos, for a welcoming, professional look",
+        "Google Search Console setup, sitemap and on-page SEO, so families find you on Google",
+        "Fast loading and accessible design, aiming for 90+ on Google PageSpeed",
+        "Unlimited bug fixes, photo updates and font changes",
+        "You own every account related to your new website"
+      ],
+      stepsTitle: "Timeline",
+      steps: [
+        { when: "Week 1", title: "Homepage design", text: "We agree on the look, then I design the homepage for your approval." },
+        { when: "Week 2", title: "All pages", text: "Programs, groups, staff, offices and contact, with your content and photos." },
+        { when: "Week 3", title: "Test and polish", text: "Forms, mobile, speed, accessibility and Google setup, checked one by one." },
+        { when: "Week 4", title: "Launch", text: "The new site goes live on fecae.com, with a short editing guide for your team." }
+      ]
+    },
+    workTitle: "Graphic Designs I Create for You",
+    portfolioLabel: "View my Portfolio",
+    emailSubject: "Your Website Designer is Here - Maria Simbajon"
   }
 };

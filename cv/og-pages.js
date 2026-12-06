@@ -95,7 +95,8 @@ const PREVIEW = {
   "starwars-fb-posts":      ["starwars-fb-posts", null, "social"],
   "funny-dogs-reels":       ["funny-dogs-reels", null, "social"],
   "kenny-video-editor":     ["kenny-video-editor", "Kenny Johnson University", "social"],
-  "chucks-flooring-smm":    ["chucks-flooring-smm", "Chuck's Flooring", "social"]
+  "chucks-flooring-smm":    ["chucks-flooring-smm", "Chuck's Flooring", "social"],
+  "fecae-redesign":         ["fecae-redesign", "Family & Early Childhood Anglophone East", "website"]
 };
 // amb-va keeps its own custom preview (Alanah's carousel + reel delivery page).
 
