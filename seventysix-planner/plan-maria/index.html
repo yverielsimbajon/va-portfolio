@@ -555,7 +555,7 @@ const GIRLS={c:WKL([['Kimmy','Colour by Kimmy'],['Emily',''],['Claudia',''],['Ra
  d:WKL([['Kimmy','Colour by Kimmy'],['Nicky','Dunmow only'],['Claudia',''],['Leah','bridal only'],['Madison',''],['Gabriella','']],'Makeup lesson 1:1 · accept the collab invite',' · no Saturday spots')};
 /* Maria 6 Dec: "put to planner maria" = that line is ticked here in code straight away (her own ticks/untick in this browser still win) */
 const GDONE={c:['Emma · video or carousel','Rachael · video or carousel','Emily · video or carousel','Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)','Tip / educational'],
- d:['Gabriella · video or carousel','Claudia · video or carousel','Makeup lesson 1:1 · accept the collab invite','Salon or team']};
+ d:['Gabriella · video or carousel','Madison · video or carousel','Claudia · video or carousel','Kelsey · makeup look','Makeup lesson 1:1 · accept the collab invite','Salon or team']};
 function drawGirls(X,nm){const G=$('#w2girls-'+X.id);if(!G)return;const kb='girls-'+X.id;let st={};try{st=JSON.parse(w2ls(kb)||'{}')}catch(e){}
  GDONE[X.id].forEach(t=>{if(!(t in st))st[t]='d'});
  const save=()=>w2ls(kb,JSON.stringify(st)),all=GIRLS[X.id].flatMap(([,r])=>r.map(x=>x[0]));
