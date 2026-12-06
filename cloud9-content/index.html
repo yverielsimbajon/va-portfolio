@@ -73,6 +73,7 @@ nav .links a:hover{color:var(--royal)}
 .cpr button.on span{background:#2F6BFF}
 .ov{position:relative}
 .prevlbl{position:absolute;left:calc(100%/3 + 1px);right:0;top:calc(200%/3 + 7%);display:flex;justify-content:center;pointer-events:none;z-index:2}
+.prevlbl.row{position:static;grid-column:1/-1;padding:10px 0}
 .prevlbl span{background:#fff;color:var(--ink);font-size:clamp(11px,2.6vw,14px);font-weight:700;line-height:1;white-space:nowrap;padding:9px 16px;border-radius:30px;box-shadow:0 4px 14px rgba(15,37,71,.25)}
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:13px;color:var(--soft)}
 .legend span{display:flex;align-items:center;gap:6px}
@@ -189,7 +190,7 @@ body.li nav .links{visibility:hidden}
 <header class="hero" id="top"><div class="wrap">
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
-  <div class="date">November 30 to December 6</div>
+  <div class="date">December 7 to December 13</div>
 
 </div></header>
 <div class="platbar">
@@ -212,9 +213,10 @@ body.li nav .links{visibility:hidden}
 
 <section id="past"><div class="wrap">
   <div class="caps">Past weeks</div>
-  <h2>Feeds from the last three weeks</h2>
-  <p class="lead">What went out in November so far. Click any post to see it with its caption.</p>
+  <h2>Feeds from the last four weeks</h2>
+  <p class="lead">What went out so far. Click any post to see it with its caption.</p>
   <div class="past">
+    <div><div class="wk"><small>Week 4</small>November 30 to December 6</div><div class="ig" id="ig-w4"></div></div>
     <div><div class="wk"><small>Week 3</small>November 23 to November 29</div><div class="ig" id="ig-next"></div></div>
     <div><div class="wk"><small>Week 2</small>November 16 to November 22</div><div class="ig" id="ig-w2"></div></div>
     <div><div class="wk"><small>Week 1</small>November 6 to November 15</div><div class="ig" id="ig-w1"></div></div>
@@ -228,7 +230,7 @@ body.li nav .links{visibility:hidden}
   <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for this week, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
   <div class="lifeed">
     <div class="linote"><b>Posting schedule</b>
-      <table><tr><td>Mon 30 Nov</td><td>Welcome James Spenceley (3 caption options)</td></tr><tr><td>Wed 2 Dec</td><td>Multi-storey glass, cleaned properly (carousel)</td></tr><tr><td>Fri 4 Dec</td><td>Meet Ryan, our Team Leader</td></tr></table>
+      <table><tr><td>Mon 7 Dec</td><td>4 lessons from James (carousel)</td></tr><tr><td>Wed 9 Dec</td><td>James video: listening to customers</td></tr><tr><td>Fri 11 Dec</td><td>What Sydney homeowners say (client reviews)</td></tr></table>
     </div>
     <div id="li-feed"></div>
   </div>
@@ -552,7 +554,41 @@ Book your solar panel clean with Cloud 9 today.
 
 #cloud9windowcleaning #solarpanelcleaning #sydney #beforeandafter`,{video:'img/reel-trust-solar.mp4'}),
 ];
-/* reserved for next week (7-13 Dec), hidden from the planner for now */
+/* ---------- this week: 7 to 13 Dec (posting order); reels Mon/Wed/Fri + Sun poster still being made ---------- */
+const W5=[
+ C('carousel','Tue 8 Dec','img/w5-more-than-glass-1.jpg',`More than just glass. ✨
+
+When we clean your windows, we look after the whole window, not only the glass.
+
+Our 4-in-1 clean covers the glass, frames, tracks and sills, so your home gets a complete refresh, all included.
+
+We use soft nylon brushes and pure deionised water. Chemical-free, and safe for your glass and frames.
+
+Want your windows looking their best? Book your clean today: 0485 013 333 or cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #SydneyWindowCleaning #WindowCleaning #NorthernBeaches`,{slides:S('img/w5-more-than-glass',4)}),
+ C('photo','Thu 10 Dec','img/w5-team-1000.jpg',`1,000+ five-star Google reviews. 💙
+
+This milestone belongs to our team and to every Sydney homeowner who trusted us with their home.
+
+Each review comes from a real job: a technician arriving on time, taking care of the property, and leaving the glass spotless.
+
+Thank you for your support. Here's to the next 1,000.
+
+📞 0485 013 333 · cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #SydneyWindowCleaning #GoogleReviews`),
+ C('carousel','Sat 12 Dec','img/w5-reviews-1.jpg',`Sparkling windows, happy clients. 💙
+
+Reading reviews like these is the best part of our week. Our team takes real pride in every home they visit, and it means so much when clients take the time to share their experience.
+
+Thank you Amy, Kelly and Jan for your kind words. Tuan, Josch, Rohan and Leo will be so happy to read them.
+
+Ready for your own spotless glass? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w5-reviews',4)}),
+];
+/* reserved for later, hidden from the planner for now */
 const RESERVED=[
  C('carousel','Sat 5 Dec','img/w4-pool-fence.jpg',`Why do pool fences go cloudy? 🏊
 
@@ -577,9 +613,10 @@ We clean windows, frames, tracks and sills, so the whole window is clean, not ju
 /* cover picker: remember the chosen cover in this browser */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-for(const p of [...NEXT,...DEC]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
+for(const p of [...NEXT,...DEC,...W5]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
+ 'ig-dec':[...W5].reverse().concat([...DEC].reverse().slice(0,6)),
+ 'ig-w4':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
  'ig-next':[...NEXT].reverse().concat([W2[5],JAMES]),
  'ig-w2':[...W2].reverse().concat([...W1].reverse().slice(0,3)),
  'ig-w1':[...W1].reverse()
@@ -594,7 +631,7 @@ function dayOf(g,i){return (SLOTDAY[g]&&SLOTDAY[g][i])||GRIDS[g][i].day}
 
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+((id==='ig-dec')?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+'</div>';
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W5.length)?'<div class="prevlbl row"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
  $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=()=>openPost(b.dataset.g,+b.dataset.i)});
 }
 for(const id of Object.keys(GRIDS))renderGrid(id);
@@ -675,65 +712,40 @@ document.addEventListener('keydown',e=>{if(!$('#pop').classList.contains('on'))r
 /* LinkedIn company page posts, this week (same captions as /cloud9-linkedin/) */
 const LIMG='../cloud9-linkedin/img/';
 const LI=[
- {date:'Mon 30 Nov',tag:'Image post',type:'Welcome James Spenceley',img:LIMG+'post-james-welcome-c.jpg?v=1',
-  opts:{A:`We're proud to welcome James Spenceley to Cloud 9 Window Cleaning as an investor.
+ {date:'Mon 7 Dec',tag:'Document carousel',type:'Lessons from our investor',doc:'4 lessons on growing a business',
+  imgs:[1,2,3,4,5,6].map(i=>LIMG+`post-james-slide-${i}.jpg?v=1`),
+  cap:`4 lessons on growing a business, from James Spenceley.
 
-James founded Vocus and grew it into a major Australian telecommunications company, worth around $5 billion by the time he stepped down as CEO.
+James founded Vocus and has seen every stage of growth. Here is what he shared with our team:
 
-Since then, he has become a well-known venture investor. He was a seed investor in Airtasker and later its chairman, has served on the board of Kogan.com, and once owned the Illawarra Hawks basketball team.
+01  Five stars is the baseline.
+02  Culture is how you scale.
+03  Love the stage where you know everyone.
+04  Listen to your customers.
 
-James loves backing young companies early. He sees Cloud 9 as the future of residential cleaning in Australia, and he's backing our 22-year-old founder, Daniel, to build it.
+Which one resonates with you most?
 
-Welcome to the team, James. The next chapter starts now.
+#Leadership #Growth #CompanyCulture`},
+ {date:'Wed 9 Dec',tag:'Video post',type:'Listening to customers',img:LIMG+'james-video-speech.jpg?v=1',
+  cap:`What happens when a business really listens?
 
-#Leadership #Investment #Sydney`,
-  B:`From founding Vocus to backing Cloud 9.
+James Spenceley shares a story from his own home. Once the team knew what customers expect, his wife noticed the difference the next time they came: the shoes lined up neatly by the door, and extra equipment for the tracks.
 
-James Spenceley built Vocus into a company worth around $5 billion. He went on to back Airtasker from its seed round and chair its board, serve on the board of Kogan.com, and even own the Illawarra Hawks.
+"And for the next hour she was telling me how good a job the guys did."
 
-Now he's investing in Cloud 9 Window Cleaning.
+Every detail matters. That is how we earn five stars.
 
-James backs young companies with big potential. He sees Cloud 9 as the future of residential cleaning in Australia, and he's backing our 22-year-old founder, Daniel.
+#CustomerExperience #Sydney`},
+ {date:'Fri 11 Dec',tag:'Image post',type:'Client reviews',img:LIMG+'post-5-client-reviews.jpg?v=1',
+  cap:`Five stars, again and again.
 
-Welcome aboard, James.
+When we read our Google reviews, the same words keep coming up: on time, polite and respectful, careful with the home, and thorough with every window.
 
-#Investment #Growth #Sydney`,
-  C:`Big news: James Spenceley is investing in Cloud 9 Window Cleaning.
+That is what our team works for on every job across Sydney.
 
-A few things about James:
-•  Founded Vocus and grew it to a value of around $5 billion
-•  Seed investor in Airtasker, and its former chairman
-•  Has served on the board of Kogan.com
-•  Once owned the Illawarra Hawks basketball team
+Thank you to every homeowner who has taken the time to leave a review.
 
-James loves finding young companies early. He believes Cloud 9 is the future of residential cleaning in Australia, and he's backing our 22-year-old founder, Daniel, to lead it.
-
-We're excited for what's ahead. Welcome, James.
-
-#Investment #Entrepreneurship #Sydney`}},
- {date:'Wed 2 Dec',tag:'Document carousel',type:'Service explainer',doc:'Multi-storey glass, cleaned properly',
-  imgs:[1,2,3,4,5].map(i=>LIMG+`post-2-slide-${i}.jpg?v=6`),
-  cap:`Looking after a larger home or building in Sydney?
-
-Here is how our team cleans multi-storey glass safely and properly:
-
-01  Safe reach: carbon-fibre poles reach up to three storeys from the ground.
-02  Pure water: a 100% chemical-free process with deionised water.
-03  Full detail: windows, frames, tracks and sills in one 4-in-1 clean.
-
-Quarterly, triannual and biannual maintenance plans are available.
-
-Call 0485 013 333 or visit cloud9windowcleaning.com.au
-
-#PropertyManagement #Strata #Sydney`},
- {date:'Fri 4 Dec',tag:'Image post',type:'Meet the team',img:LIMG+'post-4-meet-ryan-team-leader.jpg?v=1',
-  cap:`Meet Ryan, our Team Leader.
-
-Ryan leads our team on the job across Sydney, keeping everyone organised and our clients looked after.
-
-You may also recognise him from our Instagram, where he shares what a day on the job really looks like.
-
-#MeetTheTeam #Sydney #Leadership`}
+#CustomerExperience #Sydney #Teamwork`}
 ];
 (function(){
  const f=$('#li-feed');
