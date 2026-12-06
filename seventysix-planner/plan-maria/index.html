@@ -425,6 +425,10 @@ Swipe to see every angle ➡️
 
 #seventysixsalon #chelmsfordhair #balayage #caramelbalayage #essexhairstylist`,``]],
  X:[
+ [`madiash`,`carousel`,`Soft ash bronde, reverse balayage · Madison`,`../img/wk3/c-madi/1.jpg`,[`../img/wk3/c-madi/2.jpg`,`../img/wk3/c-madi/3.jpg`,`../img/wk3/c-madi/4.jpg`],``,`Soft ash bronde by our amazing stylist Madison ✨
+From bright blonde to a softer, more blended bronde. Swipe to the end to see the before ➡️
+
+#seventysixsalon #chelmsfordhair #bronde #reversebalayage #essexhairdresser`,`Week 4 · Week 3 Chelmsford is full · old brighter blonde balayage to ash bronde: reverse balayage for depth + ash toner through the remaining blonde · slide 3 = before · text on photo`],
  [`bouncy`,`reel`,`TREND · “POV: being a girl is wanting big, bouncy hair 24/7” · Salon`,`../img/wk3/need/c-bouncy.jpg`,[],``,`Big, bouncy hair season 🎄✨
 Blowdrys at 76 Chelmsford, WhatsApp or text 07432 027611 💕
 
@@ -554,7 +558,7 @@ const WKL=(girls,collab,sat)=>[['Feed posts',[...girls.map(([g,sub])=>[g+' · vi
 const GIRLS={c:WKL([['Kimmy','Colour by Kimmy'],['Emily',''],['Claudia',''],['Rachael',''],['Madison',''],['Emma','']],'Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)',''),
  d:WKL([['Kimmy','Colour by Kimmy'],['Nicky','Dunmow only'],['Claudia',''],['Leah','bridal only'],['Madison',''],['Gabriella','']],'Makeup lesson 1:1 · accept the collab invite',' · no Saturday spots')};
 /* Maria 6 Dec: "put to planner maria" = that line is ticked here in code straight away (her own ticks/untick in this browser still win) */
-const GDONE={c:['Emma · video or carousel','Rachael · video or carousel','Emily · video or carousel','Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)','Tip / educational'],
+const GDONE={c:['Madison · video or carousel','Emma · video or carousel','Rachael · video or carousel','Emily · video or carousel','Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)','Tip / educational'],
  d:['Gabriella · video or carousel','Madison · video or carousel','Claudia · video or carousel','Kelsey · makeup look','Makeup lesson 1:1 · accept the collab invite','Salon or team']};
 function drawGirls(X,nm){const G=$('#w2girls-'+X.id);if(!G)return;const kb='girls-'+X.id;let st={};try{st=JSON.parse(w2ls(kb)||'{}')}catch(e){}
  GDONE[X.id].forEach(t=>{if(!(t in st))st[t]='d'});
