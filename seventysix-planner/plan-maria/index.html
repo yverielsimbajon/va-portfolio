@@ -340,7 +340,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
     <div class="ig-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span></div>
     <div class="grid" id="w2grid-c"></div>
   <p class="draghint">Drag a photo onto another to swap them · <button id="w2reset-c">Reset order</button></p></div>
-  <div class="side"><div class="dunplan vchk girls" id="w2girls-c"></div><div class="dunplan vchk" id="w2chk-c"></div><div class="dunplan"><h4>Ready for Week 4 · Chelmsford</h4><p style="font-size:13.5px;color:#4A423D;margin-bottom:10px">Rachael soft brunette reel: cut clip IMG_0886 first (it was in Week 2 "I'm an artist"). Rachael bright blonde reel: swap clip IMG_0984. "Rich in life" reel dropped (Instagram + Pexels clips).</p><div class="w2extra" id="w2extra-c"></div></div></div>
+  <div class="side"><div class="dunplan vchk girls" id="w2girls-c"></div><div class="dunplan"><h4>Ready for Week 4 · Chelmsford</h4><p style="font-size:13.5px;color:#4A423D;margin-bottom:10px">Rachael soft brunette reel: cut clip IMG_0886 first (it was in Week 2 "I'm an artist"). Rachael bright blonde reel: swap clip IMG_0984. "Rich in life" reel dropped (Instagram + Pexels clips).</p><div class="w2extra" id="w2extra-c"></div></div></div>
 </div>
 <div class="wrap feedhead" id="week3-dun"><div class="caps">Instagram feed · Great Dunmow · Week 3</div><h2 class="serif" style="font-weight:500;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin-top:4px">7 posts, 7 to 13 December</h2><p style="color:#4A423D;margin-top:6px">White 76 logo, only the girls' work in the Dunmow salon. Thursday = Kelsey's soft glam vs full glam collab (posted from Chelmsford, accept the invite).</p></div>
 <div class="wrap main">
@@ -350,7 +350,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
     <div class="ig-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span></div>
     <div class="grid" id="w2grid-d"></div>
   <p class="draghint">Drag a photo onto another to swap them · <button id="w2reset-d">Reset order</button></p></div>
-  <div class="side"><div class="dunplan vchk girls" id="w2girls-d"></div><div class="dunplan vchk" id="w2chk-d"></div><div class="dunplan"><h4>Ready for Week 4 · Dunmow</h4><p style="font-size:13.5px;color:#4A423D;margin-bottom:10px">Madison blonde with extensions = Week 4 (Madi already twice). Plum smokey eye + Kimmy Christmas reel + autumn brunette = no reuse.</p><div class="w2extra" id="w2extra-d"></div></div></div>
+  <div class="side"><div class="dunplan vchk girls" id="w2girls-d"></div><div class="dunplan"><h4>Ready for Week 4 · Dunmow</h4><p style="font-size:13.5px;color:#4A423D;margin-bottom:10px">Madison blonde with extensions = Week 4 (Madi already twice). Plum smokey eye + Kimmy Christmas reel + autumn brunette = no reuse.</p><div class="w2extra" id="w2extra-d"></div></div></div>
 </div>
 
 <footer>Our planning board · Maria · not shared with Kimmy<br><a class="lastwk" href="week-2/">Last week · Week 2 · 30 November to 6 December</a></footer>
@@ -509,7 +509,7 @@ function renderW2(){
   L.querySelectorAll('.unmv').forEach(b=>b.onclick=()=>w2toW2(X,X.WAS[b.dataset.i],+b.dataset.i));})}
 const w2f=d=>{const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],x=new Date(2026,11,7+d);return DN[(x.getDay()+6)%7]+' '+x.getDate()+' '+(x.getMonth()===10?'Nov':'Dec')};
 /* videos checklist: base list from the week + her own added lines, ticks saved in this browser */
-function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;
+function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;if(!CK)return;
  if(!X.VA){X.VA=[];X.VH=[];try{X.VA=JSON.parse(w2ls(kb+'-add')||'[]');X.VH=JSON.parse(w2ls(kb+'-hid')||'[]')}catch(e){}}let add=X.VA,hid=X.VH;
  X.VM=X.VM||{};
  const items=X.VID.filter(t=>!hid.includes(t)).concat(add);
@@ -528,8 +528,7 @@ function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;
    Tick = done, x = she did not upload to the 76 Content Tracker (or skipped). Saved in this browser per week */
 const WKL=(girls,collab,sat)=>[['Feed posts',[...girls.map(([g,sub])=>[g+' · video or carousel',sub,1]),
   ['Kelsey · makeup look',''],[collab,''],['Gift voucher',''],['Trend reel (Gen-Z)',''],['Tip / educational',''],['Salon or team','']]],
- ['Stories (by hand, with music)',[['Availability',"the girls' gaps"+sat],['Engagement','poll, question box or emoji slider'],['Gift voucher + makeup 1:1 offers',''],['Review','Love notes, stories only']]],
- ['Every week',[['Saturday · content from the girls','upload page, Drive, 76 Content Tracker'],['Sunday 12 PM UK · gaps from the girls',''],['Plan in plan-maria + make the posts',''],['Monday · availability story',''],['Monday ~12 PM UK · show Kimmy the week + feed',''],['Weekly Planner + Drive upload',''],['Schedule posts · IG + FB',''],['Thursday · availability repost','full days crossed off'],['Invoice Kimmy','GBP via Wise']]]];
+ ['Stories (by hand, with music)',[['Availability',"the girls' gaps"+sat],['Engagement','poll, question box or emoji slider'],['Gift voucher + makeup 1:1 offers',''],['Review','Love notes, stories only']]]];
 const GIRLS={c:WKL([['Kimmy','Colour by Kimmy'],['Emily',''],['Claudia',''],['Rachael',''],['Madison',''],['Emma','']],'Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)',''),
  d:WKL([['Kimmy','Colour by Kimmy'],['Nicky','Dunmow only'],['Claudia',''],['Leah','bridal only'],['Madison',''],['Gabriella','']],'Makeup lesson 1:1 · accept the collab invite',' · no Saturday spots')};
 function drawGirls(X,nm){const G=$('#w2girls-'+X.id);if(!G)return;const kb='girls-'+X.id;let st={};try{st=JSON.parse(w2ls(kb)||'{}')}catch(e){}
