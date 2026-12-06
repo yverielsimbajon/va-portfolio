@@ -4984,7 +4984,7 @@ window.RESUME_JOBS = {
       { req: "Simplify how visitors access information and connect with your services", proof: "A three-step How It Works section, all four offices with directions, and a short Request Services form that opens a ready email to reception.", status: "yes" },
       { req: "Easy to maintain and update internally after the project", proof: "You own every account, and I add a simple editing guide for your team. Photo, font and text updates stay included with me as well.", status: "yes" },
       { req: "Familiarity with Wix or similar website platforms", proof: "I work in Wix, Wix Studio, GoHighLevel and hand-coded sites on Cloudflare. I can keep FECAE on Wix or move it to fast, free hosting in your own account: your choice.", status: "yes", tab: "websites", cta: "See my websites" },
-      { req: "Proposed approach, deliverables within budget, timeline and fee", proof: "$899 fixed, under your budget, delivered in four weeks, with unlimited bug fixes and photo and font updates. Full details in the Proposal section.", status: "yes" }
+      { req: "Proposed approach, deliverables within budget, timeline and fee", proof: "$899 fixed, under your budget, delivered in three weeks, with unlimited bug fixes and photo and font updates. Full details in the Proposal section.", status: "yes" }
     ],
     workSections: [
       { type: "block", key: "websites" },
@@ -5103,7 +5103,7 @@ window.RESUME_JOBS = {
       eyebrow: "My proposal",
       title: "One Fixed Fee, Everything Included.",
       lede: "A complete redesign of fecae.com for $899, under your $1,000 to $1,500 budget, so more of your funds stay with your families.",
-      tag: "Fixed fee", price: "$899", sub: "The full redesign, launched in four weeks. No hourly billing and no surprise costs.",
+      tag: "Fixed fee", price: "$899", sub: "The full redesign, launched in three weeks. No hourly billing and no surprise costs.",
       cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=FECAE%20Website%20Redesign" },
       incTitle: "What is included",
       incShort: true,
@@ -5119,8 +5119,7 @@ window.RESUME_JOBS = {
       steps: [
         { when: "Week 1", title: "Homepage design", text: "We agree on the look, then I design the homepage for your approval." },
         { when: "Week 2", title: "All pages", text: "Programs, groups, staff, offices and contact, with your content and photos." },
-        { when: "Week 3", title: "Test and polish", text: "Forms, mobile, speed, accessibility and Google setup, checked one by one." },
-        { when: "Week 4", title: "Launch", text: "The new site goes live on fecae.com, with a short editing guide for your team." }
+        { when: "Week 3", title: "Test and launch", text: "Forms, phone, computer, speed and Google setup checked, then the new site goes live on fecae.com with a short editing guide for your team." }
       ]
     },
     workTitle: "Graphic Designs I Create for You",
