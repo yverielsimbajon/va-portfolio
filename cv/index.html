@@ -749,8 +749,8 @@ footer{background:#031f26;color:rgba(255,255,255,.6);font-size:13px;padding:18px
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261206g"></script>
-<script src="jobs.js?v=20261206g"></script>
+<script src="data.js?v=20261206h"></script>
+<script src="jobs.js?v=20261206h"></script>
 <script>
 (function(){
 if(window.__RESUME_OFF) return;
@@ -917,13 +917,13 @@ S.proof = () => { const P = J.proof;
     <h2 class="title">${esc(P.title)}</h2>
     <p class="lede">${esc(P.lede)}</p>
     <div class="pf-zooms">${P.zoom.map(z => `<figure class="pf-zoom card"><figcaption><span class="pf-dev">${esc(z.label)}</span><span class="pf-real">Real screenshots from Google</span><span class="pf-date">${esc(P.date)}</span></figcaption><a href="${IMG + z.src}" target="_blank" rel="noopener">${pic(z.src, z.srcM, "Google PageSpeed Insights scores for " + P.domain + " on " + z.label.toLowerCase())}</a>${z.report ? `<a class="pf-rep" href="${esc(z.report)}" target="_blank" rel="noopener">Open the live Google report &#8599;</a>` : ""}</figure>`).join("")}</div>
+    <div class="pf-sbadge"><span class="pf-badge pf-badge-s">${GLOGO}<span>${esc(P.scoresBadge || "Results from Google PageSpeed Insights report")}</span></span></div>
+    <div class="pf-scores">${P.scores.map(r => `<div class="pf-sc">${r.img ? `<img class="pf-ring" src="${IMG + r.img}" alt="Real Google score ${esc(String(r.score))} for ${esc(r.name)}" loading="lazy">` : r.google ? `<span class="pf-gring">${GLOGO}</span>` : `<span class="pf-num">${r.score}</span>`}<div><b>${esc(r.name)}</b><span class="pf-rate">${esc(r.rate)}</span></div></div>`).join("")}</div>
     ${P.desk ? `<h3 class="rd-sub">${esc(P.viewsTitle || "Computer and phone, built responsive")}</h3>
     <h3 class="rd-sub" style="margin-top:6px;font-size:18px">Computer view</h3>
     ${deskSlider([].concat(P.desk).map(it => typeof it === "string" ? { src: it, cap: "" } : it), P.domain)}
     <h3 class="rd-sub" style="font-size:18px">Phone view</h3>
     ${bigPhones([].concat(P.phone).map(it => typeof it === "string" ? { src: it, cap: "" } : it), P.domain)}` : ""}
-    <div class="pf-sbadge"><span class="pf-badge pf-badge-s">${GLOGO}<span>${esc(P.scoresBadge || "Results from Google PageSpeed Insights report")}</span></span></div>
-    <div class="pf-scores">${P.scores.map(r => `<div class="pf-sc">${r.img ? `<img class="pf-ring" src="${IMG + r.img}" alt="Real Google score ${esc(String(r.score))} for ${esc(r.name)}" loading="lazy">` : r.google ? `<span class="pf-gring">${GLOGO}</span>` : `<span class="pf-num">${r.score}</span>`}<div><b>${esc(r.name)}</b><span class="pf-rate">${esc(r.rate)}</span></div></div>`).join("")}</div>
     <div class="rd-shots pf-shots">${P.shots.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener">${it.srcM ? `<picture><source media="(max-width:620px)" srcset="${IMG + it.srcM}"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"></picture>` : `<img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy">`}<span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
     ${P.url ? `<a class="btn line rd-open" href="${esc(P.url)}" target="_blank" rel="noopener">Visit ${esc(P.domain)} &#8599;</a>` : ""}
   </div></section>`; };
