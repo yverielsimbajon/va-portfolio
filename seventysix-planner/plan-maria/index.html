@@ -321,6 +321,11 @@ body.kim .st-row figcaption b{font-size:22px}
 .draghint{font-size:12.5px;color:#4A423D;text-align:center;margin:8px 0 0}.draghint button{background:none;border:0;color:var(--green);text-decoration:underline;cursor:pointer;font:inherit;font-size:12.5px}
 .vchk .sm{display:block;font-size:12.5px;color:#4A423D}.vchk .cnt{float:right;font-size:12.5px;letter-spacing:0;text-transform:none;color:#4A423D;font-weight:600}
 body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{display:none!important}
+.askbg{position:fixed;inset:0;background:rgba(20,18,16,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
+.askbox{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:22px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.askbox p{font-size:15.5px;line-height:1.45;color:#2b2622;margin:0 0 16px}
+.askbt{display:flex;gap:10px;justify-content:flex-end}.askbt button{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid #d8cfc8;background:#fff;color:#2b2622}
+.askbt .yes{background:#2F3B2F;border-color:#2F3B2F;color:#fff}
 </style>
 <style>.pnav2{position:sticky;top:0;z-index:30;background:rgba(248,243,239,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .pnav2 .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
@@ -362,6 +367,13 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 </div>
 <script>
 const $=s=>document.querySelector(s);
+/* in-page Yes/Cancel box (the built-in browser and some apps block window.confirm) */
+const ask=msg=>new Promise(res=>{const w=document.createElement('div');w.className='askbg';
+ w.innerHTML=`<div class="askbox" role="dialog" aria-modal="true"><p></p><div class="askbt"><button class="no">Cancel</button><button class="yes">Yes, delete</button></div></div>`;
+ w.querySelector('p').textContent=msg;if(/^Reset/.test(msg))w.querySelector('.yes').textContent='Yes, reset';
+ const done=v=>{w.remove();document.removeEventListener('keydown',k);res(v)},k=e=>{if(e.key==='Escape')done(false)};
+ w.querySelector('.no').onclick=()=>done(false);w.querySelector('.yes').onclick=()=>done(true);w.onclick=e=>{if(e.target===w)done(false)};
+ document.addEventListener('keydown',k);document.body.appendChild(w);w.querySelector('.yes').focus()});
 const ICO={reel:'<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm6 6v6l5-3z"/></svg>',carousel:'<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M8 3h12a1 1 0 011 1v12a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M4 7v13h13" fill="none" stroke="#fff" stroke-width="2"/></svg>',photo:''};
 const DRCAP={voucher:`Give her great hair this Christmas 🎁
 Gift vouchers for hair or makeup at Seventy Six, Chelmsford and Great Dunmow ✨
@@ -520,7 +532,7 @@ function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;if(!CK)re
   `</ol><form class="vadd"><input type="text" placeholder="Add a video, e.g. Trendy video transformation · Emma" aria-label="Add a video"><button>Add</button></form>`;
  CK.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const t=items[c.dataset.i];X.VM[t]=c.checked;w2ls(kb+'|'+t,c.checked?'1':'0');drawVid(X,nm)});
  CK.querySelectorAll('.vx').forEach(b=>b.onclick=()=>{const t=items[b.dataset.i],pk=X.VK&&X.VK[t];
-  if(pk&&!X.DEL.has(pk)&&X.L.concat(X.X||[]).some(r=>r[0]===pk)){if(!confirm('Delete this from the planner? '+X.W[pk]+' (comes off the feed)'))return;w2del(X,pk,true);return}
+  if(pk&&!X.DEL.has(pk)&&X.L.concat(X.X||[]).some(r=>r[0]===pk)){ask('Delete this from the planner? '+X.W[pk]+' (comes off the feed)').then(y=>{if(y)w2del(X,pk,true)});return}
   if(add.includes(t))add.splice(add.indexOf(t),1);else hid.push(t);w2ls(kb+'-add',JSON.stringify(add));w2ls(kb+'-hid',JSON.stringify(hid));drawVid(X,nm)});
  CK.querySelector('.vadd').onsubmit=e=>{e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v)return;
   if(hid.includes(v))hid.splice(hid.indexOf(v),1);if(!X.VID.includes(v)&&!add.includes(v))add.push(v);w2ls(kb+'-add',JSON.stringify(add));w2ls(kb+'-hid',JSON.stringify(hid));drawVid(X,nm)}}
@@ -561,7 +573,7 @@ const W2DRAG={done:false};
  document.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(st&&st.touch)e.preventDefault()});
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',()=>{if(st&&st.on)return;end()});
- [W2C,W2D].forEach(X=>{const b=$('#w2reset-'+X.id);if(b)b.onclick=()=>{if(!confirm('Reset this feed? Puts back the original order and undoes Move to Week 4 / Add to Week 3.'))return;try{localStorage.removeItem('wk3|w2ord-'+X.id);localStorage.removeItem('wk3|w2lay-'+X.id)}catch(e){}
+ [W2C,W2D].forEach(X=>{const b=$('#w2reset-'+X.id);if(b)b.onclick=async()=>{if(!await ask('Reset this feed? Puts back the original order and undoes Move to Week 4 / Add to Week 3.'))return;try{localStorage.removeItem('wk3|w2ord-'+X.id);localStorage.removeItem('wk3|w2lay-'+X.id)}catch(e){}
   /* checklist lines hidden by a move come back (lines of deleted posts stay hidden) */
   if(X.VH){X.VH=X.VH.filter(t=>!(X.VK&&X.VK[t]&&!X.DEL.has(X.VK[t])));w2ls('w2vid-wk2-'+X.id+'-hid',JSON.stringify(X.VH))}location.reload()}});
 })();
@@ -607,7 +619,7 @@ function openW2(X,k){CUR={X,k};SI=0;
  document.querySelectorAll('#pc .cov').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;w2ls('w2cov-'+X.id+'-'+k,String(j));X.I[k]=X.CO[k][j];renderW2();openW2(X,k)});
  $('#pmv').onclick=()=>{if(li>=0){closePop();w2toW3(X,k);return}const s=$('#spk');s.hidden=!s.hidden;if(!s.hidden){const o=s.querySelector('.op');if(o)s.scrollTop=o.offsetTop-40;s.scrollIntoView({block:'nearest'})}};
  document.querySelectorAll('#spk button').forEach(b=>b.onclick=()=>{closePop();w2toW2(X,k,+b.dataset.i)});
- $('#pdel').onclick=()=>{if(!confirm('Delete this from the planner? '+X.W[k]))return;closePop();w2del(X,k,true)};
+ $('#pdel').onclick=async()=>{if(!await ask('Delete this from the planner? '+X.W[k]))return;closePop();w2del(X,k,true)};
  $('#pop').classList.add('on');document.body.style.overflow='hidden';
  const F=w2list(X,k),i=F.indexOf(k);$('#pp').disabled=i<=0;$('#pn').disabled=i>=F.length-1;
  const tk=$('#tk');
