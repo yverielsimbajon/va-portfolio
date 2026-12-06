@@ -43,3 +43,17 @@
 /cloud9-colours/*
   ! X-Robots-Tag
   X-Robots-Tag: noindex, nofollow
+
+# 76 planners: never serve an old copy (Maria + Kimmy always see the latest)
+/seventysix-planner/
+  Cache-Control: no-store
+/seventysix-planner/index.html
+  Cache-Control: no-store
+/seventysix-planner/plan-maria/
+  Cache-Control: no-store
+/seventysix-planner/plan-maria/index.html
+  Cache-Control: no-store
+/seventysix-planner/plan-maria/week-2/
+  Cache-Control: no-store
+/seventysix-planner/week-1/
+  Cache-Control: no-store

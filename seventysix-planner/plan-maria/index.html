@@ -407,12 +407,12 @@ Still not sure? Send us a photo of your hair on WhatsApp 07432 027611 💕
 WhatsApp or text 07432 027611 to book 💄
 
 #seventysixsalon #makeuplesson #softglam #fullglam #essexmakeup`,`Collab @khillbeauty · post from Chelmsford, Dunmow accepts`],
- [`after`,`carousel`,`Why does blonde hair need aftercare? · Learn`,`../img/wk2/aftercare/1.jpg?v=2`,[`../img/wk2/aftercare/2.jpg`,`../img/wk2/aftercare/3.jpg`,`../img/wk2/aftercare/4.jpg`,`../img/wk2/aftercare/5.jpg`,`../img/wk2/aftercare/6.jpg`,`../img/wk2/aftercare/7.jpg`],``,`Why does blonde hair need aftercare? 💛
+ [`after`,`carousel`,`Why does blonde hair need aftercare? · Learn`,`../img/wk2/aftercare/1v.jpg`,[`../img/wk2/aftercare/2.mp4`,`../img/wk2/aftercare/3.mp4`,`../img/wk2/aftercare/4.mp4`,`../img/wk2/aftercare/5.mp4`,`../img/wk2/aftercare/6.mp4`,`../img/wk2/aftercare/7v.jpg`],``,`Why does blonde hair need aftercare? 💛
 Lightening lifts the cuticle (the outer layer of the hair), so your blonde will need a little extra love at home to stay bright, soft and shiny.
 
 Swipe for our easy tips and save this for your next wash day ✨
 
-#seventysixsalon #blondehair #haircaretips #chelmsfordhair #essexhairdresser`,`Caption fact fixed ("lifts the cuticle", was "opens up your hair follicles"): check the slides say the same`],
+#seventysixsalon #blondehair #haircaretips #chelmsfordhair #essexhairdresser`,`Slides 2-6 = boomerang videos (Rachael + Emma Chelmsford blonde work) with a dark overlay · slide 1 = text on photo · slide 2 now says "lifts the cuticle" like the caption`],
  [`emmapurple`,`carousel`,`Blonde with purple underneath · Emma (client @suzis_bookshelf)`,`../img/wk3/c-emma/1.jpg?v=2`,[`../img/wk3/c-emma/2.jpg`,`../img/wk3/c-emma/3.jpg`,`../img/wk3/c-emma/4.jpg`],``,`Blonde with purple underneath by our amazing stylist Emma 💜
 Our client @suzis_bookshelf
 Swipe to see the colour up close ➡️
@@ -659,6 +659,13 @@ document.addEventListener('keydown',e=>{if(!$('#pop').classList.contains('on'))r
  if(e.key==='Escape')closePop();
  if(e.key==='ArrowRight'){slideBy(1)||$('#pn').click()}
  if(e.key==='ArrowLeft'){slideBy(-1)||$('#pp').click()}});
+</script>
+<script>
+/* keep the page fresh: an old open tab reloads itself when a newer version is live */
+(()=>{let base=null;const get=()=>fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null);
+get().then(t=>{base=t});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||base===null)return;const t=await get();if(t&&t!==base&&!document.querySelector('.on#pop'))location.reload()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});})();
 </script>
 </body>
 </html>
