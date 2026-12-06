@@ -5098,7 +5098,7 @@ window.RESUME_JOBS = {
         { src: "dmwright-google-indexed.jpg", cap: "Live pages showing on Google Search" }
       ],
       viewsTitle: "Computer and Phone, I Built Responsive",
-      desk: [{ src: "web-dmwright-live-desk-1.jpg", cap: "Home" }, { src: "web-dmwright-live-desk-2.jpg", cap: "Services" }, { src: "web-dmwright-live-desk-3.jpg", cap: "Projects" }, { src: "web-dmwright-live-desk-6.jpg", cap: "Before and after gallery" }, { src: "web-dmwright-live-desk-4.jpg", cap: "About" }, { src: "web-dmwright-live-desk-5.jpg", cap: "Kitchen Remodeling service page" }],
+      desk: [{ src: "web-dmwright-live-desk-1.jpg", cap: "Home page" }, { src: "web-dmwright-live-desk-2.jpg", cap: "Before and after" }, { src: "web-dmwright-live-desk-3.jpg", cap: "What we build" }, { src: "web-dmwright-live-desk-4.jpg", cap: "How it works" }, { src: "web-dmwright-live-desk-5.jpg", cap: "Our team" }, { src: "web-dmwright-live-desk-6.jpg", cap: "Real clients, real work" }],
       phone: [{ src: "web-dmwright-live-phone-1.jpg", cap: "Home" }, { src: "web-dmwright-live-phone-3.jpg", cap: "Before and after" }]
     },
     offer: {
