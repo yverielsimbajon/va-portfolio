@@ -304,12 +304,32 @@ html,body{overflow-x:clip}
 /* live results (S.proof) + price card (S.offer) */
 
 .pf-top{display:block;margin:0 0 14px;font-weight:800;font-size:clamp(26px,3.6vw,40px);letter-spacing:.06em;text-transform:uppercase;color:var(--deep);line-height:1.1}
-.pf-real{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#08a04f;background:#e3f8ec;border-radius:999px;padding:4px 12px}
+.pf-real{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);background:var(--soft);border-radius:999px;padding:4px 12px}
 .pf-ring{flex:none;width:84px;height:84px;border-radius:50%;display:block;object-fit:cover}
 .pf-gring{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}.pf-gring .pf-glogo{width:44px;height:44px}
 .pf-desk6{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf-phones{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:34px;justify-content:center;margin-bottom:40px}
 .pf-phone{display:block;background:#0d1b2a;border-radius:50px;padding:14px;box-shadow:var(--shadow2)}.pf-phone img{display:block;width:100%;height:auto;border-radius:38px}
+.pf-slider{position:relative}
+.pf-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 0 10px}
+.pf-track::-webkit-scrollbar{display:none}
+.pf-track>.rd-shot{flex:0 0 100%;scroll-snap-align:center}
+.pf-snav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.pf-snav .rcount b{color:var(--primary);font-size:1.15rem}
+.pf-side{position:absolute;top:calc(50% - 20px);transform:translateY(-50%);z-index:2}
+.pf-side.l{left:-22px}.pf-side.r{right:-22px}
+@media (max-width:760px){.pf-slider .pf-side{display:none}}
+.rd-desk,.rd-screen{position:relative}
+.rd-scroll{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(5,47,56,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-radius:22px;padding:18px 24px 16px;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:0;transition:opacity .5s}
+.rd-scroll.show{opacity:1;animation:rdPop .6s cubic-bezier(.2,.9,.3,1.3)}
+.rd-scroll.gone{opacity:0!important;animation:none}
+.rd-scroll b{font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.rd-chev{display:grid;justify-items:center;height:46px}
+.rd-chev svg{width:34px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:rdDown 1.4s infinite}
+.rd-chev svg:nth-child(2){animation-delay:.2s;margin-top:-4px}
+@keyframes rdDown{0%{opacity:0;transform:translateY(-8px)}50%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@keyframes rdPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.85)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.rd-chev svg{animation:none}}
 .of-short li{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:15px;align-items:center}
 .pf-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 20px 9px 12px;box-shadow:var(--shadow);margin-bottom:16px}
 .pf-glogo{width:34px;height:34px;flex:none}
@@ -723,8 +743,8 @@ footer{background:#031f26;color:rgba(255,255,255,.6);font-size:13px;padding:18px
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261206c"></script>
-<script src="jobs.js?v=20261206c"></script>
+<script src="data.js?v=20261206d"></script>
+<script src="jobs.js?v=20261206d"></script>
 <script>
 (function(){
 if(window.__RESUME_OFF) return;
@@ -859,21 +879,24 @@ const blockPart = (k, n) => {
   return part(k, WB[k] ? WB[k](n) : (B.work[k] ? loopBlock(k, "screenshot") : ""), items && items.length ? (u ? items.length + " " + u : items.length + " Featured Projects") : "");
 };
 const cardsPart = (key, keys, html) => part(key, html, keys.length + " Featured Project" + (keys.length === 1 ? "" : "s"));
+const bigPhones = (list, alt) => `<div class="pf-phones">${list.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><span class="pf-phone"><img src="${IMG + it.src}" alt="${esc(alt)} ${esc(it.cap)} on a phone" loading="lazy"></span>${it.cap ? `<span class="rd-cap" style="text-align:center">${esc(it.cap)}</span>` : ""}</a>`).join("")}</div>`;
+const pic = (src, srcM, alt) => srcM ? `<picture><source media="(max-width:620px)" srcset="${IMG + srcM}"><img src="${IMG + src}" alt="${esc(alt)}" loading="lazy"></picture>` : `<img src="${IMG + src}" alt="${esc(alt)}" loading="lazy">`;
+const RD_HINT = '<div class="rd-scroll" aria-hidden="true"><span class="rd-chev"><svg viewBox="0 0 34 20"><path d="M3 3l14 13 14-13"/></svg><svg viewBox="0 0 34 20"><path d="M3 3l14 13 14-13"/></svg></span><b>Scroll down</b></div>';
 S.redesign = () => { const R = J.redesign;
   return `<section class="block" id="redesign"><div class="wrap">
     <div class="eyebrow">${esc(R.eyebrow || "Website redesign")}</div><h2 class="title">${esc(R.title)}</h2>
     <h3 class="rd-sub">Computer view</h3>
     <div class="rd-shots">${R.desk.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(R.domain)}</span></div><img src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"></div><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
     <h3 class="rd-sub">Phone view</h3>
-    <div class="rd-shots">${R.phone.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
+    ${R.phoneBig ? bigPhones(R.phone, R.domain) : `<div class="rd-shots">${R.phone.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>`}
     <h3 class="rd-sub">Try it live</h3>
     <p class="rd-hint"><span aria-hidden="true">&#8595;</span> ${esc(R.hint)}</p>
     <div class="rd-grid">
       <div class="rd-col rd-deskcol"><span class="rd-tag">Computer view</span>
         <div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(R.domain)}</span></div>
-          <div class="rd-desk" id="rdDesk"><iframe src="${esc(R.url)}" title="${esc(R.title)} computer view" loading="lazy"></iframe></div></div></div>
+          <div class="rd-desk" id="rdDesk">${RD_HINT}<iframe src="${esc(R.url)}" title="${esc(R.title)} computer view" loading="lazy"></iframe></div></div></div>
       <div class="rd-col rd-phonecol"><span class="rd-tag">Phone view</span>
-        <div class="rd-phone"><div class="rd-screen"><iframe src="${esc(R.url)}" title="${esc(R.title)} phone view" loading="lazy"></iframe></div></div></div>
+        <div class="rd-phone"><div class="rd-screen">${RD_HINT}<iframe src="${esc(R.url)}" title="${esc(R.title)} phone view" loading="lazy"></iframe></div></div></div>
     </div>
     <a class="btn line rd-open" href="${esc(R.url)}" target="_blank" rel="noopener">Open the full concept in a new tab &#8599;</a>
   </div></section>`; };
@@ -886,14 +909,14 @@ S.proof = () => { const P = J.proof;
     <div class="pf-badge">${GLOGO}<span>Real results from Google</span></div>
     <h2 class="title">${esc(P.title)}</h2>
     <p class="lede">${esc(P.lede)}</p>
-    <div class="pf-zooms">${P.zoom.map(z => `<figure class="pf-zoom card"><figcaption><span class="pf-dev">${esc(z.label)}</span><span class="pf-real">Real screenshots from Google</span><span class="pf-date">${esc(P.date)}</span></figcaption><a href="${IMG + z.src}" target="_blank" rel="noopener"><img src="${IMG + z.src}" alt="Google PageSpeed Insights scores for ${esc(P.domain)} on ${esc(z.label.toLowerCase())}" loading="lazy"></a>${z.report ? `<a class="pf-rep" href="${esc(z.report)}" target="_blank" rel="noopener">Open the live Google report &#8599;</a>` : ""}</figure>`).join("")}</div>
+    <div class="pf-zooms">${P.zoom.map(z => `<figure class="pf-zoom card"><figcaption><span class="pf-dev">${esc(z.label)}</span><span class="pf-real">Real screenshots from Google</span><span class="pf-date">${esc(P.date)}</span></figcaption><a href="${IMG + z.src}" target="_blank" rel="noopener">${pic(z.src, z.srcM, "Google PageSpeed Insights scores for " + P.domain + " on " + z.label.toLowerCase())}</a>${z.report ? `<a class="pf-rep" href="${esc(z.report)}" target="_blank" rel="noopener">Open the live Google report &#8599;</a>` : ""}</figure>`).join("")}</div>
     ${P.desk ? `<h3 class="rd-sub">${esc(P.viewsTitle || "Computer and phone, built responsive")}</h3>
     <h3 class="rd-sub" style="margin-top:6px;font-size:18px">Computer view</h3>
-    <div class="rd-shots pf-desk6">${[].concat(P.desk).map(it => typeof it === "string" ? { src: it, cap: "" } : it).map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(P.domain)}</span></div><img src="${IMG + it.src}" alt="${esc(P.domain)} ${esc(it.cap)} on a computer" loading="lazy"></div>${it.cap ? `<span class="rd-cap">${esc(it.cap)}</span>` : ""}</a>`).join("")}</div>
+    <div class="pf-slider" data-slider>${(() => { const D = [].concat(P.desk).map(it => typeof it === "string" ? { src: it, cap: "" } : it); return `<button class="rarrow pf-side l" type="button" aria-label="Previous screenshot" data-sp disabled>${ico.prev}</button><div class="pf-track">${D.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(P.domain)}</span></div><img src="${IMG + it.src}" alt="${esc(P.domain)} ${esc(it.cap)} on a computer" loading="lazy"></div>${it.cap ? `<span class="rd-cap">${esc(it.cap)}</span>` : ""}</a>`).join("")}</div><button class="rarrow pf-side r" type="button" aria-label="Next screenshot" data-sn>${ico.next}</button><div class="pf-snav"><button class="rarrow" type="button" aria-label="Previous screenshot" data-sp disabled>${ico.prev}</button><span class="rcount" aria-live="polite"><b data-sc>1</b> / ${D.length}</span><button class="rarrow" type="button" aria-label="Next screenshot" data-sn>${ico.next}</button></div>`; })()}</div>
     <h3 class="rd-sub" style="font-size:18px">Phone view</h3>
-    <div class="pf-phones">${[].concat(P.phone).map(it => typeof it === "string" ? { src: it, cap: "" } : it).map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><span class="pf-phone"><img src="${IMG + it.src}" alt="${esc(P.domain)} ${esc(it.cap)} on a phone" loading="lazy"></span>${it.cap ? `<span class="rd-cap" style="text-align:center">${esc(it.cap)}</span>` : ""}</a>`).join("")}</div>` : ""}
+    ${bigPhones([].concat(P.phone).map(it => typeof it === "string" ? { src: it, cap: "" } : it), P.domain)}` : ""}
     <div class="pf-scores">${P.scores.map(r => `<div class="pf-sc">${r.img ? `<img class="pf-ring" src="${IMG + r.img}" alt="Real Google score ${esc(String(r.score))} for ${esc(r.name)}" loading="lazy">` : r.google ? `<span class="pf-gring">${GLOGO}</span>` : `<span class="pf-num">${r.score}</span>`}<div><b>${esc(r.name)}</b><span class="pf-rate">${esc(r.rate)}</span></div></div>`).join("")}</div>
-    <div class="rd-shots pf-shots">${P.shots.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
+    <div class="rd-shots pf-shots">${P.shots.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener">${it.srcM ? `<picture><source media="(max-width:620px)" srcset="${IMG + it.srcM}"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"></picture>` : `<img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy">`}<span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
     ${P.url ? `<a class="btn line rd-open" href="${esc(P.url)}" target="_blank" rel="noopener">Visit ${esc(P.domain)} &#8599;</a>` : ""}
   </div></section>`; };
 
@@ -1151,9 +1174,29 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 secs.forEach(s => io.observe(s));
 
 
+// ---- screenshot slider (proof computer view): swipe, arrows, counter
+document.querySelectorAll("[data-slider]").forEach(sl => {
+  const tr = sl.querySelector(".pf-track"), n = tr.children.length, cnt = sl.querySelector("[data-sc]");
+  const cur = () => Math.round(tr.scrollLeft / tr.clientWidth);
+  const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * tr.clientWidth, behavior: "smooth" });
+  const upd = () => { const i = cur(); cnt.textContent = i + 1; sl.querySelectorAll("[data-sp]").forEach(b => b.disabled = i <= 0); sl.querySelectorAll("[data-sn]").forEach(b => b.disabled = i >= n - 1); };
+  sl.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => go(cur() - 1));
+  sl.querySelectorAll("[data-sn]").forEach(b => b.onclick = () => go(cur() + 1));
+  tr.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true }); upd();
+});
+// ---- Try it live: "Scroll down" hint pops in when the section shows, hides once they scroll the concept
+document.querySelectorAll(".rd-scroll").forEach(h => {
+  const box = h.parentElement, f = box.querySelector("iframe");
+  const hide = () => h.classList.add("gone");
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { h.classList.add("show"); o.disconnect(); } }), { threshold: .45 }).observe(box);
+  const hook = () => { try { f.contentWindow.addEventListener("scroll", () => { if (f.contentWindow.scrollY > 30) hide(); }, { passive: true }); } catch (e) {} };
+  f.addEventListener("load", hook); hook();
+  box.addEventListener("wheel", hide, { passive: true }); box.addEventListener("touchstart", hide, { passive: true });
+});
+
 // ---- website redesign: scale the 1280px computer view to its frame
 const rdDesk = document.getElementById("rdDesk");
-if (rdDesk){ const fit = () => { const w = rdDesk.clientWidth, f = rdDesk.firstElementChild; f.style.transform = "scale(" + (w / 1280) + ")"; rdDesk.style.height = Math.round(w * 0.85) + "px"; f.style.height = Math.round(w * 0.85 / (w / 1280)) + "px"; }; fit(); new ResizeObserver(fit).observe(rdDesk); }
+if (rdDesk){ const fit = () => { const w = rdDesk.clientWidth, f = rdDesk.querySelector("iframe"); f.style.transform = "scale(" + (w / 1280) + ")"; rdDesk.style.height = Math.round(w * 0.85) + "px"; f.style.height = Math.round(w * 0.85 / (w / 1280)) + "px"; }; fit(); new ResizeObserver(fit).observe(rdDesk); }
 // ---- count-up
 const cio = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; cio.unobserve(e.target);
