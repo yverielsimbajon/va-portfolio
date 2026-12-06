@@ -524,16 +524,22 @@ function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;
   if(add.includes(t))add.splice(add.indexOf(t),1);else hid.push(t);w2ls(kb+'-add',JSON.stringify(add));w2ls(kb+'-hid',JSON.stringify(hid));drawVid(X,nm)});
  CK.querySelector('.vadd').onsubmit=e=>{e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v)return;
   if(hid.includes(v))hid.splice(hid.indexOf(v),1);if(!X.VID.includes(v)&&!add.includes(v))add.push(v);w2ls(kb+'-add',JSON.stringify(add));w2ls(kb+'-hid',JSON.stringify(hid));drawVid(X,nm)}}
-/* Maria 6 Dec: every week a post for EVERY girl (video or carousel); tick when made, x when she did not upload to the 76 Content Tracker. Saved in this browser per week */
-const GIRLS={c:[['Kimmy','Colour by Kimmy'],['Emily',''],['Claudia',''],['Rachael',''],['Madison',''],['Emma',''],['Kelsey','makeup']],
- d:[['Kimmy','Colour by Kimmy'],['Nicky','Dunmow only'],['Claudia',''],['Leah','bridal only'],['Madison',''],['Gabriella',''],['Kelsey','makeup']]};
+/* Maria 6 Dec: the full weekly list per salon (same every week) + a post for EVERY girl (video or carousel).
+   Tick = done, x = she did not upload to the 76 Content Tracker (or skipped). Saved in this browser per week */
+const WKL=(girls,collab,sat)=>[['Feed posts',[...girls.map(([g,sub])=>[g+' · video or carousel',sub,1]),
+  ['Kelsey · makeup look',''],[collab,''],['Gift voucher',''],['Trend reel (Gen-Z)',''],['Tip / educational',''],['Salon or team','']]],
+ ['Stories (by hand, with music)',[['Availability',"the girls' gaps"+sat],['Engagement','poll, question box or emoji slider'],['Gift voucher + makeup 1:1 offers',''],['Review','Love notes, stories only']]],
+ ['Every week',[['Saturday · content from the girls','upload page, Drive, 76 Content Tracker'],['Sunday 12 PM UK · gaps from the girls',''],['Plan in plan-maria + make the posts',''],['Monday · availability story',''],['Monday ~12 PM UK · show Kimmy the week + feed',''],['Weekly Planner + Drive upload',''],['Schedule posts · IG + FB',''],['Thursday · availability repost','full days crossed off'],['Invoice Kimmy','GBP via Wise']]]];
+const GIRLS={c:WKL([['Kimmy','Colour by Kimmy'],['Emily',''],['Claudia',''],['Rachael',''],['Madison',''],['Emma','']],'Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)',''),
+ d:WKL([['Kimmy','Colour by Kimmy'],['Nicky','Dunmow only'],['Claudia',''],['Leah','bridal only'],['Madison',''],['Gabriella','']],'Makeup lesson 1:1 · accept the collab invite',' · no Saturday spots')};
 function drawGirls(X,nm){const G=$('#w2girls-'+X.id);if(!G)return;const kb='girls-'+X.id;let st={};try{st=JSON.parse(w2ls(kb)||'{}')}catch(e){}
- const save=()=>w2ls(kb,JSON.stringify(st));
- const L=GIRLS[X.id],n=L.filter(([g])=>st[g]==='d').length,nx=L.filter(([g])=>st[g]==='x').length;
- G.innerHTML=`<h4>${nm} · a post for every girl <span class="cnt">${n} of ${L.length-nx} done${nx?' · '+nx+' no upload':''}</span></h4><p style="font-size:12.5px;color:#4A423D;margin:-4px 0 6px">Video or carousel each. Tap × if she did not upload to the tracker.</p><ol>`+L.map(([g,sub],i)=>{const v=st[g];
-  return `<li class="${v==='d'?'dn':v==='x'?'nx':''}"><input type="checkbox" id="gk-${X.id}-${i}" data-g="${g}"${v==='d'?' checked':''}${v==='x'?' disabled':''}><label for="gk-${X.id}-${i}"><b>${g} · video or carousel</b>${v==='x'?'<span class="nu">No upload</span>':''}${sub?`<span class="sm">${sub}</span>`:''}</label><button class="vx" data-g="${g}" title="${v==='x'?'Undo, she uploaded':'She did not upload this week'}">×</button></li>`}).join('')+'</ol>';
- G.querySelectorAll('input').forEach(c=>c.onchange=()=>{st[c.dataset.g]=c.checked?'d':'';save();drawGirls(X,nm)});
- G.querySelectorAll('.vx').forEach(b=>b.onclick=()=>{const g=b.dataset.g;st[g]=st[g]==='x'?'':'x';save();drawGirls(X,nm)})}
+ const save=()=>w2ls(kb,JSON.stringify(st)),all=GIRLS[X.id].flatMap(([,r])=>r.map(x=>x[0]));
+ const n=all.filter(t=>st[t]==='d').length,nx=all.filter(t=>st[t]==='x').length;let i=0;
+ G.innerHTML=`<h4>${nm} · this week's list <span class="cnt">${n} of ${all.length-nx} done${nx?' · '+nx+' ×':''}</span></h4><p style="font-size:12.5px;color:#4A423D;margin:-4px 0 6px">Every girl gets a post (video or carousel). Tap × if she did not upload to the tracker.</p>`+
+  GIRLS[X.id].map(([h,rows])=>`<div class="caps" style="margin:12px 0 2px">${h}</div><ol>`+rows.map(([t,sub,girl])=>{const v=st[t],j=i++;
+  return `<li class="${v==='d'?'dn':v==='x'?'nx':''}"><input type="checkbox" id="gk-${X.id}-${j}" data-t="${t.replace(/"/g,'&quot;')}"${v==='d'?' checked':''}${v==='x'?' disabled':''}><label for="gk-${X.id}-${j}"><b>${t}</b>${v==='x'?`<span class="nu">${girl?'No upload':'Skipped'}</span>`:''}${sub?`<span class="sm">${sub}</span>`:''}</label><button class="vx" data-t="${t.replace(/"/g,'&quot;')}" title="${v==='x'?'Undo':girl?'She did not upload this week':'Skip this week'}">×</button></li>`}).join('')+'</ol>').join('');
+ G.querySelectorAll('input').forEach(c=>c.onchange=()=>{st[c.dataset.t]=c.checked?'d':'';save();drawGirls(X,nm)});
+ G.querySelectorAll('.vx').forEach(b=>b.onclick=()=>{const t=b.dataset.t;st[t]=st[t]==='x'?'':'x';save();drawGirls(X,nm)})}
 drawGirls(W2C,'Chelmsford');drawGirls(W2D,'Dunmow');
 /* drag a feed photo onto another one to swap their places (and their posting times) */
 const W2DRAG={done:false};
