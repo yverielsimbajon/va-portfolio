@@ -303,6 +303,14 @@ html,body{overflow-x:clip}
 .rd-open{margin-top:22px}
 /* live results (S.proof) + price card (S.offer) */
 
+.pf-top{display:block;margin:0 0 14px;font-weight:800;font-size:clamp(26px,3.6vw,40px);letter-spacing:.06em;text-transform:uppercase;color:var(--deep);line-height:1.1}
+.pf-real{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#08a04f;background:#e3f8ec;border-radius:999px;padding:4px 12px}
+.pf-ring{flex:none;width:84px;height:84px;border-radius:50%;display:block;object-fit:cover}
+.pf-gring{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}.pf-gring .pf-glogo{width:44px;height:44px}
+.pf-desk6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-phones{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:34px;justify-content:center;margin-bottom:40px}
+.pf-phone{display:block;background:#0d1b2a;border-radius:50px;padding:14px;box-shadow:var(--shadow2)}.pf-phone img{display:block;width:100%;height:auto;border-radius:38px}
+.of-short li{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:15px;align-items:center}
 .pf-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 20px 9px 12px;box-shadow:var(--shadow);margin-bottom:16px}
 .pf-glogo{width:34px;height:34px;flex:none}
 .pf-badge span{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(14px,1.6vw,17px);background:linear-gradient(90deg,#4285F4,#34A853 45%,#FBBC05 70%,#EA4335);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -334,6 +342,8 @@ html,body{overflow-x:clip}
 .of-step b{display:block;margin-bottom:6px}.of-step p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
 @media (max-width:900px){.pf-shots,.of-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.of-grid,.pf-views{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.pf-zooms{grid-template-columns:minmax(0,1fr)}.pf-scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.pf-phones{gap:14px}.pf-phone{border-radius:30px;padding:8px}.pf-phone img{border-radius:23px}.pf-ring,.pf-gring{width:70px;height:70px}}
+@media (max-width:760px){.pf-desk6{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.pf-scores,.pf-shots,.of-steps{grid-template-columns:minmax(0,1fr)}.pf-badge{padding:8px 16px 8px 10px}.pf-glogo{width:28px;height:28px}}
 
 @media (max-width:960px){.rd-grid{grid-template-columns:minmax(0,1fr)}.rd-phonecol{text-align:center}}
@@ -713,8 +723,8 @@ footer{background:#031f26;color:rgba(255,255,255,.6);font-size:13px;padding:18px
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261206b"></script>
-<script src="jobs.js?v=20261206b"></script>
+<script src="data.js?v=20261206c"></script>
+<script src="jobs.js?v=20261206c"></script>
 <script>
 (function(){
 if(window.__RESUME_OFF) return;
@@ -872,13 +882,18 @@ S.redesign = () => { const R = J.redesign;
 const GLOGO = `<svg class="pf-glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 S.proof = () => { const P = J.proof;
   return `<section class="block" id="proof"><div class="wrap">
+    <span class="pf-top">${esc(P.top || "Proof of my work")}</span>
     <div class="pf-badge">${GLOGO}<span>Real results from Google</span></div>
     <h2 class="title">${esc(P.title)}</h2>
     <p class="lede">${esc(P.lede)}</p>
-    <div class="pf-zooms">${P.zoom.map(z => `<figure class="pf-zoom card"><figcaption><span class="pf-dev">${esc(z.label)}</span><span class="pf-date">${esc(P.date)}</span></figcaption><a href="${IMG + z.src}" target="_blank" rel="noopener"><img src="${IMG + z.src}" alt="Google PageSpeed Insights scores for ${esc(P.domain)} on ${esc(z.label.toLowerCase())}" loading="lazy"></a>${z.report ? `<a class="pf-rep" href="${esc(z.report)}" target="_blank" rel="noopener">Open the live Google report &#8599;</a>` : ""}</figure>`).join("")}</div>
-    <div class="pf-scores">${P.scores.map(r => `<div class="pf-sc"><span class="pf-num${r.score < 100 ? " vg" : ""}">${r.score}</span><div><b>${esc(r.name)}</b><span class="pf-rate">${esc(r.rate)}</span></div></div>`).join("")}</div>
+    <div class="pf-zooms">${P.zoom.map(z => `<figure class="pf-zoom card"><figcaption><span class="pf-dev">${esc(z.label)}</span><span class="pf-real">Real screenshots from Google</span><span class="pf-date">${esc(P.date)}</span></figcaption><a href="${IMG + z.src}" target="_blank" rel="noopener"><img src="${IMG + z.src}" alt="Google PageSpeed Insights scores for ${esc(P.domain)} on ${esc(z.label.toLowerCase())}" loading="lazy"></a>${z.report ? `<a class="pf-rep" href="${esc(z.report)}" target="_blank" rel="noopener">Open the live Google report &#8599;</a>` : ""}</figure>`).join("")}</div>
+    ${P.desk ? `<h3 class="rd-sub">${esc(P.viewsTitle || "Computer and phone, built responsive")}</h3>
+    <h3 class="rd-sub" style="margin-top:6px;font-size:18px">Computer view</h3>
+    <div class="rd-shots pf-desk6">${[].concat(P.desk).map(it => typeof it === "string" ? { src: it, cap: "" } : it).map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(P.domain)}</span></div><img src="${IMG + it.src}" alt="${esc(P.domain)} ${esc(it.cap)} on a computer" loading="lazy"></div>${it.cap ? `<span class="rd-cap">${esc(it.cap)}</span>` : ""}</a>`).join("")}</div>
+    <h3 class="rd-sub" style="font-size:18px">Phone view</h3>
+    <div class="pf-phones">${[].concat(P.phone).map(it => typeof it === "string" ? { src: it, cap: "" } : it).map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><span class="pf-phone"><img src="${IMG + it.src}" alt="${esc(P.domain)} ${esc(it.cap)} on a phone" loading="lazy"></span>${it.cap ? `<span class="rd-cap" style="text-align:center">${esc(it.cap)}</span>` : ""}</a>`).join("")}</div>` : ""}
+    <div class="pf-scores">${P.scores.map(r => `<div class="pf-sc">${r.img ? `<img class="pf-ring" src="${IMG + r.img}" alt="Real Google score ${esc(String(r.score))} for ${esc(r.name)}" loading="lazy">` : r.google ? `<span class="pf-gring">${GLOGO}</span>` : `<span class="pf-num">${r.score}</span>`}<div><b>${esc(r.name)}</b><span class="pf-rate">${esc(r.rate)}</span></div></div>`).join("")}</div>
     <div class="rd-shots pf-shots">${P.shots.map(it => `<a class="rd-shot" href="${IMG + it.src}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + it.src}" alt="${esc(it.cap)}" loading="lazy"><span class="rd-cap">${esc(it.cap)}</span></a>`).join("")}</div>
-    ${P.desk ? `<h3 class="rd-sub">Computer and phone, built responsive</h3><div class="pf-views"><a class="rd-shot" href="${IMG + P.desk}" target="_blank" rel="noopener"><div class="rd-browser"><div class="rd-bar"><i></i><i></i><i></i><span>${esc(P.domain)}</span></div><img src="${IMG + P.desk}" alt="${esc(P.domain)} on a computer" loading="lazy"></div><span class="rd-cap">Computer view</span></a><a class="rd-shot" href="${IMG + P.phone}" target="_blank" rel="noopener"><img class="rd-pimg" src="${IMG + P.phone}" alt="${esc(P.domain)} on a phone" loading="lazy"><span class="rd-cap">Phone view</span></a></div>` : ""}
     ${P.url ? `<a class="btn line rd-open" href="${esc(P.url)}" target="_blank" rel="noopener">Visit ${esc(P.domain)} &#8599;</a>` : ""}
   </div></section>`; };
 
@@ -888,7 +903,7 @@ S.offer = () => { const O = J.offer;
     <div class="eyebrow">${esc(O.eyebrow || "My proposal")}</div><h2 class="title">${esc(O.title)}</h2>
     <p class="lede">${esc(O.lede)}</p>
     <div class="of-grid"><div class="of-price card"><span class="of-tag">${esc(O.tag)}</span><div class="of-num">${esc(O.price)}</div><p class="of-sub">${esc(O.sub)}</p>${O.cta ? `<a class="btn gold" href="${esc(O.cta.href)}">${esc(O.cta.text)}</a>` : ""}</div>
-      <div class="of-inc card"><h3>${esc(O.incTitle || "What is included")}</h3><ul>${O.items.map(t => `<li><span class="pf-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>${esc(t)}</li>`).join("")}</ul></div></div>
+      <div class="of-inc card${O.incShort ? " of-short" : ""}"><h3>${esc(O.incTitle || "What is included")}</h3><ul>${O.items.map(t => `<li><span class="pf-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>${esc(t)}</li>`).join("")}</ul></div></div>
     ${O.steps ? `<h3 class="rd-sub">${esc(O.stepsTitle || "Timeline")}</h3><div class="of-steps">${O.steps.map((t, i) => `<div class="of-step card"><span class="of-n">${esc(t.when)}</span><b>${esc(t.title)}</b><p>${esc(t.text)}</p></div>`).join("")}</div>` : ""}
   </div></section>`; };
 

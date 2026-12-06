@@ -5085,19 +5085,21 @@ window.RESUME_JOBS = {
         { label: "Computer", src: "dmwright-psi-zoom-desktop.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=desktop" }
       ],
       scores: [
-        { name: "Performance on phone", score: 96, rate: "Very good" },
-        { name: "Performance on computer", score: 100, rate: "Perfect score" },
-        { name: "Accessibility", score: 100, rate: "Perfect score" },
-        { name: "Best Practices", score: 100, rate: "Perfect score" },
-        { name: "SEO", score: 100, rate: "Perfect score" },
-        { name: "Google Search Console", score: "✓", rate: "Set up, sitemap submitted" }
+        { name: "Performance on phone", score: 96, rate: "Very good", img: "dmwright-psi-ring-perf-phone.jpg" },
+        { name: "Performance on computer", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-perf-computer.jpg" },
+        { name: "Accessibility", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-access.jpg" },
+        { name: "Best Practices", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-bp.jpg" },
+        { name: "SEO", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-seo.jpg" },
+        { name: "Google Search Console", score: "✓", rate: "Set up, sitemap submitted", google: true }
       ],
       shots: [
         { src: "dmwright-pagespeed-mobile.jpg", cap: "PageSpeed on phone: 96, 100, 100, 100" },
         { src: "dmwright-pagespeed-desktop.jpg", cap: "PageSpeed on computer: 100, 100, 100, 100" },
         { src: "dmwright-google-indexed.jpg", cap: "Live pages showing on Google Search" }
       ],
-      desk: "web-dmwright-live-desk.jpg", phone: "web-dmwright-live-phone.jpg"
+      viewsTitle: "Computer and Phone, I Built Responsive",
+      desk: [{ src: "web-dmwright-live-desk-1.jpg", cap: "Home" }, { src: "web-dmwright-live-desk-2.jpg", cap: "Services" }, { src: "web-dmwright-live-desk-3.jpg", cap: "Projects" }, { src: "web-dmwright-live-desk-6.jpg", cap: "Before and after gallery" }, { src: "web-dmwright-live-desk-4.jpg", cap: "About" }, { src: "web-dmwright-live-desk-5.jpg", cap: "Kitchen Remodeling service page" }],
+      phone: [{ src: "web-dmwright-live-phone-1.jpg", cap: "Home" }, { src: "web-dmwright-live-phone-2.jpg", cap: "Projects" }]
     },
     offer: {
       eyebrow: "My proposal",
@@ -5106,15 +5108,14 @@ window.RESUME_JOBS = {
       tag: "Fixed fee", price: "$899", sub: "The full redesign, launched in four weeks. No hourly billing and no surprise costs.",
       cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=FECAE%20Website%20Redesign" },
       incTitle: "What is included",
+      incShort: true,
       items: [
-        "A full redesign of every page: home, programs, groups and sessions, staff, offices and contact",
-        "Mobile responsive on phones, tablets and computers, tested before launch",
-        "Clear navigation and a Request Services form that reaches your reception inbox",
-        "Your logo, colours and real photos, for a welcoming, professional look",
-        "Google Search Console setup, sitemap and on-page SEO, so families find you on Google",
-        "Fast loading and accessible design, aiming for 90+ on Google PageSpeed",
-        "Unlimited bug fixes, photo updates and font changes",
-        "You own every account related to your new website"
+        "SEO",
+        "Full redesign",
+        "Mobile and computer design responsive",
+        "Google Search Console setup",
+        "You own every account related to your new website",
+        "Unlimited website maintenance and updates of photos and font when you request"
       ],
       stepsTitle: "Timeline",
       steps: [
