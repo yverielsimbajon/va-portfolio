@@ -424,6 +424,11 @@ Swipe to see every angle ➡️
 
 #seventysixsalon #chelmsfordhair #balayage #caramelbalayage #essexhairstylist`,``]],
  X:[
+ [`rfirst`,`carousel`,`Soft blonde balayage, her first ever colour · Rachael`,`../img/wk3/c-rachael/1-poster.jpg`,[`../img/wk3/c-rachael/2.mp4`,`../img/wk3/c-rachael/3.jpg`,`../img/wk3/c-rachael/4.jpg`],``,`Soft blonde balayage by our amazing stylist Rachael ✨
+Our client's very first colour, on hair that had never been coloured before 🥹
+Swipe to see the before ➡️
+
+#seventysixsalon #chelmsfordhair #balayage #softblonde #essexhairdresser`,`Maria 7 Dec · NOT in the 7-day plan yet: Rachael already has "Soft blonde, fresh cut" this week, so tap Add to Week 3 only if you want this one instead or on another day · slide 1 = AFTER video (no text) · slide 2 = foils boomerang + dark overlay + text · slide 3 = before · slide 4 = CTA "Ready to Go Lighter?" · slides 1-3 use the WHITE logo (dark footage), slide 4 black · Drive 28 Nov Rachael, Balayage, Cut & style (client had never had any colour)`],
  [`emmapurple`,`carousel`,`Blonde with purple underneath · Emma (client @suzis_bookshelf)`,`../img/wk3/c-emma/1.jpg?v=3`,[`../img/wk3/c-emma/2.jpg`,`../img/wk3/c-emma/3.jpg`,`../img/wk3/c-emma/4.jpg`],``,`Blonde with purple underneath by our amazing stylist Emma 💜
 Our client @suzis_bookshelf
 Swipe to see the colour up close ➡️
@@ -633,7 +638,7 @@ function openW2(X,k){CUR={X,k};SI=0;
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 4':w2f(X.ONE?li:li>>1)+' · '+(!X.ONE&&li%2===0?'6:30 am':'8:30 pm')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
-  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
+  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>/-poster\.jpg$/.test(u)?`<video src="${u.replace(/-poster\.jpg$/,'.mp4')}" poster="${u}" muted loop autoplay playsinline></video>`:/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
  const AV=chelm?'<div class="pav" style="background:#000"><img src="../img/logo-white.png" alt=""></div>':'<div class="pav" style="background:#fff"><img src="../img/logo-black.png" alt=""></div>';
  const HN=chelm?'seventysixsalon':'seventysixsalon_dunmow';
  $('#pc').innerHTML=`<div class="pm">${media}</div><div class="ps">
