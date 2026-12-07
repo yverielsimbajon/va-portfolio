@@ -191,6 +191,8 @@ body.li nav .links{visibility:hidden}
 .liwk:first-child{margin-top:0}
 .liwk .wk{margin:0 0 4px}
 .lisub{margin-top:72px;text-align:center}
+.listat{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#E6F4EA;color:#1E7B34}
+.listat.sc{background:#EAF1FF;color:#2F6BFF}
 .liopts button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 </head>
@@ -959,6 +961,7 @@ Proud of the crew. Swipe for a normal day on the job.
 (function(){
  const MO={Nov:10,Dec:11,Jan:12,Feb:13,Mar:14,Apr:15},dk=d=>{const [,n,m]=d.split(' ');return MO[m]*100+ +n};
  LIP.sort((a,b)=>dk(a.date)-dk(b.date));
+ const st=p=>dk(p.date)<1107||['Mon 7 Dec'].includes(p.date);
  const inW=(a,b)=>LIP.filter(p=>dk(p.date)>=a&&dk(p.date)<=b);
  const CO=`<div class="lia"><img src="img/logo-blue.png" alt="Cloud 9"></div><div class="who"><b>Cloud 9 Window Cleaning</b>Window cleaning · Sydney, NSW<br>Now · 🌐</div>`;
  const DN=`<div class="lia dan"><img src="${LIMG}dan-avatar.jpg?v=2" alt="Daniel Vincent"></div><div class="who"><b>Daniel Vincent</b>Founder &amp; Owner, Cloud 9 Window Cleaning<br>Now · 🌐</div>`;
@@ -969,7 +972,7 @@ Proud of the crew. Swipe for a normal day on the job.
    :p.video?`<div class="liv"><img src="${p.video}" alt="${p.type}" loading="lazy"><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div><span class="dur">${p.dur}</span></div>`
    :`<div class="lim${p.wide?' wide':''}"><img src="${p.img}" alt="${p.type}" loading="lazy"></div>`;
   const el=document.createElement('article');el.className='lic';
-  el.innerHTML=`<div class="lit"><b style="color:#2F6BFF">${k+1}</b> ${p.tag} · ${p.type}<span class="dt">${p.date} · 8:00 AM</span></div>
+  el.innerHTML=`<div class="lit"><b style="color:#2F6BFF">${k+1}</b> ${p.tag} · ${p.type}<span class="dt">${L===LIDAN?'':`<span class="listat${st(p)?'':' sc'}">${st(p)?'Posted':'Scheduled'}</span>`}${p.date} · 8:00 AM</span></div>
    <div class="lih">${who}<span class="fl">+ Follow</span></div>
    ${p.opts?`<div class="liopts">${Object.keys(p.opts).map((o,i)=>`<button data-o="${o}"${i?'':' class="on"'}>Caption ${o}</button>`).join('')}</div>`:''}<div class="licap"></div>${media}
    <div class="liacts"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>`;
