@@ -490,7 +490,21 @@ Swipe to see the shape and shine ➡️
 Message us on WhatsApp: 07432 027611
 https://wa.me/447432027611?text=Hi%20Seventy%20Six%21%20I%27d%20like%20to%20book%20an%20appointment%20at%20Chelmsford%20%28from%20Instagram%29
 
-#seventysixsalon #chelmsfordhair #brunettehair #glossyhair #essexhairdresser`,`Maria 7 Dec · no date, arrange it yourself · Drive 20 Nov 09.58 Chelmsford, Colour, Cut & style, client @life.with.tasha_ (photos IMG_8160-8164, same files as Emma's Source Videos) · 4 slides (Maria removed "Styled sleek and smooth" 7 Dec) · slide 1 = photo + logo only · slide 2 "Rich, glossy brunette" · slide 3 "A soft, rounded shape" (back) · slide 4 = green CTA "Bring Back the Shine" · IMG_8162 + 8164 not used · text in dark ink on the grey sweater because white vanished on it · black 76 logo · only service in the upload = Colour, Cut & style, so no technique named (ask Emma if she wants "toner/gloss" or a shade name) · Emma already has the colour reel + blowdry carousel this week`]],
+#seventysixsalon #chelmsfordhair #brunettehair #glossyhair #essexhairdresser`,`Maria 7 Dec · no date, arrange it yourself · Drive 20 Nov 09.58 Chelmsford, Colour, Cut & style, client @life.with.tasha_ (photos IMG_8160-8164, same files as Emma's Source Videos) · 4 slides (Maria removed "Styled sleek and smooth" 7 Dec) · slide 1 = photo + logo only · slide 2 "Rich, glossy brunette" · slide 3 "A soft, rounded shape" (back) · slide 4 = green CTA "Bring Back the Shine" · IMG_8162 + 8164 not used · text in dark ink on the grey sweater because white vanished on it · black 76 logo · only service in the upload = Colour, Cut & style, so no technique named (ask Emma if she wants "toner/gloss" or a shade name) · Emma already has the colour reel + blowdry carousel this week`],
+ [`voucherc`,`reel`,`Gift voucher · Dear Santa · Chelmsford`,`../img/wk3/c-voucher/1.jpg`,[],`../video/wk3-voucher-dear-santa-c.mp4`,`Give her great hair this Christmas 🎁
+Gift vouchers for hair or makeup at Seventy Six, Chelmsford ✨
+
+To buy one, message us on WhatsApp 07432 027611
+https://wa.me/447432027611?text=Hi%20Seventy%20Six%21%20I%27d%20like%20to%20buy%20a%20gift%20voucher
+
+#seventysixsalon #giftvoucher #christmasgifts #chelmsfordhair #essexhairdresser`,`Maria 7 Dec · no date, arrange it yourself · Dear Santa gift voucher VIDEO, Full HD review copy, no audio (add IG music by hand), 4K only after Kimmy approves · Emma IMG_8547 blowdry video`],
+ [`voucherd`,`reel`,`Gift voucher · Dear Santa · Great Dunmow`,`../img/wk3/d-voucher/1.jpg`,[],`../video/wk3-voucher-dear-santa-d.mp4`,`Give her great hair this Christmas 🎁
+Gift vouchers for hair or makeup at Seventy Six, Great Dunmow ✨
+
+To buy one, message us on WhatsApp 07432 027611
+https://wa.me/447432027611?text=Hi%20Seventy%20Six%21%20I%27d%20like%20to%20buy%20a%20gift%20voucher
+
+#seventysixsalon #giftvoucher #christmasgifts #greatdunmow #essexhairdresser`,`Maria 7 Dec · no date, arrange it yourself · Dear Santa gift voucher VIDEO, Full HD review copy, no audio (add IG music by hand), 4K only after Kimmy approves · Gabriella IMG_5500 colour video`]],
  X:[
  [`softbl`,`carousel`,`Soft blonde, fresh cut · Rachael`,`../img/wk2/c-softblonde-1.jpg`,[`../img/wk2/c-softblonde-2.jpg`,`../img/wk2/c-softblonde-3.jpg`,`../img/wk2/c-softblonde-4.jpg`],``,`Soft blonde and a fresh cut by our amazing stylist Rachael 💛
 
@@ -653,8 +667,8 @@ const WKL=(girls,collab,sat)=>[['Feed posts',[...girls.map(([g,sub])=>[g+' · vi
 const GIRLS={c:WKL([['Kimmy','Colour by Kimmy'],['Emily',''],['Claudia',''],['Rachael',''],['Madison',''],['Emma','']],'Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)',''),
  d:WKL([['Kimmy','Colour by Kimmy'],['Nicky','Dunmow only'],['Claudia',''],['Leah','bridal only'],['Madison',''],['Gabriella','']],'Makeup lesson 1:1 · accept the collab invite',' · no Saturday spots')};
 /* Maria 6 Dec: "put to planner maria" = that line is ticked here in code straight away (her own ticks/untick in this browser still win) */
-const GDONE={c:['Madison · video or carousel','Emma · video or carousel','Rachael · video or carousel','Emily · video or carousel','Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)','Tip / educational','Salon or team','Availability'],
- d:['Gabriella · video or carousel','Madison · video or carousel','Claudia · video or carousel','Kelsey · makeup look','Makeup lesson 1:1 · accept the collab invite','Salon or team','Tip / educational','Availability']};
+const GDONE={c:['Madison · video or carousel','Emma · video or carousel','Rachael · video or carousel','Emily · video or carousel','Makeup lesson 1:1 · Kelsey (collab, post from Chelmsford)','Tip / educational','Salon or team','Availability','Gift voucher'],
+ d:['Gabriella · video or carousel','Madison · video or carousel','Claudia · video or carousel','Kelsey · makeup look','Makeup lesson 1:1 · accept the collab invite','Salon or team','Tip / educational','Availability','Gift voucher']};
 function drawGirls(X,nm){const G=$('#w2girls-'+X.id);if(!G)return;const kb='girls-'+X.id;let st={};try{st=JSON.parse(w2ls(kb)||'{}')}catch(e){}
  GDONE[X.id].forEach(t=>{if(!(t in st))st[t]='d'});
  const save=()=>w2ls(kb,JSON.stringify(st)),all=GIRLS[X.id].flatMap(([,r])=>r.map(x=>x[0]));
