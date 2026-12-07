@@ -428,18 +428,18 @@ Swipe to see every angle ➡️
  [`emilydim`,`carousel`,`Dimensional colour, warm caramel, honey blonde & creamy beige · Emily`,`../img/wk3/c-emily-dim/1.jpg`,[`../img/wk3/c-emily-dim/2.jpg`,`../img/wk3/c-emily-dim/3.jpg`],``,`Warm caramel, honey blonde and creamy beige by our amazing stylist Emily 🤎
 Swipe to see the colours ➡️
 
-#seventysixsalon #chelmsfordhair #dimensionalcolour #honeyblonde #essexhairdresser`,`Maria 7 Dec · slide 1 = photo + logo only (no text) · slide 2 = colour names · slide 3 = CTA (Meet Your Best Hair Yet) · only 2 photos in Emily's Drive (both side-on)`]],
- X:[
+#seventysixsalon #chelmsfordhair #dimensionalcolour #honeyblonde #essexhairdresser`,`Maria 7 Dec · slide 1 = photo + logo only (no text) · slide 2 = colour names · slide 3 = CTA (Meet Your Best Hair Yet) · only 2 photos in Emily's Drive (both side-on)`],
  [`emmablow`,`carousel`,`Cut & blowdry, soft bouncy movement · Emma`,`../img/wk3/c-emma-blowdry/1.jpg`,[`../img/wk3/c-emma-blowdry/2.jpg`,`../img/wk3/c-emma-blowdry/3.jpg`],``,`Cut & blowdry by our amazing stylist Emma 💁‍♀️
 Soft, bouncy movement with shape, volume and shine. Swipe to see it up close ➡️
 
-#seventysixsalon #chelmsfordhair #blowdry #bouncyblowdry #essexhairdresser`,`Maria 7 Dec · added for Week 3 (tap Add to Week 3 to pick the slot) · Drive 20 Nov Chelmsford, Cut & style, Blow dry (IMG_8202, IMG_8201) · slide 1 = photo + logo only, no text · slide 2 = text on photo · slide 3 = CTA "Get Christmas Ready" · Emma already has the colour reel this week · client not named, ask Emma if we should tag her`],
+#seventysixsalon #chelmsfordhair #blowdry #bouncyblowdry #essexhairdresser`,`Maria 7 Dec · added for Week 3 · Drive 20 Nov Chelmsford, Cut & style, Blow dry (IMG_8202, IMG_8201) · slide 1 = photo + logo only, no text · slide 2 = text on photo · slide 3 = CTA "Get Christmas Ready" · Emma already has the colour reel this week · client not named, ask Emma if we should tag her`],
  [`plumsm`,`carousel`,`Plum smokey eye · Makeup lesson 1:1 · Kelsey`,`../img/wk3/c-plum/1.jpg`,[`../img/wk3/c-plum/2.jpg`,`../img/wk3/c-plum/3.jpg`,`../img/wk3/c-plum/4.jpg`,`../img/wk3/c-plum/5.jpg`],``,`Learn this plum smokey eye in a 1 to 1 makeup lesson with our amazing makeup artist Kelsey 💄
 Swipe to see each step ➡️
 
 1 to 1 makeup lessons at 76 Chelmsford, WhatsApp or text 07432 027611 to book 💕
 
-#seventysixsalon #makeuplesson #smokeyeye #chelmsfordmakeup #essexmakeup`,`Maria 7 Dec · added for Week 3 · slide 3 = new close zoom on the right eye, brow and cheek contour`],
+#seventysixsalon #makeuplesson #smokeyeye #chelmsfordmakeup #essexmakeup`,`Maria 7 Dec · added for Week 3 · slide 3 = new close zoom on the right eye, brow and cheek contour`]],
+ X:[
  [`softbl`,`carousel`,`Soft blonde, fresh cut · Rachael`,`../img/wk2/c-softblonde-1.jpg`,[`../img/wk2/c-softblonde-2.jpg`,`../img/wk2/c-softblonde-3.jpg`,`../img/wk2/c-softblonde-4.jpg`],``,`Soft blonde and a fresh cut by our amazing stylist Rachael 💛
 
 #seventysixsalon #blondehighlights #shorthair #chelmsfordhair #essexhairdresser`,`Week 4 · swapped out for Rachael's first-ever balayage carousel (Maria 7 Dec) · check the photos were not in the Week 2 "I'm an artist" reel`],
@@ -652,7 +652,7 @@ function vidCtl(vd){const pm=vd.closest('.pm');if(!pm)return;const c=document.cr
 const w2list=(X,k)=>X.O.includes(k)?X.O:w2XL(X);
 function openW2(X,k){CUR={X,k};SI=0;
  const imgs=[X.I[k]].concat(X.S[k]||[]),cover0=imgs[0];if((X.CV||{})[k])imgs[0]=X.CV[k];const vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='mua5'||k==='glamvs';
- const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 4':w2f(X.ONE?li:li>>1)+' · '+(!X.ONE&&li%2===0?'6:30 am':'8:30 pm')+' UK';
+ const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 4':'This week · Week 3';/* Maria 7 Dec: no dates or times on plan-maria, she arranges; Kimmy's planner gets the date */
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
   :`<img class="sz" src="${cover0}" alt=""><div class="track" id="tk">${imgs.map(u=>/-poster\.jpg$/.test(u)?`<video src="${u.replace(/-poster\.jpg$/,'.mp4')}" poster="${u}" muted loop autoplay playsinline></video>`:/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
