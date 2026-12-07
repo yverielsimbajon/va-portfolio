@@ -688,7 +688,7 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 for(const p of [...NEXT,...DEC,...W5]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...W5].reverse().concat([...DEC].reverse().slice(0,6)),
+ 'ig-dec':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
  'ig-w4':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
  'ig-next':[...NEXT].reverse().concat([W2[5],JAMES]),
  'ig-w2':[...W2].reverse().concat([...W1].reverse().slice(0,3)),
