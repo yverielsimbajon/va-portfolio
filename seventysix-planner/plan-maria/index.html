@@ -451,10 +451,10 @@ const W2D={L:[
 Just look 👀
 
 #seventysixsalon #dunmowhair #greatdunmow #blondehair #essexhairdresser`],
- [`madinanos`,`carousel`,`Reverse balayage + 16" nanos · Madison`,`../img/wk3/need/d-madi-nanos.jpg`,[],``,`Reverse balayage + a full head of 16" nanos by Madison at 76 Dunmow ✨
-Depth back into the blonde for a softer grow out
+ [`madinanos`,`carousel`,`Reverse balayage + 16" nanos · Madison`,`../img/wk3/d-madinanos/1.jpg`,[`../img/wk3/d-madinanos/2.mp4`,`../img/wk3/d-madinanos/3.mp4`,`../img/wk3/d-madinanos/4.mp4`,`../img/wk3/d-madinanos/5.jpg`],``,`Reverse balayage + a full head of 16" Remi Cachet nanos by our amazing stylist Madison at 76 Dunmow ✨
+Depth back into the blonde for a softer grow out. Swipe to see the before ➡️
 
-#seventysixsalon #reversebalayage #nanorings #hairextensions #dunmowhair`,`To make (~45 min) · after, after, before · slide line "Length and a softer blonde" · nanos shade T5-7 20 (Remi Cachet)`],
+#seventysixsalon #reversebalayage #nanorings #hairextensions #dunmowhair`,`Slides 1-4 = boomerang videos with a dark overlay (all from Madi's one clip IMG_7298: full view, roots zoom, waves zoom; slide 4 = before photo IMG_7290 with a slow push) · slide 5 = beige CTA "Meet Your Best Hair Yet" · nanos shade T5-7 20 (Remi Cachet)`],
  [`copper`,`carousel`,`Rich autumn copper + Remi Cachet extensions · Claudia`,`../img/wk3/d-copper/1.jpg`,[`../img/wk3/d-copper/2.jpg`,`../img/wk3/d-copper/3.jpg`,`../img/wk3/d-copper/4.jpg`],``,`Rich autumn copper and Remi Cachet extensions by our amazing stylist Claudia 🧡🤎
 Swipe to see every angle ➡️
 
@@ -495,10 +495,11 @@ https://wa.me/447432027611?text=Hi%20Seventy%20Six%21%20I%27d%20like%20to%20book
  [...X.L,...(X.X||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
  X.O=[]});
 W2C.VID=["✓Reel · Colour & blonde highlights · Emma", "Carousel · What to book based on your hair goals", "✓Carousel · Soft blonde, fresh cut · Rachael", "✓Makeup lesson · Soft glam vs full glam · Kelsey (collab)", "✓Tip · Why does blonde hair need aftercare?", "✓Carousel · Soft ash bronde · Madison", "✓Carousel · Warm caramel balayage · Emily"];
-W2D.VID=["✓Reel · Blonde colour · Gabriella", "Carousel · Reverse balayage + 16\" nanos · Madison", "✓Carousel · Rich autumn copper · Claudia", "✓Makeup lesson · Soft glam vs full glam · Kelsey (accept collab)", "✓Salon · Come and see us at 76 Great Dunmow", "Carousel · Highlights + new bob · Madison", "Makeup look · Christmas party makeup · Kelsey"];
+W2D.VID=["✓Reel · Blonde colour · Gabriella", "✓Carousel · Reverse balayage + 16\" nanos · Madison", "✓Carousel · Rich autumn copper · Claudia", "✓Makeup lesson · Soft glam vs full glam · Kelsey (accept collab)", "✓Salon · Come and see us at 76 Great Dunmow", "Carousel · Highlights + new bob · Madison", "Makeup look · Christmas party makeup · Kelsey"];
 [W2C,W2D].forEach(X=>{X.VDEF=new Set(X.VID.filter(t=>t[0]==='✓').map(t=>t.slice(1)));X.VID=X.VID.map(t=>t[0]==='✓'?t.slice(1):t)});
 W2C.id='c';W2D.id='d';W2C.ONE=true;W2D.ONE=true;
 W2C.VK={"Reel · Colour & blonde highlights · Emma": "emmabl", "Carousel · What to book based on your hair goals": "whattobook", "Carousel · Soft blonde, fresh cut · Rachael": "softbl", "Makeup lesson · Soft glam vs full glam · Kelsey (collab)": "glamvs", "Tip · Why does blonde hair need aftercare?": "after", "Carousel · Soft ash bronde · Madison": "madiash", "Carousel · Warm caramel balayage · Emily": "cneed"};
+W2D.CV={madinanos:'../img/wk3/d-madinanos/1.mp4'};
 W2D.VK={"Reel · Blonde colour · Gabriella": "gabscolour", "Carousel · Reverse balayage + 16\" nanos · Madison": "madinanos", "Carousel · Rich autumn copper · Claudia": "copper", "Makeup lesson · Soft glam vs full glam · Kelsey (accept collab)": "glamvs", "Salon · Come and see us at 76 Great Dunmow": "come", "Carousel · Highlights + new bob · Madison": "madibob", "Makeup look · Christmas party makeup · Kelsey": "kelxmas"};
 const w2ls=(k,v)=>{k='wk3|'+k;try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 /* deleted posts (saved in this browser): gone from the feed and Week 4 list, their posting slot shows as open */
@@ -634,11 +635,11 @@ function vidCtl(vd){const pm=vd.closest('.pm');if(!pm)return;const c=document.cr
 /* the list a post belongs to, for the previous / next arrows (feed order for the grid, own list for the extra reels) */
 const w2list=(X,k)=>X.O.includes(k)?X.O:w2XL(X);
 function openW2(X,k){CUR={X,k};SI=0;
- const imgs=[X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='mua5'||k==='glamvs';
+ const imgs=[X.I[k]].concat(X.S[k]||[]),cover0=imgs[0];if((X.CV||{})[k])imgs[0]=X.CV[k];const vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='mua5'||k==='glamvs';
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 4':w2f(X.ONE?li:li>>1)+' · '+(!X.ONE&&li%2===0?'6:30 am':'8:30 pm')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
-  :`<img class="sz" src="${imgs[0]}" alt=""><div class="track" id="tk">${imgs.map(u=>/-poster\.jpg$/.test(u)?`<video src="${u.replace(/-poster\.jpg$/,'.mp4')}" poster="${u}" muted loop autoplay playsinline></video>`:/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
+  :`<img class="sz" src="${cover0}" alt=""><div class="track" id="tk">${imgs.map(u=>/-poster\.jpg$/.test(u)?`<video src="${u.replace(/-poster\.jpg$/,'.mp4')}" poster="${u}" muted loop autoplay playsinline></video>`:/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
  const AV=chelm?'<div class="pav" style="background:#000"><img src="../img/logo-white.png" alt=""></div>':'<div class="pav" style="background:#fff"><img src="../img/logo-black.png" alt=""></div>';
  const HN=chelm?'seventysixsalon':'seventysixsalon_dunmow';
  $('#pc').innerHTML=`<div class="pm">${media}</div><div class="ps">
