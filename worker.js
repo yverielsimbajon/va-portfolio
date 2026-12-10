@@ -48,12 +48,25 @@ const ownerCookieHeader = (value) => `${OWNER_COOKIE}=${value}; Max-Age=34560000
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 // Only same-site paths, never "//other.site"
 const safeNext = (n) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") && !n.includes("\\") ? n : "/");
-const blockedPage = (next, wrong) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Not available</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4FCFC;font-family:system-ui,sans-serif;color:#173042;text-align:center;padding:24px"><div><h1 style="color:#0B6E7F;font-size:1.5rem;margin:0 0 10px">This page is not available</h1><p style="margin:0;color:#5B7482">Thank you for stopping by.</p><form method="post" action="/me" style="margin:40px auto 0;display:flex;gap:6px;justify-content:center;opacity:.75"><input type="hidden" name="next" value="${esc(next)}"><input type="password" name="pw" placeholder="Password" autocomplete="current-password" required style="width:150px;padding:7px 10px;border:1px solid #C9DDE0;border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:#173042"><button type="submit" style="padding:7px 12px;border:0;border-radius:8px;background:#0B6E7F;color:#fff;font:inherit;font-size:.9rem;cursor:pointer">Enter</button></form>${wrong ? '<p style="margin:10px 0 0;color:#A04B4B;font-size:.85rem">Wrong password, please try again.</p>' : ""}</div></body></html>`;
+// Locked resumes (Maria, 2026-12-10): closed to everyone, anywhere. They show "Thank you for viewing"
+// and open only with Maria's password (or in a browser that already has her owner cookie).
+const LOCKED_JOBS = new Set(["amb-va"]);
+const isLockedPath = (path) => {
+  const u = new URL("https://site.invalid" + path); // joined as text so "//cv/..." stays a path
+  let p = u.pathname;
+  try { p = decodeURIComponent(p); } catch {}
+  p = p.replace(/\/+/g, "/").toLowerCase();
+  const m = /^\/cv(?:\/([^/]*))?/.exec(p);
+  if (!m) return false;
+  return LOCKED_JOBS.has(m[1] || "") || u.searchParams.getAll("job").some((j) => LOCKED_JOBS.has(j.toLowerCase()));
+};
+const blockedPage = (next, wrong, title = "Not available", heading = "This page is not available", note = "Thank you for stopping by.") => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${title}</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4FCFC;font-family:system-ui,sans-serif;color:#173042;text-align:center;padding:24px"><div><h1 style="color:#0B6E7F;font-size:1.5rem;margin:0 0 10px">${heading}</h1>${note ? `<p style="margin:0;color:#5B7482">${note}</p>` : ""}<form method="post" action="/me" style="margin:40px auto 0;display:flex;gap:6px;justify-content:center;opacity:.75"><input type="hidden" name="next" value="${esc(next)}"><input type="password" name="pw" placeholder="Password" autocomplete="current-password" required style="width:150px;padding:7px 10px;border:1px solid #C9DDE0;border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:#173042"><button type="submit" style="padding:7px 12px;border:0;border-radius:8px;background:#0B6E7F;color:#fff;font:inherit;font-size:.9rem;cursor:pointer">Enter</button></form>${wrong ? '<p style="margin:10px 0 0;color:#A04B4B;font-size:.85rem">Wrong password, please try again.</p>' : ""}</div></body></html>`;
 const blockedHtml = (html) => new Response(html, {
   status: 403,
   headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
 });
-const withMe = (path) => path + (path.includes("?") ? "&" : "?") + "me=1";
+const lockedPage = (next, wrong) => blockedPage(next, wrong, "Thank you for viewing", "Thank you for viewing", "");
+const withMe = (path) =>path + (path.includes("?") ? "&" : "?") + "me=1";
 
 const sha = async (text) => {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -199,10 +212,14 @@ export default {
         });
       }
       await new Promise((r) => setTimeout(r, 1500)); // slows down guessing
-      return blockedHtml(blockedPage(next, true));
+      return blockedHtml((isLockedPath(next) ? lockedPage : blockedPage)(next, true));
     }
     const blocked = await blockedResponse(request, env, ctx, pathname);
     if (blocked) return blocked;
+    const { search } = new URL(request.url);
+    if (isLockedPath(pathname + search) && !(await isOwnerCookie(request, env))) {
+      return blockedHtml(lockedPage(pathname + search, false));
+    }
     if (pathname === "/api/e") return recordEvent(request, env, ctx);
     // Home page: hidden from Google, but keep link previews (_headers can't change the header on "/")
     if (pathname === "/") {
