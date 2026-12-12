@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F3EC">
+<title>Love &amp; Sound Therapies · Send Your Photos</title>
+<meta name="description" content="Upload your photos and videos for Love &amp; Sound Therapies. One topic per upload, with a little note for Maria.">
+<meta property="og:title" content="Love &amp; Sound · Send Your Photos">
+<meta property="og:description" content="Upload your photos and videos here. One topic per upload, with a little note for Maria.">
+<meta property="og:site_name" content="Love &amp; Sound Therapies">
+<meta property="og:image" content="https://themariaoffice.com/arorah-content-upload/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://themariaoffice.com/arorah-content-upload/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-plum.png">
+<link rel="apple-touch-icon" href="img/logo-plum.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Arorah's 2027 palette: mostly ivory + stone, purples as accents */
+:root{
+  --aub:#20182B;--plum:#594369;--plum-2:#473554;--lav:#C6A4DF;--lilac:#E7DCEC;
+  --ivory:#F7F3EC;--white:#FFFDF9;--stone:#C5B5A1;--line:#E4DACB;--soft:#6B6070;--err:#8C3B3B;
+  --serif:'Noto Serif Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--aub);font-family:'Poppins',system-ui,sans-serif;font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+img,video{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--plum);outline-offset:3px}
+h1,h2,.serif{font-family:var(--serif);font-stretch:62.5%;font-variation-settings:'wdth' 62.5,'wght' 400;font-weight:400;letter-spacing:-.01em}
+.caps{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.soft{color:var(--soft)}
+
+.top{display:flex;justify-content:center;padding:24px 16px 0}
+.top img{height:96px;width:auto}
+
+.page{max-width:1180px;margin:0 auto;padding:0 16px 72px;display:grid}
+@media(min-width:960px){
+  .page{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;padding:0 40px 96px;align-items:start}
+  .intro{position:sticky;top:28px}
+}
+
+/* intro */
+.intro{text-align:center;padding:26px 0 8px}
+.intro .kicker{color:var(--plum)}
+.intro h1{font-size:clamp(64px,18vw,112px);line-height:.92;margin:12px 0 24px}
+.intro p{max-width:440px;margin:0 auto;color:#443a4c}
+.photo{margin:28px auto 0;max-width:460px;aspect-ratio:5/4;overflow:hidden;background:var(--lilac)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.how{display:flex;margin:28px auto 0;max-width:460px;border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
+.how div{flex:1;padding:14px 6px;text-align:center}
+.how div+div{border-left:1px solid var(--line)}
+.how b{display:block;font-size:clamp(22px,6.2vw,28px);line-height:1.15;white-space:nowrap}
+.how span{font-size:12px;color:var(--soft)}
+@media(min-width:960px){
+  .intro{text-align:left;padding-top:44px}
+  .intro p{margin:0}
+  .photo,.how{margin-left:0;max-width:none}
+}
+
+/* form */
+.card{background:var(--white);border:1px solid var(--line);margin-top:36px;padding:6px 20px 28px}
+@media(min-width:960px){.card{margin-top:44px;padding:12px 44px 44px}}
+.step{padding:30px 0 28px;border-bottom:1px solid var(--line)}
+.step-h{margin-bottom:16px}
+.step-h h2{font-size:clamp(34px,9vw,38px);line-height:1.05}
+.step-h small{display:block;font-size:13.5px;color:var(--soft);margin-top:5px}
+.need{display:none;color:var(--err);font-size:13.5px;margin:-6px 0 12px}
+.step.missing .need{display:block}
+
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{appearance:none;border:1px solid var(--stone);background:transparent;border-radius:999px;padding:11px 18px;min-height:44px;font-size:14.5px;cursor:pointer;line-height:1.3;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.chip:hover{border-color:var(--plum)}
+.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+
+.field{display:block;width:100%;border:1px solid var(--stone);background:var(--white);padding:13px 14px;font-size:16px;outline:none;border-radius:0;-webkit-appearance:none}
+.field::placeholder{color:#85798b;opacity:1}
+.field:focus{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
+textarea.field{min-height:112px;resize:vertical;line-height:1.55}
+
+/* upload boxes */
+.drop,.sbox,.more{position:relative;display:block;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop input,.sbox input,.more input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop{border:1px dashed var(--plum);background:var(--ivory);padding:34px 18px 30px}
+.drop:hover,.drop.over,.sbox:hover,.sbox.over{background:var(--lilac)}
+.drop svg{width:36px;height:36px;margin:0 auto 10px;stroke:var(--plum)}
+.drop b{display:block;font-size:34px;line-height:1.05}
+.drop em{display:block;font-style:normal;font-size:13.5px;color:var(--soft);margin-top:6px}
+.add{display:inline-block;margin-top:16px;padding:12px 20px;background:var(--plum);color:#fff;font-size:13.5px;font-weight:500}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-bottom:22px}
+.split[hidden]{display:none}
+.split .pan{min-width:0}
+.sbox{border:1px solid var(--stone);background:var(--ivory);padding:26px 8px 22px}
+.pan-a .sbox{background:#F3ECF5;border-color:var(--lav)}
+.sbox b{display:block;font-size:40px;line-height:1}
+.sbox em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:6px}
+.sbox .cnt{display:block;font-size:13px;font-weight:500;color:var(--plum);margin-top:10px}
+.sbox .cnt:empty{display:none}
+.split .files{grid-template-columns:1fr}
+
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(min-width:560px){.files{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.files:empty{display:none}
+.thumb{position:relative;aspect-ratio:4/5;background:var(--lilac);overflow:hidden}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;padding:34px 8px 30px;overflow-wrap:anywhere}
+.thumb .badge{position:absolute;left:6px;bottom:6px;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;background:rgba(32,24,43,.8);color:#fff;font-size:11px;padding:2px 7px}
+.thumb .x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.thumb .x::before{content:"×";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,253,249,.95);font-size:18px;line-height:1}
+.thumb .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.5);display:none}
+.thumb .bar i{display:block;height:100%;width:0;background:var(--plum)}
+.thumb .pc{position:absolute;inset:0;display:none;place-items:center;background:rgba(32,24,43,.42);color:#fff;font-size:22px}
+.tile.busy .pc,.tile.busy .bar{display:grid}
+.tile.ok .thumb::after,.t-thumbs span::after{content:"";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.tile.fail .thumb{outline:2px solid var(--err);outline-offset:-2px}
+.tile.ok .x,.tile.busy .x,.sending .x{display:none}
+.count{margin-top:12px;font-size:13.5px;color:var(--soft)}
+.count:empty{display:none}
+.note{margin-top:12px;font-size:13.5px;color:var(--err)}
+.note:empty{display:none}
+
+/* send */
+.send{padding-top:28px}
+.btn{display:block;width:100%;border:0;background:var(--plum);color:#fff;padding:18px 24px;font-size:16px;font-weight:500;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--plum-2)}
+.hint{font-size:13.5px;color:var(--soft);text-align:center;margin-top:14px}
+.alert{display:none;margin:18px 0 0;padding:14px 16px;border:1px solid var(--err);background:#FBF1EE;font-size:14.5px}
+.alert.show{display:block}
+
+.progress{display:none;text-align:center}
+.progress .p-photo{aspect-ratio:5/4;overflow:hidden;margin-bottom:26px}
+.progress .p-photo img{width:100%;height:100%;object-fit:cover}
+.pct{font-size:104px;line-height:.9;color:var(--plum);font-variant-numeric:lining-nums tabular-nums}
+.pct small{font-size:50px;margin-left:3px}
+.progress .p-t{font-size:34px;line-height:1.15;margin-top:8px}
+.track{height:5px;background:var(--lilac);margin:18px 0 12px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--plum);transition:width .3s}
+.progress .soft{font-size:13.5px}
+.sending .progress{display:block}
+.sending .step,.sending .alert,.sending .btn,.sending .hint,body.is-sending .intro,body.is-sending footer{display:none}
+.sending .send{padding:16px 0 4px}
+@media(min-width:960px){body.is-sending .page{grid-template-columns:minmax(0,560px);justify-content:center}}
+
+/* thank you */
+.thanks{display:none;text-align:center;padding:42px 0 14px}
+.done .thanks{display:block}
+.done form{display:none}
+.ring{width:58px;height:58px;border-radius:50%;border:1px solid var(--plum);display:grid;place-items:center;margin:0 auto 20px}
+.ring svg{width:26px;height:26px;stroke:var(--plum)}
+.thanks h2{font-size:clamp(56px,15vw,80px);line-height:.95}
+.thanks p{max-width:380px;margin:14px auto 0;color:#443a4c}
+.t-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;margin:26px auto 0}
+.t-thumbs span{position:relative;display:block;aspect-ratio:4/5;background:var(--lilac) center/cover no-repeat;overflow:hidden}
+.t-thumbs .rest{display:grid;place-items:center;font-size:20px;color:var(--plum)}
+.t-thumbs .rest::after{display:none}
+.receipt{max-width:420px;margin:16px auto 0;padding:4px 18px;background:var(--ivory);border:1px solid var(--line);text-align:left}
+.receipt div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.receipt div:last-child{border-bottom:0}
+.receipt dt{font-size:13.5px;color:var(--soft);white-space:nowrap}
+.receipt dd{text-align:right;font-size:14.5px;overflow-wrap:anywhere;min-width:0}
+.warn{display:none;margin:20px auto 0;max-width:420px;padding:14px 16px;border:1px solid var(--err);background:#FBF1EE;text-align:left;font-size:14.5px}
+.warn.show{display:block}
+.thanks .btn{margin-top:28px}
+
+footer{text-align:center;padding:4px 16px 44px;color:var(--soft);font-size:13.5px}
+footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
+.setup{background:var(--lilac);text-align:center;font-size:13.5px;padding:10px 16px}
+.setup[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="setup" id="setupBar" hidden>Almost ready. This page opens once Maria connects it to Google Drive.</div>
+
+<header class="top"><img src="img/logo-plum.png" alt="Love &amp; Sound Therapies" width="408" height="420"></header>
+
+<main class="page">
+
+  <section class="intro">
+    <div class="caps kicker">For Arorah</div>
+    <h1>Send your photos</h1>
+    <p>Pop your photos and videos in here with a little note. I'll turn them into beautiful posts, reels and website pages for Love &amp; Sound.</p>
+    <div class="photo"><img src="img/bowls.jpg" alt="Singing bowls on the sanctuary table" width="1200" height="960"></div>
+    <div class="how">
+      <div><b class="serif">One topic</b><span>per upload</span></div>
+      <div><b class="serif">Full quality</b><span>from your phone</span></div>
+      <div><b class="serif">Any time</b><span>day or night</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="card">
+    <form id="form" novalidate autocomplete="off">
+      <div class="alert" id="alert" role="alert"></div>
+
+      <div class="step" id="s-topic">
+        <div class="step-h"><h2>What is this about?</h2><small>Pick one. Send each topic on its own.</small></div>
+        <p class="need">Please pick a topic.</p>
+        <div class="chips" id="topics"></div>
+      </div>
+
+      <div class="step" id="s-use">
+        <div class="step-h"><h2>Where would you like it?</h2><small>Pick as many as you like.</small></div>
+        <div class="chips" id="uses"></div>
+      </div>
+
+      <div class="step" id="s-note">
+        <div class="step-h"><h2><label for="details">Tell me about it</label></h2><small>Optional. Any words you want included, dates, or what is happening.</small></div>
+        <textarea class="field" id="details" maxlength="1900" placeholder="Write here"></textarea>
+      </div>
+
+      <div class="step" id="s-people">
+        <div class="step-h"><h2>Are there clients in these?</h2><small>So I only share what they are happy with.</small></div>
+        <p class="need">Please pick one.</p>
+        <div class="chips" id="people"></div>
+      </div>
+
+      <div class="step" id="s-files">
+        <div class="step-h"><h2>Photos &amp; videos</h2><small>Straight from your camera roll.</small></div>
+        <p class="need">Please add at least one photo or video.</p>
+        <div class="split" id="split" hidden>
+          <div class="pan">
+            <label class="sbox" data-tag="Before"><input type="file" accept="image/*,video/*" multiple aria-label="Add before photos or videos">
+              <b class="serif">Before</b><em>How it started</em><span class="add">Tap to add</span><span class="cnt" data-c="Before"></span></label>
+            <div class="files" id="filesB"></div>
+          </div>
+          <div class="pan pan-a">
+            <label class="sbox" data-tag="After"><input type="file" accept="image/*,video/*" multiple aria-label="Add after photos or videos">
+              <b class="serif">After</b><em>The finished result</em><span class="add">Tap to add</span><span class="cnt" data-c="After"></span></label>
+            <div class="files" id="filesA"></div>
+          </div>
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="picker" accept="image/*,video/*" multiple aria-label="Add photos or videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          <b class="serif" id="dropTitle">Add your photos &amp; videos</b>
+          <em>As many as you like</em>
+          <span class="add">Tap to add</span>
+        </label>
+        <div class="files" id="files"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <p class="note" id="skipped" aria-live="polite"></p>
+      </div>
+
+      <div class="send">
+        <button class="btn" type="submit" id="sendBtn">Send to Maria</button>
+        <div class="progress" id="progress">
+          <div class="p-photo"><img src="img/bowls.jpg" alt="" width="1200" height="960"></div>
+          <div class="pct serif"><span id="pPct">0</span><small>%</small></div>
+          <div class="serif p-t" id="pTitle">Sending</div>
+          <div class="track"><i id="pBar"></i></div>
+          <div class="soft" id="pSize"></div>
+          <div class="soft" id="pText">Please keep this page open</div>
+        </div>
+        <p class="hint">Big videos can take a few minutes. Keep this page open until you see the thank you.</p>
+      </div>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Thank you, Arorah</h2>
+      <p>Everything is safely in your Love &amp; Sound folder. I'll take it from here.</p>
+      <div class="t-thumbs" id="tThumbs"></div>
+      <dl class="receipt" id="tReceipt"></dl>
+      <div class="warn" id="tWarn"></div>
+      <button class="btn" type="button" id="againBtn">Send another topic</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="serif">Where Stillness Meets Transformation</div>
+  <div>Questions? Just message Maria.</div>
+</footer>
+
+<script>
+(() => {
+  /* ===== settings ===== */
+  const SCRIPT_URL = ''; // Google Apps Script web app (Maria's account)
+  // Same topic names as CONFIG.TOPICS in the Apps Script (one Drive folder each)
+  const SPA = 'The Frequency Spa';
+  const TOPICS = ['Sound & Gong Therapy','9D Breathwork','Quantum Coaching',SPA,'The Sanctuary Collection','Group event','The sanctuary','Photos of me','Something else'];
+  const USES = ['Social media post','Reel','Website','Google Business','Email','You choose, Maria'];
+  const PEOPLE = ['No clients','Yes, happy to be shared','Yes, please hide faces','Not sure yet'];
+  const CHUNK_DIRECT = 8 * 1024 * 1024;   // multiples of 256 KB (Drive rule)
+  const CHUNK_PROXY = 4 * 1024 * 1024;
+  const MAX_FILE = 4 * 1024 * 1024 * 1024;
+
+  const qs = new URLSearchParams(location.search);
+  const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = (isLocal && qs.get('api')) || SCRIPT_URL;
+  const $ = id => document.getElementById(id);
+  if (!API) $('setupBar').hidden = false;
+
+  /* ===== state ===== */
+  const st = { topic:'', uses:new Set(), people:'', files:[] };
+  let sending = false;
+
+  /* ===== chips ===== */
+  function chips(el, list, onClick){
+    list.forEach(label => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.v = label; b.textContent = label;
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', () => onClick(label, b));
+      el.appendChild(b);
+    });
+  }
+  function single(el, value){ el.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === value))); }
+  chips($('topics'), TOPICS, l => { st.topic = l; single($('topics'), l); clearMissing('s-topic'); renderFiles(); });
+  chips($('uses'), USES, (l, b) => { if (!st.uses.delete(l)) st.uses.add(l); b.setAttribute('aria-pressed', String(st.uses.has(l))); });
+  chips($('people'), PEOPLE, l => { st.people = l; single($('people'), l); clearMissing('s-people'); });
+
+  /* ===== files ===== */
+  const VIDEO_EXT = /\.(mov|mp4|m4v|hevc|avi|webm|3gp)$/i;
+  const IMAGE_EXT = /\.(jpe?g|png|heic|heif|webp|gif)$/i;
+  function kindOf(f){ if (/^video\//.test(f.type) || VIDEO_EXT.test(f.name)) return 'video'; if (/^image\//.test(f.type) || IMAGE_EXT.test(f.name)) return 'image'; return ''; }
+  function mimeOf(f){
+    if (f.type) return f.type;
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    return ({heic:'image/heic',heif:'image/heif',mov:'video/quicktime',mp4:'video/mp4',m4v:'video/x-m4v',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png'})[ext] || 'application/octet-stream';
+  }
+  function sizeText(n){ return n > 1e9 ? (n/1e9).toFixed(1) + ' GB' : n > 1e6 ? Math.round(n/1e6) + ' MB' : Math.max(1, Math.round(n/1e3)) + ' KB'; }
+
+  function addFiles(list, tag){
+    if (sending) return;
+    const skipped = [];
+    [...list].forEach(f => {
+      const kind = kindOf(f);
+      if (!kind || !f.size || f.size > MAX_FILE) { skipped.push(f.name); return; }
+      const dup = st.files.find(x => x.file.name === f.name && x.file.size === f.size);
+      if (dup) { if (tag) dup.tag = tag; return; }
+      st.files.push({ file:f, kind, tag:tag || '', id:'', state:'', url: URL.createObjectURL(f) });
+    });
+    $('skipped').textContent = skipped.length ? `This page takes photos and videos (up to 4 GB each). Please send these to Maria by message: ${skipped.join(', ')}` : '';
+    renderFiles(); if (st.files.length) clearMissing('s-files');
+  }
+  function hookBox(box, tag){
+    const inp = box.querySelector('input');
+    inp.addEventListener('change', e => { addFiles(e.target.files, tag); e.target.value = ''; });
+    ['dragenter','dragover'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add('over'); }));
+    ['dragleave','drop'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.remove('over'); }));
+    box.addEventListener('drop', e => addFiles(e.dataTransfer.files, tag));
+  }
+  hookBox($('drop'), '');
+  document.querySelectorAll('.sbox').forEach(b => hookBox(b, b.dataset.tag));
+
+  function renderFiles(){
+    ['files','filesB','filesA'].forEach(id => { $(id).innerHTML = ''; });
+    const counts = { Before:0, After:0 };
+    st.files.forEach(it => { if (it.tag) counts[it.tag]++; });
+    // Before / After boxes: for The Frequency Spa (or while they still hold files)
+    const split = st.topic === SPA || counts.Before + counts.After > 0;
+    $('split').hidden = !split;
+    $('dropTitle').textContent = split ? 'Other photos & videos' : 'Add your photos & videos';
+    document.querySelectorAll('.cnt').forEach(c => { const n = counts[c.dataset.c]; c.textContent = n ? n + ' added' : ''; });
+    st.files.forEach((it, i) => {
+      const t = document.createElement('div');
+      t.className = 'tile' + (it.state ? ' ' + it.state : '');
+      it.el = t;
+      const th = document.createElement('div'); th.className = 'thumb';
+      let media;
+      if (it.kind === 'video') {
+        media = document.createElement('video');
+        media.muted = true; media.playsInline = true; media.preload = 'metadata'; media.src = it.url + '#t=0.1';
+      } else { media = document.createElement('img'); media.alt = ''; media.src = it.url; }
+      const ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = it.file.name;
+      media.addEventListener('error', () => { media.remove(); th.prepend(ph); });
+      th.appendChild(media);
+      const badge = document.createElement('span'); badge.className = 'badge';
+      badge.textContent = (it.kind === 'video' ? 'Video · ' : '') + sizeText(it.file.size);
+      th.appendChild(badge);
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label','Remove ' + it.file.name);
+      x.addEventListener('click', () => { URL.revokeObjectURL(it.url); st.files.splice(i,1); renderFiles(); });
+      th.appendChild(x);
+      it.pcEl = document.createElement('div'); it.pcEl.className = 'pc'; it.pcEl.textContent = '0%'; th.appendChild(it.pcEl);
+      const bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>'; th.appendChild(bar);
+      it.barEl = bar.firstChild;
+      t.appendChild(th);
+      $(it.tag === 'Before' ? 'filesB' : it.tag === 'After' ? 'filesA' : 'files').appendChild(t);
+    });
+    const n = st.files.length, total = st.files.reduce((a,b) => a + b.file.size, 0);
+    $('count').textContent = n ? `${n} file${n>1?'s':''} ready · ${sizeText(total)}` : '';
+  }
+
+  /* ===== checks ===== */
+  function clearMissing(id){ $(id).classList.remove('missing'); }
+  function check(){
+    const miss = [];
+    if (!st.topic) miss.push('s-topic');
+    if (!st.people) miss.push('s-people');
+    if (!st.files.length) miss.push('s-files');
+    miss.forEach(id => $(id).classList.add('missing'));
+    if (miss.length) $(miss[0]).scrollIntoView({ behavior:'smooth', block:'start' });
+    return !miss.length;
+  }
+
+  /* ===== upload engine ===== */
+  let mode = 'direct'; // send straight to Google; falls back to sending through the script
+
+  async function api(body){
+    const r = await fetch(API, { method:'POST', body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('Server ' + r.status);
+    const j = await r.json();
+    if (!j.ok) { const e = new Error(j.error || 'Something went wrong'); e.server = true; throw e; }
+    return j;
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function retry(fn, times = 4){
+    let last;
+    for (let i = 0; i < times; i++) {
+      try { return await fn(); } catch (e) { last = e; if (e.server && /pick|too big|Only photos/i.test(e.message)) throw e; await wait(1200 * (i + 1)); }
+    }
+    throw last;
+  }
+  function putDirect(url, blob, start, total, onProg){
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open('PUT', url);
+      x.setRequestHeader('Content-Range', `bytes ${start}-${start + blob.size - 1}/${total}`);
+      x.timeout = 180000;
+      x.upload.onprogress = e => onProg(e.loaded);
+      x.onload = () => resolve({ status:x.status, body:x.responseText, range:x.getResponseHeader('Range') });
+      x.onerror = () => reject(Object.assign(new Error('network'), { network:true }));
+      x.ontimeout = () => reject(Object.assign(new Error('timeout'), { network:true }));
+      x.send(blob);
+    });
+  }
+  function b64(blob){
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1] || '');
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+
+  async function uploadOne(it, meta, onBytes){
+    const f = it.file;
+    const s = await retry(() => api(Object.assign({ action:'start', name:f.name, size:f.size, mime:mimeOf(f), tag:it.tag, origin:location.origin }, meta)));
+    const url = s.uploadUrl;
+    let offset = 0, stuck = 0;
+    const status = async () => {
+      const r = await retry(() => api({ action:'status', uploadUrl:url, total:f.size }));
+      return r;
+    };
+    while (true) {
+      const before = offset;
+      if (mode === 'direct') {
+        const end = Math.min(offset + CHUNK_DIRECT, f.size);
+        try {
+          const r = await putDirect(url, f.slice(offset, end), offset, f.size, n => onBytes(offset + n));
+          if (r.status === 200 || r.status === 201) { try { return JSON.parse(r.body).id; } catch(e) { const q = await status(); if (q.done) return q.id; offset = q.received; } }
+          else if (r.status === 308) { const m = /bytes=0-(\d+)/.exec(r.range || ''); offset = m ? Number(m[1]) + 1 : end; }
+          else { const q = await status(); if (q.done) return q.id; offset = q.received; }
+        } catch (e) {
+          if (e.network) mode = 'proxy';
+          const q = await status(); if (q.done) return q.id; offset = q.received;
+        }
+      } else {
+        const end = Math.min(offset + CHUNK_PROXY, f.size);
+        let r;
+        try { r = await api({ action:'chunk', uploadUrl:url, offset, total:f.size, data: await b64(f.slice(offset, end)) }); }
+        catch (e) { await wait(1500); r = await status(); }
+        if (r.done) return r.id;
+        offset = r.received;
+      }
+      onBytes(offset);
+      stuck = offset > before ? 0 : stuck + 1;
+      if (stuck >= 5) throw new Error('Upload stopped moving');
+    }
+  }
+
+  /* ===== send ===== */
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    $('alert').classList.remove('show');
+    if (!check()) return;
+    if (!API) { showAlert('This page is not connected yet. Please send your photos to Maria by message for now.'); return; }
+
+    sending = true;
+    $('card').classList.add('sending');
+    document.body.classList.add('is-sending');
+    window.scrollTo(0, 0);
+    // batch = one folder in Drive for this send (topic / date - first words of the note)
+    const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    const meta = { topic:st.topic, uses:[...st.uses].join(', '), people:st.people, details:$('details').value.trim(), batch };
+    const todo = st.files.filter(it => it.state !== 'ok');
+    const totalBytes = todo.reduce((a,b) => a + b.file.size, 0) || 1;
+    let doneBytes = 0;
+    const setBar = cur => {
+      const sent = Math.min(totalBytes, doneBytes + cur), p = sent / totalBytes * 100;
+      $('pBar').style.width = p.toFixed(1) + '%';
+      $('pPct').textContent = sent >= totalBytes ? 100 : Math.min(99, Math.floor(p));
+      $('pSize').textContent = `${sizeText(sent)} of ${sizeText(totalBytes)}`;
+    };
+    setBar(0);
+
+    for (let i = 0; i < todo.length; i++) {
+      const it = todo[i];
+      $('pTitle').textContent = `Sending ${i + 1} of ${todo.length}`;
+      $('pText').textContent = 'Please keep this page open';
+      it.state = 'busy'; it.el.className = 'tile busy';
+      try {
+        it.id = await uploadOne(it, meta, n => {
+          setBar(n);
+          const fp = n / it.file.size * 100;
+          it.barEl.style.width = fp + '%';
+          it.pcEl.textContent = (n >= it.file.size ? 100 : Math.min(99, Math.floor(fp))) + '%';
+        });
+        it.state = 'ok';
+      } catch (err) { it.state = 'fail'; }
+      it.el.className = 'tile ' + it.state;
+      doneBytes += it.file.size; setBar(0);
+    }
+
+    const ok = todo.filter(it => it.state === 'ok');
+    const failed = st.files.filter(it => it.state === 'fail');
+    let noteLost = false;
+    if (ok.length) {
+      $('pTitle').textContent = 'Nearly there';
+      $('pText').textContent = 'Adding your note for Maria';
+      try {
+        await retry(() => api(Object.assign({ action:'finish', files: ok.map(it => ({ id:it.id, tag:it.tag, kind:it.kind })) }, meta)));
+      } catch (err) { noteLost = true; } // files are safe in Drive even if the note fails
+    }
+
+    sending = false;
+    $('card').classList.remove('sending');
+    document.body.classList.remove('is-sending');
+    if (!ok.length) {
+      st.files.forEach(it => { it.state = ''; }); renderFiles();
+      showAlert('Those files didn\'t send. Check your internet and tap Send to Maria again. If it keeps happening, send them to Maria by message.');
+      return;
+    }
+    showThanks(meta, st.files.filter(x => x.state === 'ok'), failed.length, noteLost);
+    $('card').classList.add('done');
+    $('card').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  function filesText(list){
+    const v = list.filter(x => x.kind === 'video').length, p = list.length - v;
+    return [p && `${p} photo${p>1?'s':''}`, v && `${v} video${v>1?'s':''}`].filter(Boolean).join(' · ');
+  }
+
+  function showThanks(meta, sent, failed, noteLost){
+    const box = $('tThumbs'); box.innerHTML = '';
+    const MAX = 8, shown = sent.length > MAX ? sent.slice(0, MAX - 1) : sent;
+    shown.forEach(it => {
+      const s = document.createElement('span');
+      const m = document.createElement(it.kind === 'video' ? 'video' : 'img');
+      m.style.cssText = 'width:100%;height:100%;object-fit:cover';
+      if (it.kind === 'video') { m.muted = true; m.playsInline = true; m.preload = 'metadata'; m.src = it.url + '#t=0.1'; }
+      else { m.alt = ''; m.src = it.url; }
+      m.addEventListener('error', () => m.remove());
+      s.appendChild(m); box.appendChild(s);
+    });
+    if (sent.length > MAX) { const m = document.createElement('span'); m.className = 'rest'; m.textContent = '+' + (sent.length - shown.length); box.appendChild(m); }
+    const when = new Date().toLocaleString('en-AU', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit', hour12:true });
+    const dl = $('tReceipt'); dl.innerHTML = '';
+    [['Topic', meta.topic], ['For', meta.uses], ['Files', filesText(sent)], ['Sent', when]].filter(r => r[1]).forEach(r => {
+      const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1]; d.append(dt, dd); dl.appendChild(d);
+    });
+    const warn = [];
+    if (failed) warn.push(`${failed} file${failed>1?'s':''} didn't go through. Tap below to try again.`);
+    if (noteLost) warn.push('Your files are saved, but your note didn\'t reach me. Please message Maria to say you sent them.');
+    $('tWarn').textContent = warn.join(' ');
+    $('tWarn').classList.toggle('show', !!warn.length);
+    $('againBtn').textContent = failed ? 'Try the missing files again' : 'Send another topic';
+    $('againBtn').dataset.mode = failed ? 'retry' : 'new';
+  }
+
+  $('againBtn').addEventListener('click', () => {
+    $('card').classList.remove('done');
+    if ($('againBtn').dataset.mode === 'retry') {
+      st.files = st.files.filter(it => it.state !== 'ok');
+      st.files.forEach(it => it.state = '');
+      renderFiles();
+      $('form').requestSubmit ? $('form').requestSubmit() : $('sendBtn').click();
+      return;
+    }
+    st.files.forEach(it => URL.revokeObjectURL(it.url));
+    st.files = []; st.topic = ''; st.people = ''; st.uses.clear();
+    document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed','false'));
+    $('details').value = ''; $('skipped').textContent = ''; $('pBar').style.width = '0';
+    renderFiles();
+    $('card').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  function showAlert(msg){ const a = $('alert'); a.textContent = msg; a.classList.add('show'); a.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  window.addEventListener('beforeunload', e => { if (sending) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>

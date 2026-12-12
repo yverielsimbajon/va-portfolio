@@ -11,6 +11,11 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex, nofollow
 
+# Arorah's upload page (Love & Sound): private, but show the link preview
+/arorah-content-upload/*
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
 # 76 own product range research for Kimmy: private, link preview in WhatsApp
 /seventysixproducts/*
   ! X-Robots-Tag
