@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F3EC">
 <title>Love &amp; Sound Therapies · Send Your Photos</title>
-<meta name="description" content="Upload your photos and videos for Love &amp; Sound Therapies. One topic per upload, with a little note for Maria.">
+<meta name="description" content="Upload your photos and videos for Love &amp; Sound Therapies. Pick a topic, add your photos, and send.">
 <meta property="og:title" content="Love &amp; Sound · Send Your Photos">
-<meta property="og:description" content="Upload your photos and videos here. One topic per upload, with a little note for Maria.">
+<meta property="og:description" content="Upload your photos and videos here. Pick a topic, add your photos, and send.">
 <meta property="og:site_name" content="Love &amp; Sound Therapies">
 <meta property="og:image" content="https://themariaoffice.com/arorah-content-upload/img/og.jpg?v=1">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--ivory);color:var(--aub);font-family:'Poppins',system-ui,sans-serif;font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{background:var(--ivory);color:var(--aub);font-family:'Poppins',system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
 img,video{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--plum);outline-offset:3px}
@@ -52,17 +52,12 @@ h1,h2,.serif{font-family:var(--serif);font-stretch:62.5%;font-variation-settings
 .intro .kicker{color:var(--plum)}
 .intro h1{font-size:clamp(64px,18vw,112px);line-height:.92;margin:12px 0 24px}
 .intro p{max-width:440px;margin:0 auto;color:#443a4c}
-.photo{margin:28px auto 0;max-width:460px;aspect-ratio:5/4;overflow:hidden;background:var(--lilac)}
+.photo{margin:26px auto 0;max-width:460px;aspect-ratio:16/10;overflow:hidden;background:var(--lilac)}
 .photo img{width:100%;height:100%;object-fit:cover}
-.how{display:flex;margin:28px auto 0;max-width:460px;border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
-.how div{flex:1;padding:14px 6px;text-align:center}
-.how div+div{border-left:1px solid var(--line)}
-.how b{display:block;font-size:clamp(22px,6.2vw,28px);line-height:1.15;white-space:nowrap}
-.how span{font-size:12px;color:var(--soft)}
 @media(min-width:960px){
   .intro{text-align:left;padding-top:44px}
   .intro p{margin:0}
-  .photo,.how{margin-left:0;max-width:none}
+  .photo{margin-left:0;max-width:none}
 }
 
 /* form */
@@ -70,50 +65,34 @@ h1,h2,.serif{font-family:var(--serif);font-stretch:62.5%;font-variation-settings
 @media(min-width:960px){.card{margin-top:44px;padding:12px 44px 44px}}
 .step{padding:30px 0 28px;border-bottom:1px solid var(--line)}
 .step-h{margin-bottom:16px}
-.step-h h2{font-size:clamp(34px,9vw,38px);line-height:1.05}
-.step-h small{display:block;font-size:13.5px;color:var(--soft);margin-top:5px}
-.need{display:none;color:var(--err);font-size:13.5px;margin:-6px 0 12px}
+.step-h h2{font-size:clamp(38px,10.5vw,46px);line-height:1.05}
+.step-h small{display:block;font-size:17px;color:var(--soft);margin-top:5px}
+.need{display:none;color:var(--err);font-weight:500;font-size:17px;margin:-6px 0 12px}
 .step.missing .need{display:block}
 
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{appearance:none;border:1px solid var(--stone);background:transparent;border-radius:999px;padding:11px 18px;min-height:44px;font-size:14.5px;cursor:pointer;line-height:1.3;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.chips{display:grid;gap:12px}
+.chip{appearance:none;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--stone);background:var(--ivory);padding:17px 18px;font-size:19px;font-weight:500;line-height:1.25;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.chip::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--plum);background:var(--white)}
 .chip:hover{border-color:var(--plum)}
 .chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
-
-.field{display:block;width:100%;border:1px solid var(--stone);background:var(--white);padding:13px 14px;font-size:16px;outline:none;border-radius:0;-webkit-appearance:none}
-.field::placeholder{color:#85798b;opacity:1}
-.field:focus{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
-textarea.field{min-height:112px;resize:vertical;line-height:1.55}
+.chip[aria-pressed="true"]::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23594369' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
 
 /* upload boxes */
-.drop,.sbox,.more{position:relative;display:block;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
-.drop input,.sbox input,.more input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop{position:relative;display:block;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .drop{border:1px dashed var(--plum);background:var(--ivory);padding:34px 18px 30px}
-.drop:hover,.drop.over,.sbox:hover,.sbox.over{background:var(--lilac)}
-.drop svg{width:36px;height:36px;margin:0 auto 10px;stroke:var(--plum)}
-.drop b{display:block;font-size:34px;line-height:1.05}
-.drop em{display:block;font-style:normal;font-size:13.5px;color:var(--soft);margin-top:6px}
-.add{display:inline-block;margin-top:16px;padding:12px 20px;background:var(--plum);color:#fff;font-size:13.5px;font-weight:500}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-bottom:22px}
-.split[hidden]{display:none}
-.split .pan{min-width:0}
-.sbox{border:1px solid var(--stone);background:var(--ivory);padding:26px 8px 22px}
-.pan-a .sbox{background:#F3ECF5;border-color:var(--lav)}
-.sbox b{display:block;font-size:40px;line-height:1}
-.sbox em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:6px}
-.sbox .cnt{display:block;font-size:13px;font-weight:500;color:var(--plum);margin-top:10px}
-.sbox .cnt:empty{display:none}
-.split .files{grid-template-columns:1fr}
-
-.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.drop:hover,.drop.over{background:var(--lilac)}
+.drop svg{width:48px;height:48px;margin:0 auto;stroke:var(--plum)}
+.add{display:inline-block;margin-top:16px;padding:17px 22px;background:var(--plum);color:#fff;line-height:1.3;font-size:19px;font-weight:500}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 @media(min-width:560px){.files{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .files:empty{display:none}
 .thumb{position:relative;aspect-ratio:4/5;background:var(--lilac);overflow:hidden}
 .thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
 .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;padding:34px 8px 30px;overflow-wrap:anywhere}
 .thumb .badge{position:absolute;left:6px;bottom:6px;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;background:rgba(32,24,43,.8);color:#fff;font-size:11px;padding:2px 7px}
-.thumb .x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.thumb .x::before{content:"×";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,253,249,.95);font-size:18px;line-height:1}
+.thumb .x{position:absolute;right:0;top:0;width:52px;height:52px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.thumb .x::before{content:"×";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,253,249,.95);font-size:24px;line-height:1}
 .thumb .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.5);display:none}
 .thumb .bar i{display:block;height:100%;width:0;background:var(--plum)}
 .thumb .pc{position:absolute;inset:0;display:none;place-items:center;background:rgba(32,24,43,.42);color:#fff;font-size:22px}
@@ -121,17 +100,17 @@ textarea.field{min-height:112px;resize:vertical;line-height:1.55}
 .tile.ok .thumb::after,.t-thumbs span::after{content:"";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
 .tile.fail .thumb{outline:2px solid var(--err);outline-offset:-2px}
 .tile.ok .x,.tile.busy .x,.sending .x{display:none}
-.count{margin-top:12px;font-size:13.5px;color:var(--soft)}
+.count{margin-top:14px;font-size:18px;font-weight:500;color:var(--plum)}
 .count:empty{display:none}
-.note{margin-top:12px;font-size:13.5px;color:var(--err)}
+.note{margin-top:12px;font-size:16px;color:var(--err)}
 .note:empty{display:none}
 
 /* send */
 .send{padding-top:28px}
-.btn{display:block;width:100%;border:0;background:var(--plum);color:#fff;padding:18px 24px;font-size:16px;font-weight:500;cursor:pointer;transition:background .15s}
+.btn{display:block;width:100%;border:0;background:var(--plum);color:#fff;padding:22px 24px;font-size:21px;font-weight:500;cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--plum-2)}
-.hint{font-size:13.5px;color:var(--soft);text-align:center;margin-top:14px}
-.alert{display:none;margin:18px 0 0;padding:14px 16px;border:1px solid var(--err);background:#FBF1EE;font-size:14.5px}
+.hint{font-size:16px;color:var(--soft);text-align:center;margin-top:14px}
+.alert{display:none;margin:18px 0 0;padding:14px 16px;border:1px solid var(--err);background:#FBF1EE;font-size:17px}
 .alert.show{display:block}
 
 .progress{display:none;text-align:center}
@@ -142,7 +121,7 @@ textarea.field{min-height:112px;resize:vertical;line-height:1.55}
 .progress .p-t{font-size:34px;line-height:1.15;margin-top:8px}
 .track{height:5px;background:var(--lilac);margin:18px 0 12px;overflow:hidden}
 .track i{display:block;height:100%;width:0;background:var(--plum);transition:width .3s}
-.progress .soft{font-size:13.5px}
+.progress .soft{font-size:17px}
 .sending .progress{display:block}
 .sending .step,.sending .alert,.sending .btn,.sending .hint,body.is-sending .intro,body.is-sending footer{display:none}
 .sending .send{padding:16px 0 4px}
@@ -163,17 +142,23 @@ textarea.field{min-height:112px;resize:vertical;line-height:1.55}
 .receipt{max-width:420px;margin:16px auto 0;padding:4px 18px;background:var(--ivory);border:1px solid var(--line);text-align:left}
 .receipt div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
 .receipt div:last-child{border-bottom:0}
-.receipt dt{font-size:13.5px;color:var(--soft);white-space:nowrap}
-.receipt dd{text-align:right;font-size:14.5px;overflow-wrap:anywhere;min-width:0}
-.warn{display:none;margin:20px auto 0;max-width:420px;padding:14px 16px;border:1px solid var(--err);background:#FBF1EE;text-align:left;font-size:14.5px}
+.receipt dt{font-size:16px;color:var(--soft);white-space:nowrap}
+.receipt dd{text-align:right;font-size:17px;overflow-wrap:anywhere;min-width:0}
+.warn{display:none;margin:20px auto 0;max-width:420px;padding:14px 16px;border:1px solid var(--err);background:#FBF1EE;text-align:left;font-size:17px}
 .warn.show{display:block}
 .thanks .btn{margin-top:28px}
 
-footer{text-align:center;padding:4px 16px 44px;color:var(--soft);font-size:13.5px}
+footer{text-align:center;padding:4px 16px 44px;color:var(--soft);font-size:16px}
 footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
 .setup{background:var(--lilac);text-align:center;font-size:13.5px;padding:10px 16px}
 .setup[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:959px){
+  .top{padding-top:16px}.top img{height:80px}
+  .intro{padding-top:14px}.intro h1{font-size:clamp(56px,16vw,96px);margin:8px 0 14px}
+  .intro .photo{aspect-ratio:5/2;margin-top:20px}
+  .card{margin-top:24px}.step{padding-top:24px}
+}
 </style>
 </head>
 <body>
@@ -187,13 +172,8 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
   <section class="intro">
     <div class="caps kicker">For Arorah</div>
     <h1>Send your photos</h1>
-    <p>Pop your photos and videos in here with a little note. I'll turn them into beautiful posts, reels and website pages for Love &amp; Sound.</p>
+    <p>Pick what it is about, add your photos and videos, then tap Send. I'll do the rest.</p>
     <div class="photo"><img src="img/bowls.jpg" alt="Singing bowls on the sanctuary table" width="1200" height="960"></div>
-    <div class="how">
-      <div><b class="serif">One topic</b><span>per upload</span></div>
-      <div><b class="serif">Full quality</b><span>from your phone</span></div>
-      <div><b class="serif">Any time</b><span>day or night</span></div>
-    </div>
   </section>
 
   <section class="card" id="card">
@@ -201,48 +181,18 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       <div class="alert" id="alert" role="alert"></div>
 
       <div class="step" id="s-topic">
-        <div class="step-h"><h2>What is this about?</h2><small>Pick one. Send each topic on its own.</small></div>
-        <p class="need">Please pick a topic.</p>
+        <div class="step-h"><h2>What is this about?</h2><small>Tap one.</small></div>
+        <p class="need">Please tap one of these first.</p>
         <div class="chips" id="topics"></div>
       </div>
 
-      <div class="step" id="s-use">
-        <div class="step-h"><h2>Where would you like it?</h2><small>Pick as many as you like.</small></div>
-        <div class="chips" id="uses"></div>
-      </div>
-
-      <div class="step" id="s-note">
-        <div class="step-h"><h2><label for="details">Tell me about it</label></h2><small>Optional. Any words you want included, dates, or what is happening.</small></div>
-        <textarea class="field" id="details" maxlength="1900" placeholder="Write here"></textarea>
-      </div>
-
-      <div class="step" id="s-people">
-        <div class="step-h"><h2>Are there clients in these?</h2><small>So I only share what they are happy with.</small></div>
-        <p class="need">Please pick one.</p>
-        <div class="chips" id="people"></div>
-      </div>
-
       <div class="step" id="s-files">
-        <div class="step-h"><h2>Photos &amp; videos</h2><small>Straight from your camera roll.</small></div>
+        <div class="step-h"><h2>Photos &amp; videos</h2><small>Choose as many as you like.</small></div>
         <p class="need">Please add at least one photo or video.</p>
-        <div class="split" id="split" hidden>
-          <div class="pan">
-            <label class="sbox" data-tag="Before"><input type="file" accept="image/*,video/*" multiple aria-label="Add before photos or videos">
-              <b class="serif">Before</b><em>How it started</em><span class="add">Tap to add</span><span class="cnt" data-c="Before"></span></label>
-            <div class="files" id="filesB"></div>
-          </div>
-          <div class="pan pan-a">
-            <label class="sbox" data-tag="After"><input type="file" accept="image/*,video/*" multiple aria-label="Add after photos or videos">
-              <b class="serif">After</b><em>The finished result</em><span class="add">Tap to add</span><span class="cnt" data-c="After"></span></label>
-            <div class="files" id="filesA"></div>
-          </div>
-        </div>
         <label class="drop" id="drop">
           <input type="file" id="picker" accept="image/*,video/*" multiple aria-label="Add photos or videos">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
-          <b class="serif" id="dropTitle">Add your photos &amp; videos</b>
-          <em>As many as you like</em>
-          <span class="add">Tap to add</span>
+          <span class="add">Tap here to add</span>
         </label>
         <div class="files" id="files"></div>
         <p class="count" id="count" aria-live="polite"></p>
@@ -270,7 +220,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       <div class="t-thumbs" id="tThumbs"></div>
       <dl class="receipt" id="tReceipt"></dl>
       <div class="warn" id="tWarn"></div>
-      <button class="btn" type="button" id="againBtn">Send another topic</button>
+      <button class="btn" type="button" id="againBtn">Send more photos</button>
     </div>
   </section>
 
@@ -285,11 +235,8 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
 (() => {
   /* ===== settings ===== */
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz2dyy8hBSjv4Nzsqu74GVACDZ74XVoeOw5o3laNORSIloqpE30XlvZz4rB2W9HyWjr/exec'; // Google Apps Script web app (Maria's account)
-  // Same topic names as CONFIG.TOPICS in the Apps Script (one Drive folder each)
-  const SPA = 'The Frequency Spa';
-  const TOPICS = ['Sound & Gong Therapy','9D Breathwork','Quantum Coaching',SPA,'The Sanctuary Collection','Group event','The sanctuary','Photos of me','Something else'];
-  const USES = ['Social media post','Reel','Website','Google Business','Email','You choose, Maria'];
-  const PEOPLE = ['No clients','Yes, happy to be shared','Yes, please hide faces','Not sure yet'];
+  // [what Arorah sees, name of the Drive folder]. Folder names must match CONFIG.TOPICS in the Apps Script.
+  const TOPICS = [['Sound & Gong Therapy'],['9D Breathwork'],['The Frequency Spa'],['The Sanctuary Collection'],['The place','The sanctuary'],['Photos of me']];
   const CHUNK_DIRECT = 8 * 1024 * 1024;   // multiples of 256 KB (Drive rule)
   const CHUNK_PROXY = 4 * 1024 * 1024;
   const MAX_FILE = 4 * 1024 * 1024 * 1024;
@@ -301,23 +248,19 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
   if (!API) $('setupBar').hidden = false;
 
   /* ===== state ===== */
-  const st = { topic:'', uses:new Set(), people:'', files:[] };
+  const st = { topic:'', label:'', files:[] };
   let sending = false;
 
   /* ===== chips ===== */
-  function chips(el, list, onClick){
-    list.forEach(label => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.dataset.v = label; b.textContent = label;
-      b.setAttribute('aria-pressed','false');
-      b.addEventListener('click', () => onClick(label, b));
-      el.appendChild(b);
+  TOPICS.forEach(([label, folder]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', () => {
+      st.topic = folder || label; st.label = label; clearMissing('s-topic');
+      document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     });
-  }
-  function single(el, value){ el.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === value))); }
-  chips($('topics'), TOPICS, l => { st.topic = l; single($('topics'), l); clearMissing('s-topic'); renderFiles(); });
-  chips($('uses'), USES, (l, b) => { if (!st.uses.delete(l)) st.uses.add(l); b.setAttribute('aria-pressed', String(st.uses.has(l))); });
-  chips($('people'), PEOPLE, l => { st.people = l; single($('people'), l); clearMissing('s-people'); });
+    $('topics').appendChild(b);
+  });
 
   /* ===== files ===== */
   const VIDEO_EXT = /\.(mov|mp4|m4v|hevc|avi|webm|3gp)$/i;
@@ -330,38 +273,26 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
   }
   function sizeText(n){ return n > 1e9 ? (n/1e9).toFixed(1) + ' GB' : n > 1e6 ? Math.round(n/1e6) + ' MB' : Math.max(1, Math.round(n/1e3)) + ' KB'; }
 
-  function addFiles(list, tag){
+  function addFiles(list){
     if (sending) return;
     const skipped = [];
     [...list].forEach(f => {
       const kind = kindOf(f);
       if (!kind || !f.size || f.size > MAX_FILE) { skipped.push(f.name); return; }
-      const dup = st.files.find(x => x.file.name === f.name && x.file.size === f.size);
-      if (dup) { if (tag) dup.tag = tag; return; }
-      st.files.push({ file:f, kind, tag:tag || '', id:'', state:'', url: URL.createObjectURL(f) });
+      if (st.files.some(x => x.file.name === f.name && x.file.size === f.size)) return;
+      st.files.push({ file:f, kind, tag:'', id:'', state:'', url: URL.createObjectURL(f) });
     });
     $('skipped').textContent = skipped.length ? `This page takes photos and videos (up to 4 GB each). Please send these to Maria by message: ${skipped.join(', ')}` : '';
     renderFiles(); if (st.files.length) clearMissing('s-files');
   }
-  function hookBox(box, tag){
-    const inp = box.querySelector('input');
-    inp.addEventListener('change', e => { addFiles(e.target.files, tag); e.target.value = ''; });
-    ['dragenter','dragover'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add('over'); }));
-    ['dragleave','drop'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.remove('over'); }));
-    box.addEventListener('drop', e => addFiles(e.dataTransfer.files, tag));
-  }
-  hookBox($('drop'), '');
-  document.querySelectorAll('.sbox').forEach(b => hookBox(b, b.dataset.tag));
+  const drop = $('drop');
+  $('picker').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
 
   function renderFiles(){
-    ['files','filesB','filesA'].forEach(id => { $(id).innerHTML = ''; });
-    const counts = { Before:0, After:0 };
-    st.files.forEach(it => { if (it.tag) counts[it.tag]++; });
-    // Before / After boxes: for The Frequency Spa (or while they still hold files)
-    const split = st.topic === SPA || counts.Before + counts.After > 0;
-    $('split').hidden = !split;
-    $('dropTitle').textContent = split ? 'Other photos & videos' : 'Add your photos & videos';
-    document.querySelectorAll('.cnt').forEach(c => { const n = counts[c.dataset.c]; c.textContent = n ? n + ' added' : ''; });
+    $('files').innerHTML = '';
     st.files.forEach((it, i) => {
       const t = document.createElement('div');
       t.className = 'tile' + (it.state ? ' ' + it.state : '');
@@ -385,7 +316,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       const bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>'; th.appendChild(bar);
       it.barEl = bar.firstChild;
       t.appendChild(th);
-      $(it.tag === 'Before' ? 'filesB' : it.tag === 'After' ? 'filesA' : 'files').appendChild(t);
+      $('files').appendChild(t);
     });
     const n = st.files.length, total = st.files.reduce((a,b) => a + b.file.size, 0);
     $('count').textContent = n ? `${n} file${n>1?'s':''} ready · ${sizeText(total)}` : '';
@@ -396,7 +327,6 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
   function check(){
     const miss = [];
     if (!st.topic) miss.push('s-topic');
-    if (!st.people) miss.push('s-people');
     if (!st.files.length) miss.push('s-files');
     miss.forEach(id => $(id).classList.add('missing'));
     if (miss.length) $(miss[0]).scrollIntoView({ behavior:'smooth', block:'start' });
@@ -491,9 +421,9 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
     $('card').classList.add('sending');
     document.body.classList.add('is-sending');
     window.scrollTo(0, 0);
-    // batch = one folder in Drive for this send (topic / date - first words of the note)
+    // batch = one folder in Drive for this send (topic / date and time)
     const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    const meta = { topic:st.topic, uses:[...st.uses].join(', '), people:st.people, details:$('details').value.trim(), batch };
+    const meta = { topic:st.topic, label:st.label, batch };
     const todo = st.files.filter(it => it.state !== 'ok');
     const totalBytes = todo.reduce((a,b) => a + b.file.size, 0) || 1;
     let doneBytes = 0;
@@ -528,7 +458,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
     let noteLost = false;
     if (ok.length) {
       $('pTitle').textContent = 'Nearly there';
-      $('pText').textContent = 'Adding your note for Maria';
+      $('pText').textContent = 'Letting Maria know';
       try {
         await retry(() => api(Object.assign({ action:'finish', files: ok.map(it => ({ id:it.id, tag:it.tag, kind:it.kind })) }, meta)));
       } catch (err) { noteLost = true; } // files are safe in Drive even if the note fails
@@ -567,16 +497,16 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
     if (sent.length > MAX) { const m = document.createElement('span'); m.className = 'rest'; m.textContent = '+' + (sent.length - shown.length); box.appendChild(m); }
     const when = new Date().toLocaleString('en-AU', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit', hour12:true });
     const dl = $('tReceipt'); dl.innerHTML = '';
-    [['Topic', meta.topic], ['For', meta.uses], ['Files', filesText(sent)], ['Sent', when]].filter(r => r[1]).forEach(r => {
+    [['Topic', meta.label], ['Files', filesText(sent)], ['Sent', when]].filter(r => r[1]).forEach(r => {
       const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = r[0]; dd.textContent = r[1]; d.append(dt, dd); dl.appendChild(d);
     });
     const warn = [];
     if (failed) warn.push(`${failed} file${failed>1?'s':''} didn't go through. Tap below to try again.`);
-    if (noteLost) warn.push('Your files are saved, but your note didn\'t reach me. Please message Maria to say you sent them.');
+    if (noteLost) warn.push('Your files are saved, but I may not see them straight away. Please message Maria to say you sent them.');
     $('tWarn').textContent = warn.join(' ');
     $('tWarn').classList.toggle('show', !!warn.length);
-    $('againBtn').textContent = failed ? 'Try the missing files again' : 'Send another topic';
+    $('againBtn').textContent = failed ? 'Try the missing files again' : 'Send more photos';
     $('againBtn').dataset.mode = failed ? 'retry' : 'new';
   }
 
@@ -590,9 +520,9 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       return;
     }
     st.files.forEach(it => URL.revokeObjectURL(it.url));
-    st.files = []; st.topic = ''; st.people = ''; st.uses.clear();
+    st.files = []; st.topic = ''; st.label = '';
     document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed','false'));
-    $('details').value = ''; $('skipped').textContent = ''; $('pBar').style.width = '0';
+    $('skipped').textContent = ''; $('pBar').style.width = '0';
     renderFiles();
     $('card').scrollIntoView({ behavior:'smooth', block:'start' });
   });
