@@ -464,7 +464,15 @@ Swipe to see the details 👀
 
 Makeup artist @khillbeauty
 
-#seventysixsalon #greatdunmow #fullglam #makeupartist #christmasmakeup`]],X:[],SL:[[0,"am"],[0,"pm"],[1,"am"],[1,"pm"],[2,"am"],[3,"am"]]};
+#seventysixsalon #greatdunmow #fullglam #makeupartist #christmasmakeup`],
+ [`extguide`,`carousel`,`Nanos, tapes or wefts? · Madison & Kimmy (collab)`,`img/wk4/collab-extensions/1-poster.jpg`,[`img/wk4/collab-extensions/2.mp4`,`img/wk4/collab-extensions/3.mp4`,`img/wk4/collab-extensions/4.mp4`,`img/wk4/collab-extensions/5.jpg`],``,`Nanos, tapes or wefts? 🤎
+Swipe to see the before and after of each one ➡️
+
+Not sure which one is for you? Message us on WhatsApp 07432 027611 and we'll help you choose ✨
+
+Stylists @hair.bymadison_x & @hair_bykimberley
+
+#seventysixsalon #hairextensions #chelmsfordhair #dunmowhair #essexhairdresser`]],X:[],SL:[[0,"am"],[0,"pm"],[1,"am"],[1,"pm"],[2,"am"],[3,"am"],[5,"am"]]};
 const W2D={L:[
  [`madinano`,`carousel`,`Nano bond maintenance · Madison`,`img/wk4/d-madi-nano/1.jpg`,[`img/wk4/d-madi-nano/2.jpg`,`img/wk4/d-madi-nano/3.jpg`,`img/wk4/d-madi-nano/4.jpg`],``,`Nano bond maintenance by our amazing stylist Madison at 76 Dunmow ✨
 Remi Cachet nano bonds, refreshed after 7 weeks. Swipe to see the before ➡️
@@ -496,18 +504,28 @@ Blowdrys £35
 Message us on WhatsApp 07432 027611
 
 #seventysixsalon #newyearseve #partyhair #dunmowhair #greatdunmow`],
+ [`extguide`,`carousel`,`Nanos, tapes or wefts? · Madison & Kimmy (accept collab)`,`img/wk4/collab-extensions/1-poster.jpg`,[`img/wk4/collab-extensions/2.mp4`,`img/wk4/collab-extensions/3.mp4`,`img/wk4/collab-extensions/4.mp4`,`img/wk4/collab-extensions/5.jpg`],``,`Nanos, tapes or wefts? 🤎
+Swipe to see the before and after of each one ➡️
+
+Not sure which one is for you? Message us on WhatsApp 07432 027611 and we'll help you choose ✨
+
+Stylists @hair.bymadison_x & @hair_bykimberley
+
+#seventysixsalon #hairextensions #chelmsfordhair #dunmowhair #essexhairdresser`],
  [`kimmyblonded`,`carousel`,`Bright blonde highlights · Kimmy`,`img/wk4/d-kimmy-blonde/1.jpg`,[`img/wk4/d-kimmy-blonde/2.jpg`],``,`Bright blonde highlights with soft waves ✨
 Colour by Kimmy at 76 Dunmow
 
 Stylist @hair_bykimberley
 
-#seventysixsalon #blondehighlights #blondehair #dunmowhair #essexhairdresser`]],X:[],SL:[[0,"am"],[1,"am"],[2,"am"],[3,"am"],[4,"am"],[6,"am"]]};
+#seventysixsalon #blondehighlights #blondehair #dunmowhair #essexhairdresser`]],X:[],SL:[[0,"am"],[1,"am"],[2,"am"],[3,"am"],[4,"am"],[5,"am"],[6,"am"]]};
 /* Maria 14 Dec: Christmas Eve + NYE ads (Dunmow only, Kimmy 12 Dec), slide 1 = video */
-const W2D_CV={xmaseve:'img/wk4/d-xmas-eve/1-v3.mp4',nye:'img/wk4/d-nye/1.mp4'};
+const W2D_CV={xmaseve:'img/wk4/d-xmas-eve/1-v3.mp4',nye:'img/wk4/d-nye/1.mp4',extguide:'img/wk4/collab-extensions/1.mp4'};
+/* Maria 14 Dec: extensions collab, slides 1-4 = before/after slider videos */
+const W2C_CV={extguide:'img/wk4/collab-extensions/1.mp4'};
 [W2C,W2D].forEach(X=>{X.I={};X.S={};X.V={};X.TY={};X.CAP={};X.W={};X.N={};
  [...X.L,...(X.X||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
  X.O=[]});
-W2C.id='c';W2D.id='d';W2D.CV=W2D_CV;
+W2C.id='c';W2D.id='d';W2D.CV=W2D_CV;W2C.CV=W2C_CV;
 const w2slot=(X,i)=>{const s=X.SL[i];return w2f(s[0])+', '+(s[1]==='am'?'6:30 am':'8:30 pm')};
 const w2ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>!X.keep||X.keep.includes(k))};
@@ -563,7 +581,7 @@ function vidCtl(vd){const pm=vd.closest('.pm');if(!pm)return;const c=document.cr
 /* the list a post belongs to, for the previous / next arrows (feed order for the grid, own list for the extra reels) */
 const w2list=(X,k)=>X.O.includes(k)?X.O:(X.X||[]).map(r=>r[0]);
 function openW2(X,k){CUR={X,k};SI=0;
- const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='glamvs'||k==='kelseyglam';
+ const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='glamvs'||k==='kelseyglam'||k==='extguide';
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 5':w2slot(X,li).replace(', ',' · ')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
