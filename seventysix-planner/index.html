@@ -435,7 +435,13 @@ Swipe to see more ➡️
 
 Stylist @hair_byemilye
 
-#seventysixsalon #chelmsfordhair #softwaves #longlayers #essexhairdresser`]],X:[],SL:[[0,"am"],[0,"pm"],[1,"am"]]};
+#seventysixsalon #chelmsfordhair #softwaves #longlayers #essexhairdresser`],
+ [`kelseyglam`,`carousel`,`Full glam · Kelsey (collab)`,`img/wk4/collab-kelsey-glam/1.jpg`,[`img/wk4/collab-kelsey-glam/2.jpg`,`img/wk4/collab-kelsey-glam/3.jpg`,`img/wk4/collab-kelsey-glam/4.jpg`],``,`Full glam by our amazing makeup artist Kelsey ✨
+Swipe to see the details 👀
+
+Makeup artist @khillbeauty
+
+#seventysixsalon #greatdunmow #fullglam #makeupartist #christmasmakeup`]],X:[],SL:[[0,"am"],[0,"pm"],[1,"am"],[3,"am"]]};
 const W2D={L:[
  [`madinano`,`carousel`,`Nano bond maintenance · Madison`,`img/wk4/d-madi-nano/1.jpg`,[`img/wk4/d-madi-nano/2.jpg`,`img/wk4/d-madi-nano/3.jpg`,`img/wk4/d-madi-nano/4.jpg`],``,`Nano bond maintenance by our amazing stylist Madison at 76 Dunmow ✨
 Remi Cachet nano bonds, refreshed after 7 weeks. Swipe to see the before ➡️
@@ -454,7 +460,13 @@ Party-ready hair at 76 Dunmow on New Year's Eve, Thursday 31 December ✨
 Blowdrys £35
 Message us on WhatsApp 07432 027611
 
-#seventysixsalon #newyearseve #partyhair #dunmowhair #greatdunmow`]],X:[],SL:[[0,"am"],[1,"am"],[2,"am"]]};
+#seventysixsalon #newyearseve #partyhair #dunmowhair #greatdunmow`],
+ [`kelseyglam`,`carousel`,`Full glam · Kelsey (accept collab)`,`img/wk4/collab-kelsey-glam/1.jpg`,[`img/wk4/collab-kelsey-glam/2.jpg`,`img/wk4/collab-kelsey-glam/3.jpg`,`img/wk4/collab-kelsey-glam/4.jpg`],``,`Full glam by our amazing makeup artist Kelsey ✨
+Swipe to see the details 👀
+
+Makeup artist @khillbeauty
+
+#seventysixsalon #greatdunmow #fullglam #makeupartist #christmasmakeup`]],X:[],SL:[[0,"am"],[1,"am"],[2,"am"],[3,"am"]]};
 /* Maria 14 Dec: Christmas Eve + NYE ads (Dunmow only, Kimmy 12 Dec), slide 1 = video */
 const W2D_CV={xmaseve:'img/wk4/d-xmas-eve/1-v2.mp4',nye:'img/wk4/d-nye/1.mp4'};
 [W2C,W2D].forEach(X=>{X.I={};X.S={};X.V={};X.TY={};X.CAP={};X.W={};X.N={};
@@ -516,7 +528,7 @@ function vidCtl(vd){const pm=vd.closest('.pm');if(!pm)return;const c=document.cr
 /* the list a post belongs to, for the previous / next arrows (feed order for the grid, own list for the extra reels) */
 const w2list=(X,k)=>X.O.includes(k)?X.O:(X.X||[]).map(r=>r[0]);
 function openW2(X,k){CUR={X,k};SI=0;
- const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='glamvs';
+ const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='glamvs'||k==='kelseyglam';
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 5':w2slot(X,li).replace(', ',' · ')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
