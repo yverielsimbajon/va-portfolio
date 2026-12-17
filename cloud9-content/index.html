@@ -227,6 +227,12 @@ body.li nav .links{visibility:hidden}
   </div>
 </div></section>
 
+<section id="jan"><div class="wrap">
+  <div class="caps" style="text-align:center">Coming in January</div>
+  <p class="lead" style="text-align:center;margin:8px auto 0">Maintenance plans carousel, moved from Sat 19 Dec to Sat 2 Jan.</p>
+  <div class="ig" id="ig-jan"></div>
+</div></section>
+
 <section id="past"><div class="wrap">
   <div class="caps">Past weeks</div>
   <h2>Feeds from the previous weeks</h2>
@@ -707,17 +713,17 @@ Clear glass makes every room feel brighter, and it's one less job on your list b
 Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaning #christmasready #cleanwindows`,{video:'img/reel-christmas-guests.mp4'}),
- C('carousel','Sat 19 Dec','img/w6-plans-1.jpg',`Clean windows, all year round. ✨
+ C('carousel','Sat 19 Dec','img/w6-santa-1.jpg',`Dear Santa, all of the above, please 🎅
 
-Our maintenance plans keep your glass looking its best between visits.
+Christmas Day is the one day the whole family is home and the sun is pouring through every window.
 
-Quarterly (every 3 months): 365-day unlimited touch-ups, hard water spot removal and free Cloud 9 Rainblock Tech.
+Streak-free glass, spotless tracks, frames and sills, a sparkling pool fence and clean solar panels that catch every bit of sun. That's our kind of wish list.
 
-Triannual and biannual (every 4 or 6 months): free Cloud 9 Rainblock Tech, a 14-day rain warranty and hard water spot removal.
+On a maintenance plan? Cloud 9 Rainblock Tech is free on all three plans.
 
-Which plan suits your home? Ask our team for your quote: 0485 013 333 or cloud9windowcleaning.com.au
+Book your Christmas clean today: 0485 013 333 or cloud9windowcleaning.com.au
 
-#cloud9windowcleaning #sydneywindowcleaning #windowcleaning #maintenanceplan`,{slides:S('img/w6-plans',4)}),
+#cloud9windowcleaning #sydneywindowcleaning #christmasinsydney #northernbeaches`,{slides:S('img/w6-santa',6)}),
  C('photo','Sun 20 Dec','img/w6-xmas-light.jpg',`Let the Christmas light in. 🎄
 
 Clear glass makes every room glow, from the morning sun to the twinkle of the tree at night.
@@ -797,6 +803,20 @@ Ready for yours? Book your clean today: 0485 013 333 or cloud9windowcleaning.com
 
 #cloud9windowcleaning #sydneywindowcleaning #windowcleaning #glassbalustrade`,{video:'img/reel-waterfront.mp4'}),
 ];
+/* ---------- January: moved from Sat 19 Dec (replaced by Dear Santa), 17 Dec ---------- */
+const JAN=[
+ C('carousel','Sat 2 Jan','img/w6-plans-1.jpg',`Clean windows, all year round. ✨
+
+Our maintenance plans keep your glass looking its best between visits.
+
+Quarterly (every 3 months): 365-day unlimited touch-ups, hard water spot removal and free Cloud 9 Rainblock Tech.
+
+Triannual and biannual (every 4 or 6 months): free Cloud 9 Rainblock Tech, a 14-day rain warranty and hard water spot removal.
+
+Which plan suits your home? Ask our team for your quote: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #windowcleaning #maintenanceplan`,{slides:S('img/w6-plans',4)}),
+];
 /* reserved for later, hidden from the planner for now */
 const RESERVED=[
  C('carousel','Sat 5 Dec','img/w4-pool-fence.jpg',`Why do pool fences go cloudy? 🏊
@@ -822,8 +842,9 @@ We clean windows, frames, tracks and sills, so the whole window is clean, not ju
 /* cover picker: remember the chosen cover in this browser */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-for(const p of [...NEXT,...DEC,...W5,...W6,...W7]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
+for(const p of [...NEXT,...DEC,...W5,...W6,...W7,...JAN]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
+ 'ig-jan':[...JAN],
  'ig-dec':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
  'ig-w6':[...W6].reverse().concat([...W5].reverse().slice(0,2)),
  'ig-w5':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
