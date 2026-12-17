@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2F6BFF">
+<title>Send your photos</title>
+<meta name="description" content="Upload your job photos and videos for Cloud 9 Window Cleaning.">
+<meta property="og:title" content="Send your photos">
+<meta property="og:description" content="Upload your job photos and videos here. Pick what it is, add your files, and send.">
+<meta property="og:site_name" content="Cloud 9 Window Cleaning">
+<meta property="og:image" content="https://themariaoffice.com/cloud9-content-upload/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://themariaoffice.com/cloud9-content-upload/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Cloud 9 "Royal & Sunshine": royal blue main, sunshine the one accent, white space, navy text */
+:root{
+  --royal:#2F6BFF;--royal-2:#1F55DB;--sun:#FDC840;--navy:#0F2547;--sky:#EAF1FF;--sky-2:#D7E4FF;
+  --white:#FFFFFF;--bg:#F6F8FC;--line:#DCE3F0;--soft:#5A6782;--err:#B3261E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--navy);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+img,video{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,label:focus-within,input:focus-visible,textarea:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+.caps{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.soft{color:var(--soft)}
+
+.top{display:flex;justify-content:center;padding:26px 16px 0}
+.top img{height:52px;width:auto}
+
+.page{max-width:1180px;margin:0 auto;padding:0 16px 72px;display:grid}
+@media(min-width:960px){
+  .page{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;padding:0 40px 96px;align-items:start}
+  .intro{position:sticky;top:28px}
+}
+
+/* intro */
+.intro{text-align:center;padding:26px 0 8px}
+.intro .kicker{color:var(--royal)}
+.intro h1{font-size:clamp(44px,12vw,76px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:12px 0 20px}
+.intro h1 mark{background:none;color:var(--royal);box-shadow:inset 0 -.2em 0 var(--sun)}
+.intro p{text-wrap:balance;max-width:440px;margin:0 auto;color:var(--soft)}
+.photo{margin:26px auto 0;max-width:520px;aspect-ratio:4/3;overflow:hidden;background:var(--sky);border-radius:14px}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+@media(min-width:960px){
+  .intro{text-align:left;padding-top:44px}
+  .intro p{margin:0}
+  .photo{margin-left:0;max-width:none}
+}
+
+/* form */
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;margin-top:36px;padding:6px 20px 28px}
+@media(min-width:960px){.card{margin-top:44px;padding:12px 44px 44px}}
+.step{padding:28px 0 26px;border-bottom:1px solid var(--line)}
+.step-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--royal);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;margin-top:2px}
+.step-h h2{font-size:clamp(25px,7vw,30px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.step-h small{display:block;font-size:15px;color:var(--soft);margin-top:3px;font-weight:500}
+.need{display:none;color:var(--err);font-weight:600;font-size:15px;margin:-6px 0 12px}
+.step.missing .need{display:block}
+
+.chips{display:grid;gap:10px}
+@media(min-width:560px){.chips.two{grid-template-columns:1fr 1fr}}
+.chip{appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:15px 16px;font-size:17px;font-weight:600;line-height:1.25;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.chip::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--royal);background:var(--white)}
+.chip:hover{border-color:var(--royal)}
+.chip[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
+.chip[aria-pressed="true"]::before{border-color:var(--sun);background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F2547' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.other{display:none;margin-top:12px}
+.other.show{display:block}
+.field{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--white);padding:14px 16px;font-size:17px}
+.field:focus{border-color:var(--royal);outline:none}
+textarea.field{min-height:110px;resize:vertical;line-height:1.5}
+.welcome{display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--sky);border-radius:12px;padding:14px 16px;font-weight:600}
+.welcome button{border:0;background:none;color:var(--royal);font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0}
+.known .welcome{display:flex}
+.known #names,.known .other{display:none}
+
+/* upload box */
+.drop{position:relative;display:block;text-align:center;cursor:pointer;border:1.5px dashed var(--royal);border-radius:14px;background:var(--sky);padding:30px 18px 26px;transition:background .15s}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:hover,.drop.over{background:var(--sky-2)}
+.drop svg{width:44px;height:44px;margin:0 auto;stroke:var(--royal)}
+.add{display:inline-block;margin-top:14px;padding:14px 22px;background:var(--royal);color:#fff;border-radius:999px;line-height:1.3;font-size:17px;font-weight:700}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(min-width:560px){.files{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.files:empty{display:none}
+.thumb{position:relative;aspect-ratio:4/5;background:var(--sky);overflow:hidden;border-radius:10px}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--soft);text-align:center;padding:34px 8px 30px;overflow-wrap:anywhere}
+.thumb .badge{position:absolute;left:6px;bottom:6px;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;background:rgba(15,37,71,.8);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px}
+.thumb .x{position:absolute;right:0;top:0;width:48px;height:48px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.thumb .x::before{content:"×";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.95);font-size:22px;line-height:1}
+.thumb .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.5);display:none}
+.thumb .bar i{display:block;height:100%;width:0;background:var(--sun)}
+.thumb .pc{position:absolute;inset:0;display:none;place-items:center;background:rgba(15,37,71,.45);color:#fff;font-size:20px;font-weight:700}
+.tile.busy .pc,.tile.busy .bar{display:grid}
+.tile.ok .thumb::after,.t-thumbs span::after{content:"";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--royal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.tile.fail .thumb{outline:2px solid var(--err);outline-offset:-2px}
+.tile.ok .x,.tile.busy .x,.sending .x{display:none}
+.count{margin-top:14px;font-size:16px;font-weight:700;color:var(--royal)}
+.count:empty{display:none}
+.note{margin-top:12px;font-size:15px;color:var(--err)}
+.note:empty{display:none}
+
+/* send */
+.send{padding-top:26px}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--royal);color:#fff;padding:19px 24px;font-size:19px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--royal-2)}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+.alert{display:none;margin:18px 0 0;padding:14px 16px;border:1px solid var(--err);border-radius:12px;background:#FDF0EF;font-size:16px}
+.alert.show{display:block}
+
+.progress{display:none;text-align:center}
+.progress .p-photo{aspect-ratio:4/3;overflow:hidden;margin-bottom:24px;border-radius:14px}
+.progress .p-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.pct{font-size:88px;line-height:.95;font-weight:800;letter-spacing:-.04em;color:var(--royal);font-variant-numeric:tabular-nums}
+.pct small{font-size:42px;margin-left:2px}
+.progress .p-t{font-size:24px;font-weight:700;margin-top:8px}
+.track{height:6px;border-radius:6px;background:var(--sky);margin:18px 0 12px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.progress .soft{font-size:15px}
+.sending .progress{display:block}
+.sending .step,.sending .alert,.sending .btn,.sending .hint,body.is-sending .intro,body.is-sending footer{display:none}
+.sending .send{padding:16px 0 4px}
+@media(min-width:960px){body.is-sending .page{grid-template-columns:minmax(0,560px);justify-content:center}}
+
+/* thank you */
+.thanks{display:none;text-align:center;padding:40px 0 14px}
+.done .thanks{display:block}
+.done form{display:none}
+.ring{width:60px;height:60px;border-radius:50%;background:var(--sun);display:grid;place-items:center;margin:0 auto 20px}
+.ring svg{width:28px;height:28px;stroke:var(--navy)}
+.thanks h2{font-size:clamp(36px,10vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.thanks p{max-width:380px;margin:12px auto 0;color:var(--soft)}
+.t-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;margin:26px auto 0}
+.t-thumbs span{position:relative;display:block;aspect-ratio:4/5;background:var(--sky);overflow:hidden;border-radius:8px}
+.t-thumbs .rest{display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--royal)}
+.t-thumbs .rest::after{display:none}
+.receipt{max-width:420px;margin:16px auto 0;padding:4px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;text-align:left}
+.receipt div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.receipt div:last-child{border-bottom:0}
+.receipt dt{font-size:15px;color:var(--soft);white-space:nowrap}
+.receipt dd{text-align:right;font-size:16px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.warn{display:none;margin:20px auto 0;max-width:420px;padding:14px 16px;border:1px solid var(--err);border-radius:12px;background:#FDF0EF;text-align:left;font-size:16px}
+.warn.show{display:block}
+.thanks .btn{margin-top:26px}
+
+footer{text-align:center;padding:4px 16px 44px;color:var(--soft);font-size:15px}
+footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
+.setup{background:var(--sun);color:var(--navy);text-align:center;font-size:14px;font-weight:600;padding:10px 16px}
+.setup[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:959px){
+  .top{padding-top:18px}.top img{height:44px}
+  .intro{padding-top:16px}
+  .intro .photo{aspect-ratio:16/10;margin-top:20px}
+  .card{margin-top:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="setup" id="setupBar" hidden>Almost ready. This page opens once Maria connects it to Google Drive.</div>
+
+<header class="top"><img src="img/logo-blue.png" alt="Cloud 9 Window Cleaning" width="600" height="219"></header>
+
+<main class="page">
+
+  <section class="intro">
+    <div class="caps kicker">For the Cloud 9 team</div>
+    <h1>Send your <mark>photos</mark></h1>
+    <p>Job photos, before &amp; afters, videos from the day. Add them here, tap Send, and Maria turns them into posts.</p>
+    <div class="photo"><img src="img/team.jpg" alt="The Cloud 9 team on a headland above the beach" width="1360" height="1020"></div>
+  </section>
+
+  <section class="card" id="card">
+    <form id="form" novalidate autocomplete="off">
+      <div class="alert" id="alert" role="alert"></div>
+
+      <div class="step" id="s-name">
+        <div class="step-h"><span class="num">1</span><div><h2>Who's sending?</h2><small>Tap your name.</small></div></div>
+        <p class="need">Please tap your name first.</p>
+        <div class="welcome" id="welcome"><span id="welcomeText"></span><button type="button" id="changeName">Not you? Change</button></div>
+        <div class="chips two" id="names"></div>
+        <div class="other" id="otherBox"><input class="field" id="otherName" type="text" maxlength="40" placeholder="Your first name" aria-label="Your first name"></div>
+      </div>
+
+      <div class="step" id="s-topic">
+        <div class="step-h"><span class="num">2</span><div><h2>What is it?</h2><small>Tap the closest one.</small></div></div>
+        <p class="need">Please tap one of these.</p>
+        <div class="chips two" id="topics"></div>
+      </div>
+
+      <div class="step" id="s-files">
+        <div class="step-h"><span class="num">3</span><div><h2>Photos &amp; videos</h2><small>Add as many as you like.</small></div></div>
+        <p class="need">Please add at least one photo or video.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="picker" accept="image/*,video/*" multiple aria-label="Add photos or videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          <span class="add">Tap to add</span>
+        </label>
+        <div class="files" id="files"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <p class="note" id="skipped" aria-live="polite"></p>
+      </div>
+
+      <div class="step" id="s-note">
+        <div class="step-h"><span class="num">4</span><div><h2>Anything to add?</h2><small>Optional. Suburb, what you did, a funny moment.</small></div></div>
+        <textarea class="field" id="details" maxlength="1500" placeholder="Write here (optional)" aria-label="Note for Maria"></textarea>
+      </div>
+
+      <div class="send">
+        <button class="btn" type="submit" id="sendBtn">Send to Maria</button>
+        <div class="progress" id="progress">
+          <div class="p-photo"><img src="img/team.jpg" alt="" width="1360" height="1020"></div>
+          <div class="pct"><span id="pPct">0</span><small>%</small></div>
+          <div class="p-t" id="pTitle">Sending</div>
+          <div class="track"><i id="pBar"></i></div>
+          <div class="soft" id="pSize"></div>
+          <div class="soft" id="pText">Please keep this page open</div>
+        </div>
+        <p class="hint">Big videos can take a few minutes. Keep this page open until you see the thank you.</p>
+      </div>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="tTitle">Thank you!</h2>
+      <p>Everything is safely in the Cloud 9 folder. Maria takes it from here.</p>
+      <div class="t-thumbs" id="tThumbs"></div>
+      <dl class="receipt" id="tReceipt"></dl>
+      <div class="warn" id="tWarn"></div>
+      <button class="btn" type="button" id="againBtn">Send more</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Cloud 9 Window Cleaning</strong>
+  <div>Questions? Just message Maria on WhatsApp.</div>
+</footer>
+
+<script>
+(() => {
+  /* ===== settings ===== */
+  const SCRIPT_URL = ''; // Google Apps Script web app /exec (Maria's account)
+  // Names on the page. Must match CONFIG.TEAM in Code.gs ("Someone else" lets them type a name).
+  const TEAM = ['Ryan', 'Daniel', 'Luke', 'Someone else'];
+  // [what the team sees, Drive folder name]. Folder names must match CONFIG.TOPICS in Code.gs.
+  const TOPICS = [['Window cleaning'],['Solar panels'],['Glass balustrades & pool fences','Balustrades & pool fences'],['Before & after'],['Team on the job'],['Happy customer'],['Something else']];
+  const CHUNK_DIRECT = 8 * 1024 * 1024;   // multiples of 256 KB (Drive rule)
+  const CHUNK_PROXY = 4 * 1024 * 1024;
+  const MAX_FILE = 4 * 1024 * 1024 * 1024;
+  const KEY = 'c9up.name';
+
+  const qs = new URLSearchParams(location.search);
+  const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = (isLocal && qs.get('api')) || SCRIPT_URL;
+  const $ = id => document.getElementById(id);
+  if (!API) $('setupBar').hidden = false;
+
+  /* ===== state ===== */
+  const st = { person:'', topic:'', label:'', files:[] };
+  let sending = false;
+
+  /* ===== who ===== */
+  function pickName(name){
+    document.querySelectorAll('#names .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === name)));
+    const other = name === 'Someone else';
+    $('otherBox').classList.toggle('show', other);
+    st.person = other ? $('otherName').value.trim() : name;
+    if (other) $('otherName').focus();
+    if (st.person) clearMissing('s-name');
+  }
+  TEAM.forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = n; b.dataset.v = n; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', () => pickName(n));
+    $('names').appendChild(b);
+  });
+  $('otherName').addEventListener('input', () => { st.person = $('otherName').value.trim(); if (st.person) clearMissing('s-name'); });
+  function showKnown(name){
+    st.person = name;
+    $('welcomeText').textContent = 'Welcome back, ' + name;
+    $('s-name').classList.add('known');
+  }
+  try { const saved = localStorage.getItem(KEY); if (saved) showKnown(saved); } catch (e) {}
+  $('changeName').addEventListener('click', () => {
+    $('s-name').classList.remove('known'); st.person = '';
+    document.querySelectorAll('#names .chip').forEach(x => x.setAttribute('aria-pressed','false'));
+    $('otherBox').classList.remove('show'); $('otherName').value = '';
+  });
+
+  /* ===== what ===== */
+  TOPICS.forEach(([label, folder]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', () => {
+      st.topic = folder || label; st.label = label; clearMissing('s-topic');
+      document.querySelectorAll('#topics .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    });
+    $('topics').appendChild(b);
+  });
+
+  /* ===== files ===== */
+  const VIDEO_EXT = /\.(mov|mp4|m4v|hevc|avi|webm|3gp)$/i;
+  const IMAGE_EXT = /\.(jpe?g|png|heic|heif|webp|gif)$/i;
+  function kindOf(f){ if (/^video\//.test(f.type) || VIDEO_EXT.test(f.name)) return 'video'; if (/^image\//.test(f.type) || IMAGE_EXT.test(f.name)) return 'image'; return ''; }
+  function mimeOf(f){
+    if (f.type) return f.type;
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    return ({heic:'image/heic',heif:'image/heif',mov:'video/quicktime',mp4:'video/mp4',m4v:'video/x-m4v',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png'})[ext] || 'application/octet-stream';
+  }
+  function sizeText(n){ return n > 1e9 ? (n/1e9).toFixed(1) + ' GB' : n > 1e6 ? Math.round(n/1e6) + ' MB' : Math.max(1, Math.round(n/1e3)) + ' KB'; }
+
+  function addFiles(list){
+    if (sending) return;
+    const skipped = [];
+    [...list].forEach(f => {
+      const kind = kindOf(f);
+      if (!kind || !f.size || f.size > MAX_FILE) { skipped.push(f.name); return; }
+      if (st.files.some(x => x.file.name === f.name && x.file.size === f.size)) return;
+      st.files.push({ file:f, kind, tag:'', id:'', state:'', url: URL.createObjectURL(f) });
+    });
+    $('skipped').textContent = skipped.length ? `This page takes photos and videos (up to 4 GB each). Please send these to Maria on WhatsApp: ${skipped.join(', ')}` : '';
+    renderFiles(); if (st.files.length) clearMissing('s-files');
+  }
+  const drop = $('drop');
+  $('picker').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+  function renderFiles(){
+    $('files').innerHTML = '';
+    st.files.forEach((it, i) => {
+      const t = document.createElement('div');
+      t.className = 'tile' + (it.state ? ' ' + it.state : '');
+      it.el = t;
+      const th = document.createElement('div'); th.className = 'thumb';
+      let media;
+      if (it.kind === 'video') {
+        media = document.createElement('video');
+        media.muted = true; media.playsInline = true; media.preload = 'metadata'; media.src = it.url + '#t=0.1';
+      } else { media = document.createElement('img'); media.alt = ''; media.src = it.url; }
+      const ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = it.file.name;
+      media.addEventListener('error', () => { media.remove(); th.prepend(ph); });
+      th.appendChild(media);
+      const badge = document.createElement('span'); badge.className = 'badge';
+      badge.textContent = (it.kind === 'video' ? 'Video · ' : '') + sizeText(it.file.size);
+      th.appendChild(badge);
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label','Remove ' + it.file.name);
+      x.addEventListener('click', () => { URL.revokeObjectURL(it.url); st.files.splice(i,1); renderFiles(); });
+      th.appendChild(x);
+      it.pcEl = document.createElement('div'); it.pcEl.className = 'pc'; it.pcEl.textContent = '0%'; th.appendChild(it.pcEl);
+      const bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>'; th.appendChild(bar);
+      it.barEl = bar.firstChild;
+      t.appendChild(th);
+      $('files').appendChild(t);
+    });
+    const n = st.files.length, total = st.files.reduce((a,b) => a + b.file.size, 0);
+    $('count').textContent = n ? `${n} file${n>1?'s':''} ready · ${sizeText(total)}` : '';
+  }
+
+  /* ===== checks ===== */
+  function clearMissing(id){ $(id).classList.remove('missing'); }
+  function check(){
+    const miss = [];
+    if (!st.person) miss.push('s-name');
+    if (!st.topic) miss.push('s-topic');
+    if (!st.files.length) miss.push('s-files');
+    miss.forEach(id => $(id).classList.add('missing'));
+    if (miss.length) $(miss[0]).scrollIntoView({ behavior:'smooth', block:'start' });
+    return !miss.length;
+  }
+
+  /* ===== upload engine ===== */
+  let mode = 'direct'; // send straight to Google; falls back to sending through the script
+
+  async function api(body){
+    const r = await fetch(API, { method:'POST', body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('Server ' + r.status);
+    const j = await r.json();
+    if (!j.ok) { const e = new Error(j.error || 'Something went wrong'); e.server = true; throw e; }
+    return j;
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function retry(fn, times = 4){
+    let last;
+    for (let i = 0; i < times; i++) {
+      try { return await fn(); } catch (e) { last = e; if (e.server && /pick|too big|Only photos/i.test(e.message)) throw e; await wait(1200 * (i + 1)); }
+    }
+    throw last;
+  }
+  function putDirect(url, blob, start, total, onProg){
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open('PUT', url);
+      x.setRequestHeader('Content-Range', `bytes ${start}-${start + blob.size - 1}/${total}`);
+      x.timeout = 180000;
+      x.upload.onprogress = e => onProg(e.loaded);
+      x.onload = () => resolve({ status:x.status, body:x.responseText, range:x.getResponseHeader('Range') });
+      x.onerror = () => reject(Object.assign(new Error('network'), { network:true }));
+      x.ontimeout = () => reject(Object.assign(new Error('timeout'), { network:true }));
+      x.send(blob);
+    });
+  }
+  function b64(blob){
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1] || '');
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+
+  async function uploadOne(it, meta, onBytes){
+    const f = it.file;
+    const s = await retry(() => api(Object.assign({ action:'start', name:f.name, size:f.size, mime:mimeOf(f), tag:it.tag, origin:location.origin }, meta)));
+    const url = s.uploadUrl;
+    let offset = 0, stuck = 0;
+    const status = async () => {
+      const r = await retry(() => api({ action:'status', uploadUrl:url, total:f.size }));
+      return r;
+    };
+    while (true) {
+      const before = offset;
+      if (mode === 'direct') {
+        const end = Math.min(offset + CHUNK_DIRECT, f.size);
+        try {
+          const r = await putDirect(url, f.slice(offset, end), offset, f.size, n => onBytes(offset + n));
+          if (r.status === 200 || r.status === 201) { try { return JSON.parse(r.body).id; } catch(e) { const q = await status(); if (q.done) return q.id; offset = q.received; } }
+          else if (r.status === 308) { const m = /bytes=0-(\d+)/.exec(r.range || ''); offset = m ? Number(m[1]) + 1 : end; }
+          else { const q = await status(); if (q.done) return q.id; offset = q.received; }
+        } catch (e) {
+          if (e.network) mode = 'proxy';
+          const q = await status(); if (q.done) return q.id; offset = q.received;
+        }
+      } else {
+        const end = Math.min(offset + CHUNK_PROXY, f.size);
+        let r;
+        try { r = await api({ action:'chunk', uploadUrl:url, offset, total:f.size, data: await b64(f.slice(offset, end)) }); }
+        catch (e) { await wait(1500); r = await status(); }
+        if (r.done) return r.id;
+        offset = r.received;
+      }
+      onBytes(offset);
+      stuck = offset > before ? 0 : stuck + 1;
+      if (stuck >= 5) throw new Error('Upload stopped moving');
+    }
+  }
+
+  /* ===== send ===== */
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    $('alert').classList.remove('show');
+    if (!check()) return;
+    if (!API) { showAlert('This page is not connected yet. Please send your photos to Maria on WhatsApp for now.'); return; }
+
+    sending = true;
+    $('card').classList.add('sending');
+    document.body.classList.add('is-sending');
+    window.scrollTo(0, 0);
+    // batch = one folder in Drive for this send (topic / date time - name)
+    const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    const meta = { person:st.person, topic:st.topic, label:st.label, details:$('details').value.trim(), batch };
+    const todo = st.files.filter(it => it.state !== 'ok');
+    const totalBytes = todo.reduce((a,b) => a + b.file.size, 0) || 1;
+    let doneBytes = 0;
+    const setBar = cur => {
+      const sent = Math.min(totalBytes, doneBytes + cur), p = sent / totalBytes * 100;
+      $('pBar').style.width = p.toFixed(1) + '%';
+      $('pPct').textContent = sent >= totalBytes ? 100 : Math.min(99, Math.floor(p));
+      $('pSize').textContent = `${sizeText(sent)} of ${sizeText(totalBytes)}`;
+    };
+    setBar(0);
+
+    for (let i = 0; i < todo.length; i++) {
+      const it = todo[i];
+      $('pTitle').textContent = `Sending ${i + 1} of ${todo.length}`;
+      $('pText').textContent = 'Please keep this page open';
+      it.state = 'busy'; it.el.className = 'tile busy';
+      try {
+        it.id = await uploadOne(it, meta, n => {
+          setBar(n);
+          const fp = n / it.file.size * 100;
+          it.barEl.style.width = fp + '%';
+          it.pcEl.textContent = (n >= it.file.size ? 100 : Math.min(99, Math.floor(fp))) + '%';
+        });
+        it.state = 'ok';
+      } catch (err) { it.state = 'fail'; }
+      it.el.className = 'tile ' + it.state;
+      doneBytes += it.file.size; setBar(0);
+    }
+
+    const ok = todo.filter(it => it.state === 'ok');
+    const failed = st.files.filter(it => it.state === 'fail');
+    let noteLost = false;
+    if (ok.length) {
+      try { localStorage.setItem(KEY, st.person); } catch (e) {}
+      $('pTitle').textContent = 'Nearly there';
+      $('pText').textContent = 'Letting Maria know';
+      try {
+        await retry(() => api(Object.assign({ action:'finish', files: ok.map(it => ({ id:it.id, tag:it.tag, kind:it.kind })) }, meta)));
+      } catch (err) { noteLost = true; } // files are safe in Drive even if the note fails
+    }
+
+    sending = false;
+    $('card').classList.remove('sending');
+    document.body.classList.remove('is-sending');
+    if (!ok.length) {
+      st.files.forEach(it => { it.state = ''; }); renderFiles();
+      showAlert('Those files didn\'t send. Check your internet and tap Send to Maria again. If it keeps happening, send them to Maria on WhatsApp.');
+      return;
+    }
+    showThanks(meta, st.files.filter(x => x.state === 'ok'), failed.length, noteLost);
+    $('card').classList.add('done');
+    $('card').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  function filesText(list){
+    const v = list.filter(x => x.kind === 'video').length, p = list.length - v;
+    return [p && `${p} photo${p>1?'s':''}`, v && `${v} video${v>1?'s':''}`].filter(Boolean).join(' · ');
+  }
+
+  function showThanks(meta, sent, failed, noteLost){
+    $('tTitle').textContent = 'Thank you, ' + meta.person + '!';
+    const box = $('tThumbs'); box.innerHTML = '';
+    const MAX = 8, shown = sent.length > MAX ? sent.slice(0, MAX - 1) : sent;
+    shown.forEach(it => {
+      const s = document.createElement('span');
+      const m = document.createElement(it.kind === 'video' ? 'video' : 'img');
+      m.style.cssText = 'width:100%;height:100%;object-fit:cover';
+      if (it.kind === 'video') { m.muted = true; m.playsInline = true; m.preload = 'metadata'; m.src = it.url + '#t=0.1'; }
+      else { m.alt = ''; m.src = it.url; }
+      m.addEventListener('error', () => m.remove());
+      s.appendChild(m); box.appendChild(s);
+    });
+    if (sent.length > MAX) { const m = document.createElement('span'); m.className = 'rest'; m.textContent = '+' + (sent.length - shown.length); box.appendChild(m); }
+    const when = new Date().toLocaleString('en-AU', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit', hour12:true });
+    const dl = $('tReceipt'); dl.innerHTML = '';
+    [['From', meta.person], ['What', meta.label], ['Files', filesText(sent)], ['Sent', when]].filter(r => r[1]).forEach(r => {
+      const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1]; d.append(dt, dd); dl.appendChild(d);
+    });
+    const warn = [];
+    if (failed) warn.push(`${failed} file${failed>1?'s':''} didn't go through. Tap below to try again.`);
+    if (noteLost) warn.push('Your files are saved, but Maria may not see them straight away. Please message her to say you sent them.');
+    $('tWarn').textContent = warn.join(' ');
+    $('tWarn').classList.toggle('show', !!warn.length);
+    $('againBtn').textContent = failed ? 'Try the missing files again' : 'Send more';
+    $('againBtn').dataset.mode = failed ? 'retry' : 'new';
+  }
+
+  $('againBtn').addEventListener('click', () => {
+    $('card').classList.remove('done');
+    if ($('againBtn').dataset.mode === 'retry') {
+      st.files = st.files.filter(it => it.state !== 'ok');
+      st.files.forEach(it => it.state = '');
+      renderFiles();
+      $('form').requestSubmit ? $('form').requestSubmit() : $('sendBtn').click();
+      return;
+    }
+    st.files.forEach(it => URL.revokeObjectURL(it.url));
+    st.files = []; st.topic = ''; st.label = ''; $('details').value = '';
+    document.querySelectorAll('#topics .chip').forEach(b => b.setAttribute('aria-pressed','false'));
+    if (st.person) showKnown(st.person);
+    $('skipped').textContent = ''; $('pBar').style.width = '0';
+    renderFiles();
+    $('card').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  function showAlert(msg){ const a = $('alert'); a.textContent = msg; a.classList.add('show'); a.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  window.addEventListener('beforeunload', e => { if (sending) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
