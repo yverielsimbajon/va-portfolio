@@ -227,12 +227,6 @@ body.li nav .links{visibility:hidden}
   </div>
 </div></section>
 
-<section id="jan"><div class="wrap">
-  <div class="caps" style="text-align:center">Coming in January</div>
-  <p class="lead" style="text-align:center;margin:8px auto 0">Maintenance plans carousel, moved from Sat 19 Dec to Sat 2 Jan.</p>
-  <div class="ig" id="ig-jan"></div>
-</div></section>
-
 <section id="past"><div class="wrap">
   <div class="caps">Past weeks</div>
   <h2>Feeds from the previous weeks</h2>
@@ -846,7 +840,6 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 for(const p of [...NEXT,...DEC,...W5,...W6,...W7,...JAN]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-jan':[...JAN],
  'ig-dec':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
  'ig-w6':[...W6].reverse().concat([...W5].reverse().slice(0,2)),
  'ig-w5':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
