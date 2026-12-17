@@ -243,10 +243,10 @@ body.li nav .links{visibility:hidden}
 <div id="v-li" hidden>
 <section class="lisec"><div class="wrap">
   <div class="caps" style="text-align:center">LinkedIn · Company page</div>
-  <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for this week, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
+  <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for the rest of December, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
   <div class="lifeed">
     <div class="linote"><b>Posting schedule</b>
-      <table><tr><td>Mon 7 Dec</td><td>4 lessons from James (carousel)</td></tr><tr><td>Wed 9 Dec</td><td>James video: listening to customers</td></tr><tr><td>Fri 11 Dec</td><td>What Sydney homeowners say (client reviews)</td></tr></table>
+      <table><tr><td>Fri 18 Dec</td><td>Why the afternoon sun shows every speck</td></tr><tr><td>Mon 21 Dec</td><td>Windows are the first thing guests notice</td></tr><tr><td>Wed 23 Dec</td><td>You can watch us arrive (live GPS tracking)</td></tr><tr><td>Fri 25 Dec</td><td>Merry Christmas from our team</td></tr><tr><td>Mon 28 Dec</td><td>The team behind every clean</td></tr><tr><td>Wed 30 Dec</td><td>Living by the beach? Your glass feels it</td></tr></table>
     </div>
     <div id="li-feed"></div>
   </div>
@@ -255,6 +255,7 @@ body.li nav .links{visibility:hidden}
   <h2>LinkedIn posts so far</h2>
   <p class="lead" style="margin:8px auto 0">What went out on the company page.</p></div>
   <div class="lifeed">
+    <div class="liwk"><div class="wk"><small>Week 5</small>December 7 to December 13</div><div id="li-w5"></div></div>
     <div class="liwk"><div class="wk"><small>Week 4</small>November 30 to December 6</div><div id="li-w4"></div></div>
     <div class="liwk"><div class="wk"><small>Week 3</small>November 23 to November 29</div><div id="li-w3"></div></div>
   </div>
@@ -890,6 +891,64 @@ That is what our team works for on every job across Sydney.
 Thank you to every homeowner who has taken the time to leave a review.
 
 #CustomerExperience #Sydney #Teamwork`},
+ {date:'Fri 18 Dec',tag:'Image post',type:'Industry insight',img:LIMG+'post-dec18-sun.jpg?v=1',
+  cap:`Why does the afternoon sun show every speck on your windows?
+
+In the morning, glass can look perfectly clean. Then the sun drops lower, its light hits the glass at an angle, and tiny bits of dust and film catch that light and bounce it straight to your eyes.
+
+Clean glass has nothing on the surface to catch the light, so it passes straight through. The view stays clear from any angle, at any time of day.
+
+That's why our team finishes every clean with pure deionised water, ready for long Sydney summer afternoons.
+
+#WindowCleaning #Sydney #HomeCare`},
+ {date:'Mon 21 Dec',tag:'Image post',type:'Seasonal',img:LIMG+'post-dec21-christmas-guests.jpg?v=1',
+  cap:`Guests arriving this Christmas?
+
+Windows are one of the first things people notice when they walk up to a home. Before the tree and before the table, there's the view.
+
+Clear glass lets the light in and makes the whole home feel brighter and fresher.
+
+Our team cleans with pure water, so the glass is spotless and ready for the big day. Talk to Cloud 9 about a pre-Christmas clean on 0485 013 333.
+
+#Sydney #Christmas #HomeCare`},
+ {date:'Wed 23 Dec',tag:'Image post',type:'Customer experience',img:LIMG+'post-dec23-gps.jpg?v=2',
+  cap:`Did you know you can watch us arrive?
+
+Live GPS tracking is built into every Cloud 9 visit.
+
+Homeowners always see when their technician is on the way, so they can plan the morning and get on with their day, without waiting around.
+
+It's one small detail, but it's part of how we make every visit easy, from the booking to the last sparkling window.
+
+#CustomerExperience #Sydney #WindowCleaning`},
+ {date:'Fri 25 Dec',tag:'Image post',type:'Christmas',img:LIMG+'post-dec25-merry-christmas.jpg?v=2',
+  cap:`Merry Christmas from the Cloud 9 team.
+
+This year our team cleaned windows in homes right across Sydney, and every one of those visits was made possible by the homeowners who trusted us.
+
+Thank you for having us, for every kind word and every five-star review. We're proud of what we achieved together in 2026, and we're aiming for even more in 2027.
+
+Wishing you a relaxing break with the people you love.
+
+#MerryChristmas #Sydney #Teamwork`},
+ {date:'Mon 28 Dec',tag:'Image post',type:'Our team',img:LIMG+'post-dec28-team.jpg?v=1',
+  cap:`The team behind every clean.
+
+Arriving on time, taking care of the home, and leaving every window spotless: that's what our team works for on every job across Sydney.
+
+Days like this one, sitting down together as a team, are how we keep that standard the same in every home.
+
+#CompanyCulture #Teamwork #Sydney`},
+ {date:'Wed 30 Dec',tag:'Image post',type:'Industry insight',img:LIMG+'post-dec30-salt-air.jpg?v=1',
+  cap:`Living by the beach? Your glass feels it.
+
+Sea breeze carries tiny drops of salty water. They land on the windows, dry, and leave a fine salt film behind. Day after day it builds into a hazy, dull look, right where the best view is.
+
+Salt also holds moisture, so over time it can leave build-up in the tracks and marks on the frames.
+
+Our team cleans the glass, frames, tracks and sills, plus glass balustrades, across the North Shore, Northern Beaches and Sutherland Shire. Regular quarterly, triannual or biannual maintenance plans keep the salt from building up and the ocean view clear.
+
+#NorthernBeaches #Sydney #WindowCleaning`},
 ];
 const LIDAN=[
  {date:'Tue 15 Dec',tag:'Photo post',type:'Year in review',img:LIMG+'dan-3-team-full.jpg?v=1',wide:true,
@@ -965,7 +1024,7 @@ Proud of the crew. Swipe for a normal day on the job.
  const inW=(a,b)=>LIP.filter(p=>dk(p.date)>=a&&dk(p.date)<=b);
  const CO=`<div class="lia"><img src="img/logo-blue.png" alt="Cloud 9"></div><div class="who"><b>Cloud 9 Window Cleaning</b>Window cleaning · Sydney, NSW<br>Now · 🌐</div>`;
  const DN=`<div class="lia dan"><img src="${LIMG}dan-avatar.jpg?v=2" alt="Daniel Vincent"></div><div class="who"><b>Daniel Vincent</b>Founder &amp; Owner, Cloud 9 Window Cleaning<br>Now · 🌐</div>`;
- [[inW(1107,1113),'#li-feed',CO],[inW(1030,1106),'#li-w4',CO],[inW(1023,1029),'#li-w3',CO],[LIDAN,'#li-dan',DN]].forEach(([L,sel,who])=>{
+ [[inW(1118,1131),'#li-feed',CO],[inW(1107,1113),'#li-w5',CO],[inW(1030,1106),'#li-w4',CO],[inW(1023,1029),'#li-w3',CO],[LIDAN,'#li-dan',DN]].forEach(([L,sel,who])=>{
  const f=$(sel);
  L.forEach((p,k)=>{
   const media=p.imgs?`<div class="lid${p.gal?' gal':''}"><div class="bar"><b>${p.doc||''}</b><span class="pg">1 / ${p.imgs.length}</span></div><div class="trk">${p.imgs.map((u,i)=>`<img src="${u}" alt="Slide ${i+1}" loading="lazy">`).join('')}</div><button class="nv p" aria-label="Previous" disabled>&#8249;</button><button class="nv n" aria-label="Next">&#8250;</button></div>`
