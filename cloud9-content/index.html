@@ -206,7 +206,7 @@ body.li nav .links{visibility:hidden}
 <header class="hero" id="top"><div class="wrap">
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
-  <div class="date">December 7 to December 13</div>
+  <div class="date">December 21 to December 27</div>
 
 </div></header>
 <div class="platbar">
@@ -232,6 +232,7 @@ body.li nav .links{visibility:hidden}
   <h2>Feeds from the previous weeks</h2>
   <p class="lead">What went out so far. Click any post to see it with its caption.</p>
   <div class="past">
+    <div><div class="wk"><small>Week 6</small>December 14 to December 20</div><div class="ig" id="ig-w6"></div></div>
     <div><div class="wk"><small>Week 5</small>December 7 to December 13</div><div class="ig" id="ig-w5"></div></div>
     <div><div class="wk"><small>Week 4</small>November 30 to December 6</div><div class="ig" id="ig-w4"></div></div>
     <div><div class="wk"><small>Week 3</small>November 23 to November 29</div><div class="ig" id="ig-next"></div></div>
@@ -725,6 +726,77 @@ Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaning #christmas #cleanwindows`),
 ];
+/* ---------- this week: 21 to 27 Dec (posting order), added 17 Dec ---------- */
+const W7=[
+ C('reel','Mon 21 Dec','img/reel-street-quiz.jpg',`Street quiz: window cleaner edition 🧽
+
+Meet Josch from the Cloud 9 team. We stopped him between jobs and asked three quick questions.
+
+Two happy customers down already, and the best part of his day? Seeing their reactions to sparkling clean windows.
+
+His number one tip: be a perfectionist. Every mark, every spot, and a final look around so the customer is 100% happy.
+
+How many did you guess right? Comment your score out of 3 👇
+
+#windowcleaning #sydney #cloud9windowcleaning #cleanwindows`,{video:'img/reel-street-quiz.mp4'}),
+ C('carousel','Tue 22 Dec','img/w7-tracks-1.jpg',`What's hiding in your window tracks? 👀
+
+Dust, leaves and little bugs all settle in the tracks, the part of the window nobody looks at.
+
+That's why every Cloud 9 window clean includes the frames, tracks and sills, not just the glass.
+
+Fresh tracks, clear glass, and a home that feels brighter.
+
+Book your clean on 0485 013 333 or at cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #windowcleaning #cleanwindows`,{slides:S('img/w7-tracks',4)}),
+ C('reel','Wed 23 Dec','img/reel-before-after.jpg',`Before. After. ✨
+
+Skylights, solar panels, windows, pool fence glass, and the frames, tracks and sills too.
+
+That's a Cloud 9 clean.
+
+Book yours: 0485 013 333 or cloud9windowcleaning.com.au
+
+#windowcleaning #sydney #beforeandafter #cloud9windowcleaning`,{video:'img/reel-before-after.mp4'}),
+ C('photo','Thu 24 Dec','img/w7-matti.jpg',`"The business should be called no-glass" ✨
+
+That's how clean Matti's windows were after Max and Kai's visit. We had to share this one.
+
+"The business should be called no-glass as that's how clean my windows are after Max and Kai were done with them. Professional, courteous and meticulous. Amazing."
+- Matti H., Google review ⭐⭐⭐⭐⭐
+
+Thank you, Matti! Wishing you and everyone a merry Christmas Eve from the Cloud 9 team.
+
+Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #googlereviews #cleanwindows`),
+ C('photo','Fri 25 Dec','img/w7-merry-christmas.jpg',`Merry Christmas from our team to yours. 🎄
+
+Thank you for trusting us with your home this year. Wishing you a safe, happy and sunny Christmas with the people you love.
+
+From all of us at Cloud 9 Window Cleaning.
+
+#cloud9windowcleaning #sydneywindowcleaning #merrychristmas #sydney`),
+ C('carousel','Sat 26 Dec','img/w7-reviews-1.jpg',`Kind words to end the year. 💙
+
+Happy Boxing Day from the Cloud 9 team! We're taking a moment to say thank you to the clients who shared their experience with us.
+
+Thank you Andrew, Blythe and Louis. Max, Kai and Toby will be so happy to read your reviews.
+
+Ready to start the new year with clear glass? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w7-reviews',4)}),
+ C('reel','Sun 27 Dec','img/reel-waterfront.jpg',`Today's office came with harbour views 🌊
+
+Solar panels on the roof, glass balustrades by the pool, and every window on all three storeys.
+
+Big homes deserve crystal clear glass, inside and out.
+
+Ready for yours? Book your clean today: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #windowcleaning #glassbalustrade`,{video:'img/reel-waterfront.mp4'}),
+];
 /* reserved for later, hidden from the planner for now */
 const RESERVED=[
  C('carousel','Sat 5 Dec','img/w4-pool-fence.jpg',`Why do pool fences go cloudy? 🏊
@@ -750,9 +822,10 @@ We clean windows, frames, tracks and sills, so the whole window is clean, not ju
 /* cover picker: remember the chosen cover in this browser */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-for(const p of [...NEXT,...DEC,...W5,...W6]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
+for(const p of [...NEXT,...DEC,...W5,...W6,...W7]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...W6].reverse().concat([...W5].reverse().slice(0,2)),
+ 'ig-dec':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
+ 'ig-w6':[...W6].reverse().concat([...W5].reverse().slice(0,2)),
  'ig-w5':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
  'ig-w4':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
  'ig-next':[...NEXT].reverse().concat([W2[5],JAMES]),
@@ -769,7 +842,7 @@ function dayOf(g,i){return (SLOTDAY[g]&&SLOTDAY[g][i])||GRIDS[g][i].day}
 
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W6.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W7.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
  $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=()=>openPost(b.dataset.g,+b.dataset.i)});
 }
 for(const id of Object.keys(GRIDS))renderGrid(id);
