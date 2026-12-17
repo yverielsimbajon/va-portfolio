@@ -248,7 +248,7 @@ body.li nav .links{visibility:hidden}
   <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for the rest of December, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
   <div class="lifeed">
     <div class="linote"><b>Posting schedule</b>
-      <table><tr><td>Fri 18 Dec</td><td>You can watch us arrive (live GPS tracking)</td></tr><tr><td>Mon 21 Dec</td><td>Windows are the first thing guests notice</td></tr><tr><td>Wed 23 Dec</td><td>Why the afternoon sun shows every speck</td></tr><tr><td>Fri 25 Dec</td><td>Merry Christmas from our team</td></tr><tr><td>Mon 28 Dec</td><td>The team behind every clean</td></tr><tr><td>Wed 30 Dec</td><td>Living by the beach? Your glass feels it</td></tr></table>
+      <table><tr><td>Fri 18 Dec</td><td>You can watch us arrive (live GPS tracking, carousel)</td></tr><tr><td>Mon 21 Dec</td><td>Windows are the first thing guests notice</td></tr><tr><td>Wed 23 Dec</td><td>Why the afternoon sun shows every speck</td></tr><tr><td>Fri 25 Dec</td><td>Merry Christmas from our team</td></tr><tr><td>Mon 28 Dec</td><td>The team behind every clean</td></tr><tr><td>Wed 30 Dec</td><td>Living by the beach? Your glass feels it</td></tr></table>
     </div>
     <div id="li-feed"></div>
   </div>
@@ -1041,7 +1041,8 @@ That is what our team works for on every job across Sydney.
 Thank you to every homeowner who has taken the time to leave a review.
 
 #CustomerExperience #Sydney #Teamwork`},
- {date:'Fri 18 Dec',tag:'Image post',type:'Customer experience',img:LIMG+'post-dec23-gps.jpg?v=6',
+ {date:'Fri 18 Dec',tag:'Document carousel',type:'Customer experience',doc:'You can watch us arrive',
+  imgs:[1,2].map(i=>LIMG+`post-dec18-gps-slide-${i}.jpg?v=1`),
   cap:`Did you know you can watch us arrive?
 
 Live GPS tracking is built into every Cloud 9 visit.
