@@ -95,7 +95,7 @@ footer{text-align:center;padding:30px 16px 50px;color:var(--soft);font-size:13px
 .pm .sz{visibility:hidden}
 .pm .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
 .pm .track::-webkit-scrollbar{display:none}
-.pm .track img{flex:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
+.pm .track img,.pm .track video{flex:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
 .pm .sa{transition:opacity .2s}.pm .dots i{transition:background .2s,transform .2s}.pm .dots i.on{transform:scale(1.15)}
 .pm .sa{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .pm .sa svg{width:14px;height:14px}.pm .sa.p{left:12px}.pm .sa.n{right:12px}
@@ -674,7 +674,7 @@ You always see when your technician is on the way, so you can plan your morning 
 See us coming, see the shine. Book your clean on 0485 013 333 or at cloud9windowcleaning.com.au
 
 #Cloud9WindowCleaning #SydneyWindowCleaning #WindowCleaning`,{slides:S('img/w6-gps',4)}),
- C('carousel','Tue 15 Dec','img/w6-mum-1.jpg',`Gift idea: a window clean for Mum. 🎁
+ C('carousel','Tue 15 Dec','img/w6-mum-1.jpg?v=2',`Gift idea: a window clean for Mum. 🎁
 
 No ladders, no buckets, no weekend spent scrubbing. Just clear glass and more sunlight in her home.
 
@@ -682,7 +682,7 @@ We clean the frames, tracks and sills too, so everything looks fresh before Chri
 
 Book her clean on 0485 013 333 or at cloud9windowcleaning.com.au
 
-#Cloud9WindowCleaning #SydneyWindowCleaning #ChristmasGiftIdeas`,{slides:S('img/w6-mum',3)}),
+#Cloud9WindowCleaning #SydneyWindowCleaning #ChristmasGiftIdeas`,{slides:['img/w6-mum-1.mp4?v=2',...S('img/w6-mum',3).slice(1)]}),
  C('reel','Wed 16 Dec','img/reel-blindfold-recap.jpg',`Our blindfold challenge week is a wrap 🙈
 
 Ryan, Luke and Hugo each took on one big glass wall with zero peeking. Some moves went to plan, some... not so much 😂
@@ -787,7 +787,8 @@ function media(p){
  if(p.video) return `<video id="pv" src="${p.video}" poster="${p.img}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`;
  const s=p.slides||[p.img];
  if(s.length<2) return `<img src="${s[0]}" alt="">`;
- return `<img class="sz" src="${s[0]}" alt=""><div class="track" id="tk">${s.map(u=>`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${s.map((_,k)=>`<i class="${k===0?'on':''}"></i>`).join('')}</div>`;
+ const isV=u=>/\.mp4/.test(u);
+ return `<img class="sz" src="${isV(s[0])?p.img:s[0]}" alt=""><div class="track" id="tk">${s.map(u=>isV(u)?`<video src="${u}" poster="${p.img}" muted loop autoplay playsinline draggable="false"></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${s.map((_,k)=>`<i class="${k===0?'on':''}"></i>`).join('')}</div>`;
 }
 function draw(full){
  const list=GRIDS[G],p=list[I];
