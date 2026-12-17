@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2F6BFF">
-<title>Send your photos</title>
+<title>Send photos and videos</title>
 <meta name="description" content="Upload your job photos and videos for Cloud 9 Window Cleaning.">
-<meta property="og:title" content="Send your photos">
-<meta property="og:description" content="Upload your job photos and videos here. Pick what it is, add your files, and send.">
+<meta property="og:title" content="Send photos and videos">
+<meta property="og:description" content="Upload your job photos and videos here. Add your files and tap Send.">
 <meta property="og:site_name" content="Cloud 9 Window Cleaning">
-<meta property="og:image" content="https://themariaoffice.com/cloud9-content-upload/img/og.jpg?v=1">
+<meta property="og:image" content="https://themariaoffice.com/cloud9-content-upload/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -180,7 +180,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
 
   <section class="intro">
     <div class="caps kicker">For the Cloud 9 team</div>
-    <h1>Send your <mark>photos</mark></h1>
+    <h1>Send <mark>photos</mark> and <mark>videos</mark></h1>
     <p>Job photos, before &amp; afters, videos from the day. Add them here, tap Send, and Maria turns them into posts.</p>
     <div class="photo"><img src="img/team.jpg" alt="The Cloud 9 team on a headland above the beach" width="1360" height="1020"></div>
   </section>
@@ -189,22 +189,8 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
     <form id="form" novalidate autocomplete="off">
       <div class="alert" id="alert" role="alert"></div>
 
-      <div class="step" id="s-name">
-        <div class="step-h"><span class="num">1</span><div><h2>Who's sending?</h2><small>Tap your name.</small></div></div>
-        <p class="need">Please tap your name first.</p>
-        <div class="welcome" id="welcome"><span id="welcomeText"></span><button type="button" id="changeName">Not you? Change</button></div>
-        <div class="chips two" id="names"></div>
-        <div class="other" id="otherBox"><input class="field" id="otherName" type="text" maxlength="40" placeholder="Your first name" aria-label="Your first name"></div>
-      </div>
-
-      <div class="step" id="s-topic">
-        <div class="step-h"><span class="num">2</span><div><h2>What is it?</h2><small>Tap the closest one.</small></div></div>
-        <p class="need">Please tap one of these.</p>
-        <div class="chips two" id="topics"></div>
-      </div>
-
       <div class="step" id="s-files">
-        <div class="step-h"><span class="num">3</span><div><h2>Photos &amp; videos</h2><small>Add as many as you like.</small></div></div>
+        <div class="step-h"><span class="num">1</span><div><h2>Photos &amp; videos</h2><small>Add as many as you like.</small></div></div>
         <p class="need">Please add at least one photo or video.</p>
         <label class="drop" id="drop">
           <input type="file" id="picker" accept="image/*,video/*" multiple aria-label="Add photos or videos">
@@ -217,7 +203,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
       </div>
 
       <div class="step" id="s-note">
-        <div class="step-h"><span class="num">4</span><div><h2>Anything to add?</h2><small>Optional. Suburb, what you did, a funny moment.</small></div></div>
+        <div class="step-h"><span class="num">2</span><div><h2>Anything to add?</h2><small>Optional. Suburb, what you did, a funny moment.</small></div></div>
         <textarea class="field" id="details" maxlength="1500" placeholder="Write here (optional)" aria-label="Note for Maria"></textarea>
       </div>
 
@@ -237,7 +223,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
 
     <div class="thanks" id="thanks">
       <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2 id="tTitle">Thank you!</h2>
+      <h2>Thank you!</h2>
       <p>Everything is safely in the Cloud 9 folder. Maria takes it from here.</p>
       <div class="t-thumbs" id="tThumbs"></div>
       <dl class="receipt" id="tReceipt"></dl>
@@ -257,14 +243,9 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
 (() => {
   /* ===== settings ===== */
   const SCRIPT_URL = ''; // Google Apps Script web app /exec (Maria's account)
-  // Names on the page. Must match CONFIG.TEAM in Code.gs ("Someone else" lets them type a name).
-  const TEAM = ['Ryan', 'Daniel', 'Luke', 'Someone else'];
-  // [what the team sees, Drive folder name]. Folder names must match CONFIG.TOPICS in Code.gs.
-  const TOPICS = [['Window cleaning'],['Solar panels'],['Glass balustrades & pool fences','Balustrades & pool fences'],['Before & after'],['Team on the job'],['Happy customer'],['Something else']];
   const CHUNK_DIRECT = 8 * 1024 * 1024;   // multiples of 256 KB (Drive rule)
   const CHUNK_PROXY = 4 * 1024 * 1024;
   const MAX_FILE = 4 * 1024 * 1024 * 1024;
-  const KEY = 'c9up.name';
 
   const qs = new URLSearchParams(location.search);
   const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -273,47 +254,9 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
   if (!API) $('setupBar').hidden = false;
 
   /* ===== state ===== */
-  const st = { person:'', topic:'', label:'', files:[] };
+  const st = { files:[] };
   let sending = false;
 
-  /* ===== who ===== */
-  function pickName(name){
-    document.querySelectorAll('#names .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === name)));
-    const other = name === 'Someone else';
-    $('otherBox').classList.toggle('show', other);
-    st.person = other ? $('otherName').value.trim() : name;
-    if (other) $('otherName').focus();
-    if (st.person) clearMissing('s-name');
-  }
-  TEAM.forEach(n => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = n; b.dataset.v = n; b.setAttribute('aria-pressed','false');
-    b.addEventListener('click', () => pickName(n));
-    $('names').appendChild(b);
-  });
-  $('otherName').addEventListener('input', () => { st.person = $('otherName').value.trim(); if (st.person) clearMissing('s-name'); });
-  function showKnown(name){
-    st.person = name;
-    $('welcomeText').textContent = 'Welcome back, ' + name;
-    $('s-name').classList.add('known');
-  }
-  try { const saved = localStorage.getItem(KEY); if (saved) showKnown(saved); } catch (e) {}
-  $('changeName').addEventListener('click', () => {
-    $('s-name').classList.remove('known'); st.person = '';
-    document.querySelectorAll('#names .chip').forEach(x => x.setAttribute('aria-pressed','false'));
-    $('otherBox').classList.remove('show'); $('otherName').value = '';
-  });
-
-  /* ===== what ===== */
-  TOPICS.forEach(([label, folder]) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed','false');
-    b.addEventListener('click', () => {
-      st.topic = folder || label; st.label = label; clearMissing('s-topic');
-      document.querySelectorAll('#topics .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    });
-    $('topics').appendChild(b);
-  });
 
   /* ===== files ===== */
   const VIDEO_EXT = /\.(mov|mp4|m4v|hevc|avi|webm|3gp)$/i;
@@ -379,8 +322,6 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
   function clearMissing(id){ $(id).classList.remove('missing'); }
   function check(){
     const miss = [];
-    if (!st.person) miss.push('s-name');
-    if (!st.topic) miss.push('s-topic');
     if (!st.files.length) miss.push('s-files');
     miss.forEach(id => $(id).classList.add('missing'));
     if (miss.length) $(miss[0]).scrollIntoView({ behavior:'smooth', block:'start' });
@@ -475,9 +416,9 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
     $('card').classList.add('sending');
     document.body.classList.add('is-sending');
     window.scrollTo(0, 0);
-    // batch = one folder in Drive for this send (topic / date time - name)
+    // batch = one folder in Drive for this send (date time - first words of the note)
     const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    const meta = { person:st.person, topic:st.topic, label:st.label, details:$('details').value.trim(), batch };
+    const meta = { details:$('details').value.trim(), batch };
     const todo = st.files.filter(it => it.state !== 'ok');
     const totalBytes = todo.reduce((a,b) => a + b.file.size, 0) || 1;
     let doneBytes = 0;
@@ -511,7 +452,6 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
     const failed = st.files.filter(it => it.state === 'fail');
     let noteLost = false;
     if (ok.length) {
-      try { localStorage.setItem(KEY, st.person); } catch (e) {}
       $('pTitle').textContent = 'Nearly there';
       $('pText').textContent = 'Letting Maria know';
       try {
@@ -538,7 +478,6 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
   }
 
   function showThanks(meta, sent, failed, noteLost){
-    $('tTitle').textContent = 'Thank you, ' + meta.person + '!';
     const box = $('tThumbs'); box.innerHTML = '';
     const MAX = 8, shown = sent.length > MAX ? sent.slice(0, MAX - 1) : sent;
     shown.forEach(it => {
@@ -553,7 +492,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
     if (sent.length > MAX) { const m = document.createElement('span'); m.className = 'rest'; m.textContent = '+' + (sent.length - shown.length); box.appendChild(m); }
     const when = new Date().toLocaleString('en-AU', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit', hour12:true });
     const dl = $('tReceipt'); dl.innerHTML = '';
-    [['From', meta.person], ['What', meta.label], ['Files', filesText(sent)], ['Sent', when]].filter(r => r[1]).forEach(r => {
+    [['Files', filesText(sent)], ['Sent', when]].filter(r => r[1]).forEach(r => {
       const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = r[0]; dd.textContent = r[1]; d.append(dt, dd); dl.appendChild(d);
     });
@@ -576,9 +515,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
       return;
     }
     st.files.forEach(it => URL.revokeObjectURL(it.url));
-    st.files = []; st.topic = ''; st.label = ''; $('details').value = '';
-    document.querySelectorAll('#topics .chip').forEach(b => b.setAttribute('aria-pressed','false'));
-    if (st.person) showKnown(st.person);
+    st.files = []; $('details').value = '';
     $('skipped').textContent = ''; $('pBar').style.width = '0';
     renderFiles();
     $('card').scrollIntoView({ behavior:'smooth', block:'start' });
