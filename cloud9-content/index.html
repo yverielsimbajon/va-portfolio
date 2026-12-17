@@ -229,9 +229,10 @@ body.li nav .links{visibility:hidden}
 
 <section id="past"><div class="wrap">
   <div class="caps">Past weeks</div>
-  <h2>Feeds from the previous four weeks</h2>
+  <h2>Feeds from the previous weeks</h2>
   <p class="lead">What went out so far. Click any post to see it with its caption.</p>
   <div class="past">
+    <div><div class="wk"><small>Week 5</small>December 7 to December 13</div><div class="ig" id="ig-w5"></div></div>
     <div><div class="wk"><small>Week 4</small>November 30 to December 6</div><div class="ig" id="ig-w4"></div></div>
     <div><div class="wk"><small>Week 3</small>November 23 to November 29</div><div class="ig" id="ig-next"></div></div>
     <div><div class="wk"><small>Week 2</small>November 16 to November 22</div><div class="ig" id="ig-w2"></div></div>
@@ -662,6 +663,68 @@ Ready for your own clear view? Call 0485 013 333 or book at cloud9windowcleaning
 
 #cloud9windowcleaning #sydneywindowcleaning #googlereviews #cleanwindows`,{slides:['img/w5-sandra-1.jpg','img/w5-sandra-2.jpg?v=2','img/w5-sandra-3.jpg?v=2']}),
 ];
+/* ---------- this week: 14 to 20 Dec (posting order), added 17 Dec ---------- */
+const W6=[
+ C('carousel','Mon 14 Dec','img/w6-gps-1.jpg',`Did you know? You can watch us arrive. 📍
+
+Live GPS tracking is built into every Cloud 9 visit.
+
+You always see when your technician is on the way, so you can plan your morning and get on with your day.
+
+See us coming, see the shine. Book your clean on 0485 013 333 or at cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #SydneyWindowCleaning #WindowCleaning`,{slides:S('img/w6-gps',4)}),
+ C('carousel','Tue 15 Dec','img/w6-mum-1.jpg',`Gift idea: a window clean for Mum. 🎁
+
+No ladders, no buckets, no weekend spent scrubbing. Just clear glass and more sunlight in her home.
+
+We clean the frames, tracks and sills too, so everything looks fresh before Christmas guests arrive.
+
+Book her clean on 0485 013 333 or at cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #SydneyWindowCleaning #ChristmasGiftIdeas`,{slides:S('img/w6-mum',3)}),
+ C('reel','Wed 16 Dec','img/reel-blindfold-recap.jpg',`Our blindfold challenge week is a wrap 🙈
+
+Ryan, Luke and Hugo each took on one big glass wall with zero peeking. Some moves went to plan, some... not so much 😂
+
+Who did it best? Comment Ryan, Luke or Hugo 👇 Watch each full run on our page.
+
+#cloud9windowcleaning #windowcleaning #sydney #blindfoldchallenge`,{video:'img/reel-blindfold-recap.mp4'}),
+ C('carousel','Thu 17 Dec','img/w6-reviews-1.jpg',`Clear glass, happy homes. 💙
+
+Every week our team visits homes across Sydney, and reading reviews like these never gets old.
+
+Thank you Jude, Graeme and Maria for taking the time to share your experience. Leo, Josch, Max, Rohan and Kai will be so happy to read your kind words.
+
+Ready to see the clouds clearly too? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w6-reviews',4)}),
+ C('reel','Fri 18 Dec','img/reel-christmas-guests.jpg',`When the family arrives for Christmas, the windows are the first thing they notice. ✨🎄
+
+Clear glass makes every room feel brighter, and it's one less job on your list before the big day.
+
+Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #christmasready #cleanwindows`,{video:'img/reel-christmas-guests.mp4'}),
+ C('carousel','Sat 19 Dec','img/w6-plans-1.jpg',`Clean windows, all year round. ✨
+
+Our maintenance plans keep your glass looking its best between visits.
+
+Quarterly (every 3 months): 365-day unlimited touch-ups, hard water spot removal and free Cloud 9 Rainblock Tech.
+
+Triannual and biannual (every 4 or 6 months): free Cloud 9 Rainblock Tech, a 14-day rain warranty and hard water spot removal.
+
+Which plan suits your home? Ask our team for your quote: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #windowcleaning #maintenanceplan`,{slides:S('img/w6-plans',4)}),
+ C('photo','Sun 20 Dec','img/w6-xmas-light.jpg',`Let the Christmas light in. 🎄
+
+Clear glass makes every room glow, from the morning sun to the twinkle of the tree at night.
+
+Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #christmas #cleanwindows`),
+];
 /* reserved for later, hidden from the planner for now */
 const RESERVED=[
  C('carousel','Sat 5 Dec','img/w4-pool-fence.jpg',`Why do pool fences go cloudy? 🏊
@@ -687,9 +750,10 @@ We clean windows, frames, tracks and sills, so the whole window is clean, not ju
 /* cover picker: remember the chosen cover in this browser */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-for(const p of [...NEXT,...DEC,...W5]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
+for(const p of [...NEXT,...DEC,...W5,...W6]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
+ 'ig-dec':[...W6].reverse().concat([...W5].reverse().slice(0,2)),
+ 'ig-w5':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
  'ig-w4':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
  'ig-next':[...NEXT].reverse().concat([W2[5],JAMES]),
  'ig-w2':[...W2].reverse().concat([...W1].reverse().slice(0,3)),
@@ -705,7 +769,7 @@ function dayOf(g,i){return (SLOTDAY[g]&&SLOTDAY[g][i])||GRIDS[g][i].day}
 
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W5.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W6.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
  $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=()=>openPost(b.dataset.g,+b.dataset.i)});
 }
 for(const id of Object.keys(GRIDS))renderGrid(id);
@@ -911,7 +975,7 @@ Clear glass lets the light in and makes the whole home feel brighter and fresher
 Our team cleans with pure water, so the glass is spotless and ready for the big day. Talk to Cloud 9 about a pre-Christmas clean on 0485 013 333.
 
 #Sydney #Christmas #HomeCare`},
- {date:'Wed 23 Dec',tag:'Image post',type:'Customer experience',img:LIMG+'post-dec23-gps.jpg?v=5',
+ {date:'Wed 23 Dec',tag:'Image post',type:'Customer experience',img:LIMG+'post-dec23-gps.jpg?v=6',
   cap:`Did you know you can watch us arrive?
 
 Live GPS tracking is built into every Cloud 9 visit.
