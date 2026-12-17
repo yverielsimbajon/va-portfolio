@@ -190,7 +190,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
       <div class="alert" id="alert" role="alert"></div>
 
       <div class="step" id="s-files">
-        <div class="step-h"><span class="num">1</span><div><h2>Photos &amp; videos</h2><small>Add as many as you like.</small></div></div>
+        <div class="step-h"><div><h2>Photos &amp; videos</h2><small>Add as many as you like.</small></div></div>
         <p class="need">Please add at least one photo or video.</p>
         <label class="drop" id="drop">
           <input type="file" id="picker" accept="image/*,video/*" multiple aria-label="Add photos or videos">
@@ -200,11 +200,6 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
         <div class="files" id="files"></div>
         <p class="count" id="count" aria-live="polite"></p>
         <p class="note" id="skipped" aria-live="polite"></p>
-      </div>
-
-      <div class="step" id="s-note">
-        <div class="step-h"><span class="num">2</span><div><h2>Anything to add?</h2><small>Optional. Suburb, what you did, a funny moment.</small></div></div>
-        <textarea class="field" id="details" maxlength="1500" placeholder="Write here (optional)" aria-label="Note for Maria"></textarea>
       </div>
 
       <div class="send">
@@ -416,9 +411,9 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
     $('card').classList.add('sending');
     document.body.classList.add('is-sending');
     window.scrollTo(0, 0);
-    // batch = one folder in Drive for this send (date time - first words of the note)
+    // batch = one folder in Drive for this send (date and time)
     const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    const meta = { details:$('details').value.trim(), batch };
+    const meta = { batch };
     const todo = st.files.filter(it => it.state !== 'ok');
     const totalBytes = todo.reduce((a,b) => a + b.file.size, 0) || 1;
     let doneBytes = 0;
@@ -515,7 +510,7 @@ footer strong{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
       return;
     }
     st.files.forEach(it => URL.revokeObjectURL(it.url));
-    st.files = []; $('details').value = '';
+    st.files = [];
     $('skipped').textContent = ''; $('pBar').style.width = '0';
     renderFiles();
     $('card').scrollIntoView({ behavior:'smooth', block:'start' });
