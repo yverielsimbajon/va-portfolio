@@ -5273,7 +5273,7 @@ window.RESUME_JOBS = {
       eyebrow: "My proposal",
       title: "One Fixed Fee to Get You Online.",
       lede: "Your website and your YouTube channel setup and branding for $599 USD. I recommend Wix Studio: easy for your team to update, with forms, a resource library and online courses ready when you need them.",
-      tag: "Fixed fee", price: "$599", sub: "USD. Website and YouTube channel, ready in four weeks. Unlimited website maintenance included. Optional video editing after launch: $150 a month.",
+      tag: "Fixed fee", price: "$599", hl: "Unlimited maintenance and updates", sub: "USD. Website and YouTube channel, ready in four weeks. Optional video editing after launch: $150 a month.",
       cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=Kiddie%20Angels%20Website%20and%20YouTube" },
       incTitle: "What is included",
       incShort: true,
@@ -5282,7 +5282,7 @@ window.RESUME_JOBS = {
         "Resource library for articles, videos and downloads",
         "Basic SEO and Google Search Console setup",
         "YouTube channel setup: banner, profile picture, description, playlists and thumbnail template",
-        "UNLIMITED WEBSITE MAINTENANCE",
+        "Unlimited website maintenance and updates",
         "You own every account",
         "Optional $150 a month: up to 4 videos edited, with thumbnails and uploads",
         "Your Wix plan and domain are paid directly by you, in your own account"
