@@ -5137,13 +5137,13 @@ window.RESUME_JOBS = {
     summary: "Website designer and video editor with 5+ years of experience helping businesses build a professional online presence. I build mobile-friendly websites, brand social channels, edit videos and organise content, ready to help Kiddie Angels empower parents and educate caregivers.",
     keywords: ["website designer", "YouTube", "mobile-friendly", "WordPress", "Wix", "YouTube channel", "brand", "parents", "children", "caregivers", "educational articles", "videos", "downloadable", "learning materials", "video editing", "thumbnails", "uploading", "publishing", "online caregiver training", "courses", "expandable", "caregiver applications", "childcare requests", "SEO", "online marketing", "simple language", "website maintenance", "content management", "long-term"],
     focus: ["web", "social", "design", "english", "admin"],
-    order: ["proof", "offer", "work", "experience", "skills", "why", "contact"],
+    order: ["redesign", "proof", "offer", "work", "experience", "skills", "why", "contact"],
     matchTitle: "Your list, my proof",
     matchIntro: "Here is each point from your post, and what I have already done. Tap a row for the proof.",
     match: [
       { req: "Design and develop a professional, attractive, mobile-friendly website", proof: "I design for phones first and test every page on phone and computer. My latest live website scores 96 on phone and 100 on computer on Google PageSpeed.", status: "yes", tab: "websites", cta: "See my websites" },
       { req: "Establish and professionally brand your YouTube channel", proof: "I set it up in your own Google account: channel name and handle, profile picture, banner, description, playlists for Parents, Children and Caregivers, and one thumbnail style so every video looks like Kiddie Angels.", status: "yes", tab: "logoVideos", cta: "See my brand work" },
-      { req: "Initial website sections for parents, children and caregivers", proof: "My plan: Home, For Parents, For Children, For Caregivers, a Resource Library, Videos, About and Contact, each with one clear next step.", status: "yes", tab: "websites", cta: "See my page layouts" },
+      { req: "Initial website sections for parents, children and caregivers", proof: "Already designed in the concept above: Home, For Parents, For Children, For Caregivers, a Resource Library, Videos, About and Contact, each with one clear next step.", status: "yes", tab: "websites", cta: "See my page layouts" },
       { req: "Organize educational articles, videos and downloadable learning materials", proof: "One Resource Library sorted by audience, age and topic, with a simple tracker showing what is drafted, approved and published. I keep client files and trackers organised this way.", status: "yes", tab: "records", cta: "See my trackers" },
       { req: "Video editing, thumbnails, uploading and publishing educational content", proof: "I edit videos in CapCut with clean cuts, captions and music, and design covers in Canva. Each upload gets a clear title, description, thumbnail, playlist and the correct made-for-kids setting.", status: "yes", tab: "reels", cta: "See videos I edited" },
       { req: "Recommend tools for future online caregiver training and courses", proof: "Start with Wix Online Programs, so lessons, quizzes and progress sit on your own website. If the training grows into certificates and many courses, move to a course platform such as Thinkific or LearnWorlds.", status: "yes" },
@@ -5210,10 +5210,10 @@ window.RESUME_JOBS = {
           : { src: f, thumb: f.replace(/\.(webp|png)$/, ".jpg") })
       },
       reels: {
-        blurb: "Before-and-after Reels from raw footage for Landscaping Services in Australia, plus food and promo Reels with captions and music. Tap a phone to play.",
+        blurb: "Food and promo Reels with captions and music, plus before-and-after Reels from raw footage for Landscaping Services in Australia. Tap a phone to play.",
         items: [
-          { src: "reel-kk-garden-edging.mp4", poster: "reel-kk-garden-edging.jpg", kind: "video" },
           { src: "reel-ember-funk.mp4", poster: "reel-ember-funk.jpg", kind: "video", logo: "logo-crave-icon.jpg", acct: "Restaurant Video Sample" },
+          { src: "reel-kk-garden-edging.mp4", poster: "reel-kk-garden-edging.jpg", kind: "video" },
           { src: "reel-2.mp4", poster: "reel-2.jpg", kind: "video" },
           { src: "reel-kk-santa-nice-list.mp4", poster: "reel-kk-santa-nice-list.jpg", kind: "video" },
           { src: "reel-1.mp4", poster: "reel-1.jpg", kind: "video" },
@@ -5242,6 +5242,9 @@ window.RESUME_JOBS = {
       }
     },
     webProjectsHide: ["Wellness Brand in Australia"],
+    redesign: { nav: "Website concept", eyebrow: "Website concept", title: "Your Website, Already Designed.", hint: "Scroll inside to try the website concept I created for Kiddie Angels", domain: "Kiddie Angels (website concept)", url: "../concepts/kiddie-angels/",
+      deskSlider: true, desk: [{ src: "web-kiddie-desk-home.jpg", cap: "Home" }, { src: "web-kiddie-desk-who.jpg", cap: "Parents, children and caregivers" }, { src: "web-kiddie-desk-library.jpg", cap: "Resource library" }, { src: "web-kiddie-desk-videos.jpg", cap: "YouTube channel look and playlists" }, { src: "web-kiddie-desk-training.jpg", cap: "Caregiver training" }, { src: "web-kiddie-desk-contact.jpg", cap: "Parent requests and caregiver interest form" }],
+      phoneBig: true, phone: [{ src: "web-kiddie-phone-home.jpg", cap: "Home" }, { src: "web-kiddie-phone-library.jpg", cap: "Resource library" }] },
     proof: {
       eyebrow: "Live website results",
       title: "A Website I Built, Tested by Google.",

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiddie Angels | Growing Children. Empowering Parents. Educating Caregivers.</title>
+<meta name="description" content="Website concept for Kiddie Angels: early childhood learning for parents, children and caregivers.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='7' rx='9' ry='3.2' fill='none' stroke='%23F5B32E' stroke-width='3'/%3E%3Cpath d='M20 38C10 31 7 26 7 20a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 6-3 11-13 18z' fill='%23C9432F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* one colour per audience: coral = parents, marigold (the child's coat) = children, denim = caregivers */
+:root{--ink:#22304a;--mute:#56627a;--line:#dfe4ec;--coral:#c9432f;--coral-t:#fdeeea;--sun:#f5b32e;--sun-t:#fef5df;--denim:#2d67a0;--denim-t:#e9f1f9;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,3.9vw,46px)}
+.sec{padding:clamp(64px,8vw,108px) 0}
+.sub{margin-top:14px;max-width:56ch;color:var(--mute);font-size:18px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#ffc349}
+.btn.glass{border:1.5px solid rgba(255,255,255,.75);color:#fff}.btn.glass:hover{background:#fff;color:var(--ink)}
+.btn.ink{background:var(--ink);color:#fff}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .25s,color .25s,box-shadow .25s}
+header.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+nav{display:flex;align-items:center;gap:28px;font-weight:500;font-size:16px}
+nav a:not(.btn){padding:8px 0;border-bottom:2px solid transparent}nav a:not(.btn):hover{border-color:var(--sun)}
+nav .btn{min-height:44px;padding:8px 20px}
+.menu{display:none;width:48px;height:48px;border-radius:12px;place-items:center}
+.menu svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+
+/* hero */
+.hero{position:relative;min-height:min(860px,100svh);display:flex;align-items:flex-end;color:#fff;background:#1a2233;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 42%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,28,42,.84) 0%,rgba(22,28,42,.6) 36%,rgba(22,28,42,0) 64%),linear-gradient(180deg,rgba(22,28,42,.5),rgba(22,28,42,0) 22%)}
+.hero .wrap{position:relative;z-index:1;padding:130px 0 clamp(56px,8vw,96px)}
+.hero h1{font-size:clamp(40px,4.6vw,68px);line-height:1.06;white-space:nowrap}
+.hero h1 span{display:block}
+.hero p{margin:22px 0 32px;max-width:36ch;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* audiences */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.who button{display:flex;flex-direction:column;text-align:left;border-radius:var(--r);overflow:hidden;background:var(--bg);transition:transform .25s}
+.who button:hover{transform:translateY(-5px)}
+.who img{width:100%;aspect-ratio:5/4.6;object-fit:cover}
+.who div{padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+.who h3{font-size:27px;color:var(--fg)}
+.who b{margin-top:auto;padding-top:10px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--ac)}
+.parents{--ac:var(--coral);--bg:var(--coral-t);--fg:#a83422}
+.children{--ac:var(--sun);--bg:var(--sun-t);--fg:#7a5200}
+.caregivers{--ac:var(--denim);--bg:var(--denim-t);--fg:#23537f}
+
+/* library */
+.lib{background:#f6f8fb}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:34px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:8px 20px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools input{flex:1 1 220px;min-width:0;min-height:46px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:var(--r);overflow:hidden;border-bottom:5px solid var(--ac);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.card div{padding:20px 22px 22px}
+.card small{display:block;font-size:14.5px;font-weight:600;color:var(--fg)}
+.card h3{font-size:21px;line-height:1.25;margin:5px 0 0}
+.none{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);background:#fff;border-radius:var(--r)}
+
+/* videos */
+.vids{background:var(--ink);color:#fff}
+.vids .sub{color:#c9d2e2}
+.chan{display:flex;align-items:center;gap:18px;margin-top:38px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:linear-gradient(90deg,var(--coral) 0 33.34%,var(--sun) 33.34% 66.67%,#4b8ac6 66.67%);height:92px;padding:0 26px}
+.chan span{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font-weight:700;font-size:19px;padding:8px 22px 8px 10px;border-radius:999px}
+.chan svg{width:40px;height:40px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;background:#2c3c5a;padding:26px;border-radius:0 0 var(--r) var(--r)}
+.vid{text-align:left;display:block;width:100%}
+.th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.th img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.vid:hover .th img{transform:scale(1.05)}
+.th strong{position:absolute;left:0;bottom:0;background:var(--ac);color:var(--on,#fff);font-size:clamp(17px,1.75vw,22px);line-height:1.1;letter-spacing:-.02em;padding:10px 16px 11px 14px;border-radius:0 12px 0 0}
+.th i{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.th i::after{content:"";border-left:13px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.vid h3{font-size:19px;line-height:1.3;margin:14px 0 2px}.vid p{color:#c9d2e2;font-size:15.5px}
+
+/* caregivers */
+.train{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center}
+.train>img{width:100%;border-radius:var(--r);aspect-ratio:5/5.2;object-fit:cover;object-position:72% 50%}
+.train ul{list-style:none;margin:28px 0 30px;border-top:1px solid var(--line)}
+.train li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:4px 20px}
+.train li b{font-weight:600}.train li span{color:var(--mute)}
+
+/* mission */
+.mission{position:relative;color:#fff;overflow:hidden;background:#24364f}
+.mission>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 40%}
+.mission::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,48,76,.88),rgba(30,48,76,.7) 45%,rgba(30,48,76,.25) 75%)}
+.mission .wrap{position:relative;z-index:1}
+.mission p{font-size:clamp(20px,2.2vw,27px);line-height:1.4}
+.mission h2{font-size:clamp(40px,7vw,88px);line-height:1.04;margin:14px 0 0}
+.mission h2 span{display:block;width:max-content;max-width:100%}
+
+/* form */
+.talk{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,72px);align-items:start}
+.panel{background:#f6f8fb;border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:999px;padding:6px;border:1px solid var(--line);margin-bottom:24px}
+.tabs button{min-height:46px;border-radius:999px;font-weight:600;padding:6px 10px;line-height:1.2}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:block;font-weight:600;font-size:15.5px}
+form label.full,form .btn,form .ok{grid-column:1/-1}
+form input,form select,form textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 14px;border:1.5px solid #c7cfdc;border-radius:10px;background:#fff;font-weight:400}
+form textarea{min-height:104px;resize:vertical}
+.ok{background:var(--sun-t);border-radius:10px;padding:14px 16px;font-weight:500}
+[hidden]{display:none!important}
+
+footer{background:var(--ink);color:#c9d2e2;padding:54px 0 34px;font-size:16px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+.foot .logo{color:#fff}.foot p{margin-top:10px;max-width:40ch}
+.foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px}.foot ul a{display:inline-block;padding:6px 0}.foot ul a:hover{color:#fff;text-decoration:underline}
+.note{margin-top:32px;padding-top:20px;border-top:1px solid #3b4a67;font-size:14.5px}
+
+/* dialog */
+dialog{margin:auto;width:min(660px,92vw);max-height:88vh;border:0;border-radius:20px;padding:0;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(20,28,44,.66)}
+.dl{padding:clamp(24px,4vw,40px);border-top:8px solid var(--ac)}
+.dl small{font-weight:600;color:var(--fg);font-size:15px}
+.dl h3{font-size:clamp(25px,3vw,32px);margin:6px 44px 14px 0}
+.dl ul{padding-left:20px;margin:14px 0}.dl li{margin:8px 0}
+.dl table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.dl th,.dl td{border:1.5px solid #b9c3d3;padding:9px 8px;text-align:left;height:42px}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0;text-align:center;font-weight:600}
+.faces svg{width:100%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.x{position:absolute;right:16px;top:20px;width:44px;height:44px;border-radius:50%;background:#eef1f6;font-size:24px;line-height:1}
+@media print{body>*:not(dialog){display:none!important}dialog{position:static;width:100%;max-height:none;border:0}.x,.dl .btn{display:none}}
+
+@media (max-width:900px){
+  .menu{display:grid}
+  nav{position:absolute;top:76px;left:0;right:0;background:#fff;color:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:8px 5vw 22px;box-shadow:0 18px 30px rgba(34,48,74,.14);display:none}
+  nav.open{display:flex}nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}nav .btn{margin-top:16px;min-height:52px}
+  .who,.grid,.vgrid{grid-template-columns:1fr 1fr}
+  .train,.talk{grid-template-columns:1fr}.train>img{aspect-ratio:3/2}
+}
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .hero{min-height:min(740px,100svh)}
+  .hero picture{bottom:auto;height:60%}.hero picture img{object-position:50% 30%}
+  .hero::after{background:linear-gradient(0deg,#1a2233 0 41%,rgba(26,34,51,0) 58%,rgba(26,34,51,0) 80%,rgba(26,34,51,.5))}
+  .hero .wrap{padding-bottom:36px}.hero h1{font-size:clamp(29px,8.8vw,46px)}.hero p{margin:14px 0 22px}
+  .acts .btn{flex:1 1 auto}
+  .who,.grid,.vgrid{grid-template-columns:1fr}
+  .who img{aspect-ratio:3/2}
+  .vgrid{padding:16px}.chan{height:78px;padding:0 16px}
+  .th strong{font-size:21px}
+  .train li{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 40 40"><path d="M12 19C6 12 1 14 1 20c0 4 2 6 4 7 1 3 5 5 9 3zM28 19c6-7 11-5 11 1 0 4-2 6-4 7-1 3-5 5-9 3z" fill="#7fb0dd"/><path d="M20 37C12 31 9 26 9 21a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 5-3 10-11 16z" fill="#c9432f"/><ellipse cx="20" cy="7" rx="8" ry="3" fill="none" stroke="#f5b32e" stroke-width="2.800"/></symbol></svg>
+
+<header id="hd"><div class="wrap bar">
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Kiddie Angels</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#library" data-go="parents">Parents</a><a href="#library" data-go="children">Children</a><a href="#caregivers">Caregivers</a><a href="#videos">Videos</a><a href="#mission">Our mission</a>
+    <a class="btn sun" href="#contact">Get in touch</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <picture><source media="(max-width:620px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="A mother running beside her laughing toddler on a balance bike in a park" fetchpriority="high"></picture>
+  <div class="wrap">
+    <h1><span>Growing children.</span><span>Empowering parents.</span><span>Educating caregivers.</span></h1>
+    <p>Simple lessons, activities and videos for the people who care for little ones every day.</p>
+    <div class="acts"><a class="btn sun" href="#library">Explore free resources</a><a class="btn glass" href="#videos">Watch our videos</a></div>
+  </div>
+</section>
+
+<section class="sec" id="who"><div class="wrap">
+  <h2>Who are you here for?</h2>
+  <div class="who">
+    <button class="parents" type="button" data-go="parents"><img src="img/parents.webp" alt="A mother reading to her young daughter" loading="lazy"><div><h3>Parents</h3><p>Understand how your child grows, and feel ready for the hard days too.</p><b>See parent guides</b></div></button>
+    <button class="children" type="button" data-go="children"><img src="img/children.webp" alt="Three girls painting together at a table" loading="lazy"><div><h3>Children</h3><p>Colour, move, count and play with activities made for small hands.</p><b>Find an activity</b></div></button>
+    <button class="caregivers" type="button" data-go="caregivers"><img src="img/caregivers.webp" alt="A caregiver reading a picture book with children" loading="lazy"><div><h3>Caregivers</h3><p>Practical help for babysitters, nannies and childcare providers.</p><b>Build your skills</b></div></button>
+  </div>
+</div></section>
+
+<section class="sec lib" id="library"><div class="wrap">
+  <h2>The resource library</h2>
+  <p class="sub">Articles, activities and printable pages in one place. Choose who it is for, or search by topic.</p>
+  <div class="tools">
+    <div class="chips" role="group" aria-label="Filter resources"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="parents" aria-pressed="false">Parents</button><button type="button" data-f="children" aria-pressed="false">Children</button><button type="button" data-f="caregivers" aria-pressed="false">Caregivers</button></div>
+    <input id="q" type="search" placeholder="Search, for example feelings" aria-label="Search resources">
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="sec vids" id="videos"><div class="wrap">
+  <h2>Watch and learn together</h2>
+  <p class="sub">Short videos from the Kiddie Angels YouTube channel, with one playlist for each of you.</p>
+  <div class="chan"><span><svg aria-hidden="true"><use href="#mark"/></svg>Kiddie Angels</span></div>
+  <div class="vgrid">
+    <button class="vid parents" type="button" data-v="Reading aloud, five minutes a day"><div class="th"><img src="img/vid-read.webp" alt="" loading="lazy"><i></i><strong>Read with me</strong></div><h3>Reading aloud, five minutes a day</h3><p>Playlist for parents</p></button>
+    <button class="vid children" style="--on:#22304a" type="button" data-v="Let's find the letter A"><div class="th"><img src="img/vid-letter.webp" alt="" loading="lazy"><i></i><strong>A is for...</strong></div><h3>Let's find the letter A</h3><p>Playlist for children</p></button>
+    <button class="vid caregivers" type="button" data-v="Setting up a safe play space"><div class="th"><img src="img/vid-safe.webp" alt="" loading="lazy" style="object-position:50% 62%"><i></i><strong>Safe play space</strong></div><h3>Setting up a safe play space</h3><p>Playlist for caregivers</p></button>
+  </div>
+</div></section>
+
+<section class="sec" id="caregivers"><div class="wrap train">
+  <img src="img/training.webp" alt="A woman taking notes during a training session" loading="lazy">
+  <div>
+    <h2>Training for the people families trust</h2>
+    <p class="sub">Online lessons for babysitters, nannies and childcare providers are on the way. Here is what they will cover.</p>
+    <ul>
+      <li><b>Safety first</b><span>Safe rooms, safe sleep and what to do in an emergency</span></li>
+      <li><b>How children grow</b><span>What to expect from babies, toddlers and preschoolers</span></li>
+      <li><b>Kind guidance</b><span>Calm ways to handle tears, sharing and big feelings</span></li>
+      <li><b>Working with families</b><span>Clear notes, good manners and respect for every home</span></li>
+    </ul>
+    <a class="btn ink" href="#contact" data-tab="care">Tell me when it opens</a>
+  </div>
+</div></section>
+
+<section class="sec mission" id="mission"><img src="img/mission.webp" alt="" loading="lazy"><div class="wrap">
+  <p>Every child deserves to be</p>
+  <h2><span>understood,</span><span>respected,</span><span>protected,</span><span>and loved.</span></h2>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap talk">
+  <div><h2>Tell us how we can help</h2><p class="sub">Parents can ask about childcare. Caregivers can register their interest in training and future work with families.</p></div>
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Who is writing"><button type="button" role="tab" aria-selected="true" data-t="parent">I'm a parent</button><button type="button" role="tab" aria-selected="false" data-t="care">I'm a caregiver</button></div>
+    <form id="form">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label data-for="parent">Child's age<select name="age"><option>Under 1</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 years and up</option></select></label>
+      <label data-for="parent">Care you need<select name="need"><option>Regular days</option><option>Evenings or weekends</option><option>Now and then</option><option>Parent advice only</option></select></label>
+      <label data-for="care" hidden>Your role<select name="role"><option>Babysitter</option><option>Nanny</option><option>Childcare provider</option><option>New to childcare</option></select></label>
+      <label data-for="care" hidden>Experience<select name="exp"><option>Just starting</option><option>1 to 3 years</option><option>4 years or more</option></select></label>
+      <label class="full">Message<textarea name="msg"></textarea></label>
+      <button class="btn sun" id="send">Send my request</button>
+      <p class="ok" id="ok" role="status" hidden></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Kiddie Angels</a><p>An early childhood education and childcare initiative under Celestica Home Care Services LLC.</p></div>
+    <ul><li><a href="#library" data-go="parents">Parents</a></li><li><a href="#library" data-go="children">Children</a></li><li><a href="#caregivers">Caregivers</a></li><li><a href="#videos">Videos</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div>
+  <p class="note">Website concept by Maria Simbajon, made for Kiddie Angels. The logo, articles and video titles are samples. Photos from Pexels.</p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dl" id="dl"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NAMES={parents:"Parents",children:"Children",caregivers:"Caregivers"};
+const li=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const face=(m,n)=>`<div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="35" cy="42" r="4"/><circle cx="65" cy="42" r="4"/>${m}</svg>${n}</div>`;
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const LIB=[
+ {w:"parents",k:"Article",i:"lib-feelings",t:"Helping your child name big feelings",b:"<p>Children calm down faster when someone helps them find the word for what they feel.</p>"+li(["Get down to their eye level and keep your voice low.","Say what you see: \u201cYou look sad that it is time to go.\u201d","Offer a hug or a quiet spot before you talk about solutions."])},
+ {w:"children",k:"Printable",i:"lib-colour",t:"Colour the feelings faces",p:1,b:"<p>Print the page, colour each face and talk about a time you felt that way.</p><div class='faces'>"+face('<path d="M30 60q20 22 40 0"/>',"Happy")+face('<path d="M32 70q18-18 36 0"/>',"Sad")+face('<circle cx="50" cy="67" r="8"/>',"Surprised")+face('<path d="M34 68h32M27 31l14 6M73 31l-14 6"/>',"Angry")+face('<path d="M38 64q12 8 24 0"/>',"Calm")+face('<path d="M32 66l7-5 7 5 7-5 7 5 7-5"/>',"Worried")+"</div>"},
+ {w:"caregivers",k:"Article",i:"lib-firstday",t:"Your first day with a new family",b:"<p>A calm start helps the child, the parents and you.</p>"+li(["Ask about allergies, naps, comfort items and emergency contacts.","Let the child come to you. Sit on the floor and start playing.","Send the parents a short update during the day."])},
+ {w:"parents",k:"Printable",i:"lib-routine",t:"Weekly family routine chart",p:1,b:"<p>Fill it in together, then keep it where your child can see it.</p><table><tr><th></th>"+days.map(d=>`<th>${d}</th>`).join("")+"</tr>"+["Wake up","Play","Meals","Story","Bedtime"].map(r=>`<tr><th>${r}</th>${"<td></td>".repeat(7)}</tr>`).join("")+"</table>"},
+ {w:"children",k:"Activity",i:"lib-outdoor",t:"Outdoor treasure hunt",b:"<p>Go outside with a grown-up and see how many you can find.</p>"+li(["Something round","Something yellow","A leaf bigger than your hand","Something that makes a sound","Two things that match"])},
+ {w:"caregivers",k:"Printable",i:"lib-notes",t:"Daily care notes for parents",p:1,b:"<p>One page a day, so parents always know how it went.</p><table>"+["Meals and drinks","Naps","Play and learning","Mood today","Anything to bring tomorrow"].map(r=>`<tr><th style="width:38%">${r}</th><td></td></tr>`).join("")+"</table>"},
+ {w:"parents",k:"Article",i:"lib-play",t:"Ten minutes of play that counts",b:"<p>Short, focused play matters more than a long afternoon with half your attention.</p>"+li(["Put the phone in another room.","Let your child choose the game and lead it.","Describe what they do instead of testing them."])},
+ {w:"children",k:"Activity",i:"lib-hands",t:"Wash your hands like a star",b:"<p>Sing a short song while you scrub, and do not stop until it ends.</p>"+li(["Wet your hands and add soap.","Rub the front, the back and between your fingers.","Rinse, then dry with a clean towel."])},
+ {w:"caregivers",k:"Article",i:"lib-story",t:"Story time that holds their attention",b:"<p>You do not need to read every word. You need them leaning in.</p>"+li(["Sit close, with the pictures facing the children.","Give each character a different voice.","Stop and ask, \u201cWhat do you think happens next?\u201d"])}
+];
+let f="all";
+function draw(){const q=$("#q").value.trim().toLowerCase();
+  const L=LIB.map((x,n)=>({...x,n})).filter(x=>(f==="all"||x.w===f)&&(!q||(x.t+" "+x.k+" "+NAMES[x.w]+" "+x.b.replace(/<[^>]+>/g," ")).toLowerCase().includes(q)));
+  $("#grid").innerHTML=L.length?L.map(x=>`<button type="button" class="card ${x.w}" data-n="${x.n}"><img src="img/${x.i}.webp" alt="" loading="lazy"><div><small>${x.k} for ${NAMES[x.w].toLowerCase()}</small><h3>${x.t}</h3></div></button>`).join(""):'<p class="none">Nothing matches that yet. Try another word, or choose All.</p>';}
+function setF(v){f=v;$$(".chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===v));draw();}
+$$(".chips button").forEach(b=>b.onclick=()=>setF(b.dataset.f));$("#q").oninput=draw;draw();
+$$("[data-go]").forEach(a=>a.addEventListener("click",()=>{$("#q").value="";setF(a.dataset.go);if(a.tagName==="BUTTON")$("#library").scrollIntoView();}));
+const dlg=$("#dlg");
+function open_(c,small,title,body,print){$("#dl").className="dl "+c;$("#dl").innerHTML=`<button class="x" type="button" aria-label="Close">&times;</button><small>${small}</small><h3 id="dt">${title}</h3>${body}${print?'<button class="btn ink" type="button" id="pr">Print this page</button>':""}`;
+  $(".x").onclick=()=>dlg.close();if(print)$("#pr").onclick=()=>window.print();dlg.showModal();}
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const x=LIB[c.dataset.n];open_(x.w,`${x.k} for ${NAMES[x.w].toLowerCase()}`,x.t,x.b,x.p);};
+$$(".vid").forEach(v=>v.onclick=()=>open_(v.classList[1],"Kiddie Angels on YouTube",v.dataset.v,"<p>Your video plays right here, inside the website, once it is uploaded to the channel.</p>"));
+dlg.onclick=e=>{if(e.target===dlg)dlg.close();};
+function tab(t){$$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));$$("[data-for]").forEach(l=>l.hidden=l.dataset.for!==t);$("#send").textContent=t==="care"?"Register my interest":"Send my request";$("#ok").hidden=true;}
+$$(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$("[data-tab]").forEach(a=>a.addEventListener("click",()=>tab(a.dataset.tab)));
+$("#form").onsubmit=e=>{e.preventDefault();const n=e.target.name.value.trim().split(" ")[0];$("#ok").textContent=`Thank you, ${n}. This is a design preview, so nothing was sent. On the finished website, this message goes straight to the Kiddie Angels inbox.`;$("#ok").hidden=false;};
+const hd=$("#hd"),nav=$("#nav"),mn=$("#menu");
+const st=()=>hd.classList.toggle("solid",scrollY>40||nav.classList.contains("open"));addEventListener("scroll",st,{passive:true});st();
+mn.onclick=()=>{const o=nav.classList.toggle("open");mn.setAttribute("aria-expanded",o);st();};
+nav.onclick=e=>{if(e.target.closest("a")){nav.classList.remove("open");mn.setAttribute("aria-expanded",false);st();}};
+</script>
+</body>
+</html>

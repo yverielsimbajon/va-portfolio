@@ -749,8 +749,8 @@ footer{background:#031f26;color:rgba(255,255,255,.6);font-size:13px;padding:18px
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=20261220a"></script>
-<script src="jobs.js?v=20261220a"></script>
+<script src="data.js?v=20261220b"></script>
+<script src="jobs.js?v=20261220b"></script>
 <script>
 (function(){
 if(window.__RESUME_OFF) return;
@@ -1176,7 +1176,7 @@ if (J.heroCarousels){ const hc = $("#heroCar"); if (J.heroReel){ hc.insertAdjace
 
 // nav links from the sections that exist
 const NAME = { beauty: "Beauty experience", results: "Results", redesign: "Website redesign", proof: "Live results", offer: "Proposal", work: "Work samples", education: "Education", experience: "Experience", skills: "Skills", why: "About me", contact: "Contact" };
-$("#links").innerHTML = [...order, "contact"].filter((k, i, a) => a.indexOf(k) === i && NAME[k]).map(k => `<a href="#${k}" data-s="${k}">${NAME[k]}</a>`).join("");
+$("#links").innerHTML = [...order, "contact"].filter((k, i, a) => a.indexOf(k) === i && NAME[k]).map(k => `<a href="#${k}" data-s="${k}">${(J[k] && J[k].nav) || NAME[k]}</a>`).join("");
 const secs = [...order, "contact"].map(k => document.getElementById(k)).filter(Boolean);
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#links a").forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
 secs.forEach(s => io.observe(s));
