@@ -5272,8 +5272,8 @@ window.RESUME_JOBS = {
     offer: {
       eyebrow: "My proposal",
       title: "One Fixed Fee to Get You Online.",
-      lede: "Your website and your YouTube channel setup and branding for $599 USD. I recommend Wix Studio: easy for your team to update, with forms, a resource library and online courses ready when you need them.",
-      tag: "Fixed fee", price: "$599", hl: ["Unlimited", "Website maintenance"], sub: "USD. Website and YouTube channel, ready in four weeks. Optional video editing after launch: $150 a month.",
+      lede: "Your website and your YouTube channel setup and branding for $500 USD. I recommend Wix Studio: easy for your team to update, with forms, a resource library and online courses ready when you need them.",
+      tag: "Fixed fee", price: "$500", hl: ["Unlimited", "Website maintenance"], sub: "USD. Website and YouTube channel, ready in four weeks. Optional video editing after launch: $150 a month.",
       cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=Kiddie%20Angels%20Website%20and%20YouTube" },
       incTitle: "What is included",
       incShort: true,
