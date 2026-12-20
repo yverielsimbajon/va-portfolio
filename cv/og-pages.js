@@ -96,7 +96,8 @@ const PREVIEW = {
   "funny-dogs-reels":       ["funny-dogs-reels", null, "social"],
   "kenny-video-editor":     ["kenny-video-editor", "Kenny Johnson University", "social"],
   "chucks-flooring-smm":    ["chucks-flooring-smm", "Chuck's Flooring", "social"],
-  "fecae-redesign":         ["fecae-redesign", "Family & Early Childhood Anglophone East", "website"]
+  "fecae-redesign":         ["fecae-redesign", "Family & Early Childhood Anglophone East", "website"],
+  "kiddie-angels":          ["kiddie-angels", "Kiddie Angels", "website"]
 };
 // amb-va keeps its own custom preview (Alanah's carousel + reel delivery page).
 

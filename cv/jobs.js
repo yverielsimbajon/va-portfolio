@@ -5125,5 +5125,176 @@ window.RESUME_JOBS = {
     workTitle: "Graphic Designs I Create for You",
     portfolioLabel: "View my Portfolio",
     emailSubject: "Your Website Designer is Here - Maria Simbajon"
+  },
+  "kiddie-angels": {
+    label: "Website Designer & YouTube Content Specialist (Kiddie Angels, Celestica Home Care Services LLC)",
+    headline: "Website Designer & YouTube Content Specialist",
+    headlinePill: true,
+    headlineBadge: "5+ Years",
+    sub: "Website Design · Wix & WordPress · YouTube Branding · Video Editing · SEO · Learning Materials",
+    tagline: "",
+    codeWord: "",
+    summary: "Website designer and video editor with 5+ years of experience helping businesses build a professional online presence. I build mobile-friendly websites, brand social channels, edit videos and organise content, ready to help Kiddie Angels empower parents and educate caregivers.",
+    keywords: ["website designer", "YouTube", "mobile-friendly", "WordPress", "Wix", "YouTube channel", "brand", "parents", "children", "caregivers", "educational articles", "videos", "downloadable", "learning materials", "video editing", "thumbnails", "uploading", "publishing", "online caregiver training", "courses", "expandable", "caregiver applications", "childcare requests", "SEO", "online marketing", "simple language", "website maintenance", "content management", "long-term"],
+    focus: ["web", "social", "design", "english", "admin"],
+    order: ["proof", "offer", "work", "experience", "skills", "why", "contact"],
+    matchTitle: "Your list, my proof",
+    matchIntro: "Here is each point from your post, and what I have already done. Tap a row for the proof.",
+    match: [
+      { req: "Design and develop a professional, attractive, mobile-friendly website", proof: "I design for phones first and test every page on phone and computer. My latest live website scores 96 on phone and 100 on computer on Google PageSpeed.", status: "yes", tab: "websites", cta: "See my websites" },
+      { req: "Establish and professionally brand your YouTube channel", proof: "I set it up in your own Google account: channel name and handle, profile picture, banner, description, playlists for Parents, Children and Caregivers, and one thumbnail style so every video looks like Kiddie Angels.", status: "yes", tab: "logoVideos", cta: "See my brand work" },
+      { req: "Initial website sections for parents, children and caregivers", proof: "My plan: Home, For Parents, For Children, For Caregivers, a Resource Library, Videos, About and Contact, each with one clear next step.", status: "yes", tab: "websites", cta: "See my page layouts" },
+      { req: "Organize educational articles, videos and downloadable learning materials", proof: "One Resource Library sorted by audience, age and topic, with a simple tracker showing what is drafted, approved and published. I keep client files and trackers organised this way.", status: "yes", tab: "records", cta: "See my trackers" },
+      { req: "Video editing, thumbnails, uploading and publishing educational content", proof: "I edit videos in CapCut with clean cuts, captions and music, and design covers in Canva. Each upload gets a clear title, description, thumbnail, playlist and the correct made-for-kids setting.", status: "yes", tab: "reels", cta: "See videos I edited" },
+      { req: "Recommend tools for future online caregiver training and courses", proof: "Start with Wix Online Programs, so lessons, quizzes and progress sit on your own website. If the training grows into certificates and many courses, move to a course platform such as Thinkific or LearnWorlds.", status: "yes" },
+      { req: "Expandable for caregiver applications and parent childcare requests", proof: "I build the site so an application form for caregivers and a request form for parents can be added without rebuilding. You review and screen every caregiver before any family is matched.", status: "yes", tab: "forms", cta: "See my forms and follow-up" },
+      { req: "Experience with WordPress, Wix or similar platforms", proof: "I work in Wix Studio, WordPress, Webflow, Framer and GoHighLevel, and I hand-code pages when a design needs it.", status: "yes", tab: "websites", cta: "See my websites" },
+      { req: "Knowledge of SEO and online marketing", proof: "I set page titles, descriptions and Google Search Console on the sites I build, and my latest live website scores 100 for SEO. On social media I grew a client's post views 50% to 265K and followers 147% in 90 days.", status: "yes", tab: "websites", cta: "See my SEO results" },
+      { req: "Educational websites, children's content or online learning (preferred)", proof: "I am an online English teacher, and I designed a tutoring centre website concept that shows programs by year level with a simple assessment booking.", status: "yes", tab: "websites", cta: "See the tutoring concept" },
+      { req: "Excellent communication and explaining technical matters simply", proof: "Online English teacher, English radio broadcasting awardee and a former Editor-in-Chief. You get short updates in plain words and a simple guide for your team.", status: "yes" },
+      { req: "A long-term working relationship as Kiddie Angels grows", proof: "I would love that. After launch I can look after the website, the videos and the uploads every month.", status: "yes" }
+    ],
+    workSections: [
+      { type: "block", key: "websites" },
+      { type: "block", key: "reels" },
+      { type: "block", key: "saasVideos" },
+      { type: "block", key: "logoVideos" },
+      { type: "block", key: "featReels" },
+      { type: "block", key: "aiModels" },
+      { type: "block", key: "designs" },
+      { type: "block", key: "feeds" },
+      { type: "cards", part: "plan", keys: ["cupSchedule", "plushCalendar"] },
+      { type: "block", key: "emails" },
+      { type: "cards", part: "forms", keys: ["ghlWorkflows", "ghlConvos", "ghlRecords"] },
+      { type: "cards", part: "records", keys: ["cdcTracker", "cdcDrive", "cdcUpdates"] }
+    ],
+    webIntro: false,
+    workHeads: {
+      websites:   { label: "Website Design", title: "Website Designs I Created That Welcome People In", text: "Live client websites and design concepts, mobile-ready and built around one clear next step." },
+      reels:      { label: "Video Editing", title: "Reels I Edit for You That Keep People Watching", text: "Cuts, subtitles, music and transitions in CapCut, the same vertical format YouTube Shorts uses." },
+      saasVideos: { label: "Explainer Videos", title: "SaaS Videos I Edit for You", text: "Promo videos with kinetic text, interface cards, voiceover and music, built to explain a product in under a minute." },
+      logoVideos: { label: "Logo Announcement Videos", title: "Branding Logo Announcement Video I Edit for You", text: "A brand identity and the video that announces it: logo reveal, jersey mockup and brand board." },
+      featReels:  { label: "Promo Videos", title: "UGC Videos I Edit for Your Brand", text: "Voiceover, captions and clean product shots, ready for Instagram or an ad." },
+      aiModels:   { label: "AI Model Videos", title: "AI Model Videos I Edit for Your Product", text: "A product photo turned into a model video, labelled as AI-generated." },
+      designs:    { label: "Thumbnails & Graphics", title: "Graphic Designs I Create for You", text: "Canva posts and carousels in the brand's own colours, ready to share on social media." },
+      feeds:      { label: "Instagram Feed Planning", title: "Instagram Feed That Looks Put Together.", text: "Nine posts planned around one colour palette, previewed as a flat plan and inside the Instagram app before anything goes live." },
+      plan:       { label: "Content Strategy", title: "Lessons Planned Ahead, Published on Time.", text: "A content calendar that keeps articles, videos and posts coming out on schedule." },
+      emails:     { label: "Email Marketing", title: "Emails That Bring People Back.", text: "Whole campaigns in the brand's colours, with one clear button in every email." },
+      forms:      { label: "Forms & Follow-Up", title: "Every Request Gets an Answer.", text: "Forms, confirmations and follow-ups I set up and test myself, so no enquiry gets lost." },
+      records:    { label: "Organisation", title: "Every File Easy to Find.", text: "Trackers, organised folders and short updates, so you always know where things stand." }
+    },
+    reelsContain: true,
+    reelsWrap: true,
+    reelAutoSound: true,
+    caseOverrides: {
+      cupSchedule: {
+        solution: "I plan a content calendar, write the captions, and schedule every post, Reel and story with Meta Business Suite and Metricool, so a page posts steadily without gaps.",
+        tools: ["Meta Business Suite", "Metricool", "Notion", "Instagram"]
+      }
+    },
+    workOverrides: {
+      designs: {
+        items: [
+          "design-coupon-20.webp", "design-taxi-light.webp", "design-food-1.jpg",
+          "design-video-1.mp4", "design-stress-relief.jpg", "design-food-2.jpg",
+          "design-valentine-pink.webp", "design-9d-breathwork.jpg", "design-food-3.jpg",
+          "design-taxi-dark.webp", "design-video-2.mp4", "design-food-4.jpg",
+          "design-coupon-5.webp", "design-valentine-call.jpg", "design-food-5.jpg",
+          "design-breathwork-events.jpg", "design-9dmt-trip.jpg", "design-food-6.jpg",
+          "design-promo.jpg", "design-education.jpg", "design-food-7.jpg",
+          "design-voucher-20.png", "design-book-now-pay-later.png", "design-food-8.jpg",
+          "design-social-media-management.png", "design-video-3.mp4", "design-food-9.jpg",
+          "design-video-4.mp4", "design-food-10.jpg"
+        ].map(f => f.endsWith(".mp4")
+          ? { src: f, thumb: f.replace(".mp4", ".jpg"), kind: "video" }
+          : { src: f, thumb: f.replace(/\.(webp|png)$/, ".jpg") })
+      },
+      reels: {
+        blurb: "Before-and-after Reels from raw footage for Landscaping Services in Australia, plus food and promo Reels with captions and music. Tap a phone to play.",
+        items: [
+          { src: "reel-kk-garden-edging.mp4", poster: "reel-kk-garden-edging.jpg", kind: "video" },
+          { src: "reel-ember-funk.mp4", poster: "reel-ember-funk.jpg", kind: "video", logo: "logo-crave-icon.jpg", acct: "Restaurant Video Sample" },
+          { src: "reel-2.mp4", poster: "reel-2.jpg", kind: "video" },
+          { src: "reel-kk-santa-nice-list.mp4", poster: "reel-kk-santa-nice-list.jpg", kind: "video" },
+          { src: "reel-1.mp4", poster: "reel-1.jpg", kind: "video" },
+          { src: "reel-stackd-burger.mp4", poster: "reel-stackd-burger.jpg", kind: "video", logo: "logo-crave-icon.jpg", acct: "Burger Shop Video Sample" },
+          { src: "reel-4.mp4", poster: "reel-4.jpg", kind: "video", logo: "logo-crave-icon.jpg", acct: "Pageant Promo in Australia" },
+          { src: "ugc-roselle-wellness.mp4", poster: "ugc-roselle-wellness.jpg", kind: "video", logo: "logo-crave-icon.jpg", acct: "Wellness Drink Video Sample" }
+        ]
+      },
+      featReels: {
+        label: "UGC videos I edit for your brand",
+        blurb: "Product videos with a voiceover, captions, sound effects and music, edited the way UGC creators do. Sample brands, tap a video to switch the sound.",
+        auto: true,
+        items: [
+          { src: "ugc-lumera-skincare.mp4", poster: "ugc-lumera-skincare.jpg", name: "Skincare Video Sample" },
+          { src: "ugc-velour-perfume.mp4", poster: "ugc-velour-perfume.jpg", name: "Perfume Video Sample" },
+          { src: "ugc-roselle-wellness.mp4", poster: "ugc-roselle-wellness.jpg", name: "Wellness Drink Video Sample" }
+        ]
+      },
+      aiModels: {
+        label: "AI model videos I edit for your product",
+        blurb: "Your product photo, worn by an AI model who walks, turns and poses, so you can show a piece in motion without booking a shoot. Every video is labelled as AI-generated. Tap a video to switch the sound.",
+        auto: true,
+        items: [
+          { src: "ai-model-product-to-runway.mp4", poster: "ai-model-product-to-runway.jpg", name: "Product to Runway" }
+        ]
+      }
+    },
+    webProjectsHide: ["Wellness Brand in Australia"],
+    proof: {
+      eyebrow: "Live website results",
+      title: "A Website I Built, Tested by Google.",
+      lede: "DMWRIGHT Solutions is a live construction company website I designed, built and launched this year. These are its real Google PageSpeed scores, tested on December 6, 2026.",
+      domain: "dmwrightsolutions.com", url: "https://dmwrightsolutions.com/", date: "Google PageSpeed Insights · December 6, 2026",
+      zoom: [
+        { label: "Phone", src: "dmwright-pagespeed-mobile.jpg", srcM: "dmwright-pagespeed-mobile-m.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=mobile" },
+        { label: "Computer", src: "dmwright-pagespeed-desktop.jpg", srcM: "dmwright-pagespeed-desktop-m.jpg", report: "https://pagespeed.web.dev/analysis/https-dmwrightsolutions-com/e495ikgtlv0wut542bsbtg?form_factor=desktop" }
+      ],
+      scores: [
+        { name: "Performance on phone", score: 96, rate: "Very good", img: "dmwright-psi-ring-perf-phone.jpg" },
+        { name: "Performance on computer", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-perf-computer.jpg" },
+        { name: "Accessibility", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-access.jpg" },
+        { name: "Best Practices", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-bp.jpg" },
+        { name: "SEO", score: 100, rate: "Perfect score", img: "dmwright-psi-ring-seo.jpg" },
+        { name: "Google Search Console", score: "✓", rate: "Set up, sitemap submitted", google: true }
+      ],
+      shots: [
+        { src: "dmwright-google-indexed.jpg", cap: "Live pages showing on Google Search" }
+      ],
+      viewsTitle: "Computer and Phone, I Built Responsive",
+      desk: [{ src: "web-dmwright-live-desk-1.jpg", cap: "Home page" }, { src: "web-dmwright-live-desk-2.jpg", cap: "Before and after" }, { src: "web-dmwright-live-desk-3.jpg", cap: "What we build" }, { src: "web-dmwright-live-desk-4.jpg", cap: "How it works" }, { src: "web-dmwright-live-desk-5.jpg", cap: "Our team" }, { src: "web-dmwright-live-desk-6.jpg", cap: "Real clients, real work" }],
+      phone: [{ src: "web-dmwright-live-phone-1.jpg", cap: "Home" }, { src: "web-dmwright-live-phone-3.jpg", cap: "Before and after" }]
+    },
+    offer: {
+      eyebrow: "My proposal",
+      title: "One Fixed Fee to Get You Online.",
+      lede: "Your website and your YouTube channel setup and branding for $599 USD. I recommend Wix Studio: easy for your team to update, with forms, a resource library and online courses ready when you need them.",
+      tag: "Fixed fee", price: "$599", sub: "USD. Website and YouTube channel, ready in four weeks. Optional care after launch: $150 a month.",
+      cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=Kiddie%20Angels%20Website%20and%20YouTube" },
+      incTitle: "What is included",
+      incShort: true,
+      items: [
+        "Mobile and computer responsive website with sections for parents, children and caregivers",
+        "Resource library for articles, videos and downloads",
+        "Basic SEO and Google Search Console setup",
+        "YouTube channel setup: banner, profile picture, description, playlists and thumbnail template",
+        "30 days of free fixes after launch, and you own every account",
+        "Optional $150 a month: website updates plus up to 4 videos edited, with thumbnails and uploads",
+        "Your Wix plan and domain are paid directly by you, in your own account"
+      ],
+      stepsTitle: "Timeline",
+      steps: [
+        { when: "Week 1", title: "Plan and brand", text: "We agree on colours, pages and channel look, and you send your logo, photos and topics." },
+        { when: "Week 2", title: "Website build", text: "Home, parents, children and caregivers pages for your review." },
+        { when: "Week 3", title: "YouTube and resources", text: "Channel branding, playlists, thumbnail template and the resource library." },
+        { when: "Week 4", title: "Test and launch", text: "Forms, phone, computer and Google setup checked, then everything goes live with a short guide for your team." }
+      ]
+    },
+    resultsShots: "none",
+    stats: ["years", "brands"],
+    workTitle: "Graphic Designs I Create for You",
+    portfolioLabel: "View my Portfolio",
+    emailSubject: "Your Website Designer & YouTube Content Specialist is Here - Maria Simbajon"
   }
 };
