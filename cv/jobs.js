@@ -5152,7 +5152,7 @@ window.RESUME_JOBS = {
       { req: "Knowledge of SEO and online marketing", proof: "I set page titles, descriptions and Google Search Console on the sites I build, and my latest live website scores 100 for SEO. On social media I grew a client's post views 50% to 265K and followers 147% in 90 days.", status: "yes", tab: "websites", cta: "See my SEO results" },
       { req: "Educational websites, children's content or online learning (preferred)", proof: "I am an online English teacher, and I designed a tutoring centre website concept that shows programs by year level with a simple assessment booking.", status: "yes", tab: "websites", cta: "See the tutoring concept" },
       { req: "Excellent communication and explaining technical matters simply", proof: "Online English teacher, English radio broadcasting awardee and a former Editor-in-Chief. You get short updates in plain words and a simple guide for your team.", status: "yes" },
-      { req: "A long-term working relationship as Kiddie Angels grows", proof: "I would love that. After launch I can look after the website, the videos and the uploads every month.", status: "yes" }
+      { req: "A long-term working relationship as Kiddie Angels grows", proof: "I would love that. Unlimited website maintenance is included, and I can look after the videos and uploads every month.", status: "yes" }
     ],
     workSections: [
       { type: "block", key: "websites" },
@@ -5273,7 +5273,7 @@ window.RESUME_JOBS = {
       eyebrow: "My proposal",
       title: "One Fixed Fee to Get You Online.",
       lede: "Your website and your YouTube channel setup and branding for $599 USD. I recommend Wix Studio: easy for your team to update, with forms, a resource library and online courses ready when you need them.",
-      tag: "Fixed fee", price: "$599", sub: "USD. Website and YouTube channel, ready in four weeks. Optional care after launch: $150 a month.",
+      tag: "Fixed fee", price: "$599", sub: "USD. Website and YouTube channel, ready in four weeks. Unlimited website maintenance included. Optional video editing after launch: $150 a month.",
       cta: { text: "Email me about it", href: "mailto:simbajonmaria89@gmail.com?subject=Kiddie%20Angels%20Website%20and%20YouTube" },
       incTitle: "What is included",
       incShort: true,
@@ -5282,8 +5282,9 @@ window.RESUME_JOBS = {
         "Resource library for articles, videos and downloads",
         "Basic SEO and Google Search Console setup",
         "YouTube channel setup: banner, profile picture, description, playlists and thumbnail template",
-        "30 days of free fixes after launch, and you own every account",
-        "Optional $150 a month: website updates plus up to 4 videos edited, with thumbnails and uploads",
+        "UNLIMITED WEBSITE MAINTENANCE",
+        "You own every account",
+        "Optional $150 a month: up to 4 videos edited, with thumbnails and uploads",
         "Your Wix plan and domain are paid directly by you, in your own account"
       ],
       stepsTitle: "Timeline",
