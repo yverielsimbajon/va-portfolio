@@ -414,20 +414,20 @@ To ask about it, WhatsApp or text the salon on 07432 027611 💕
 /* ===== Week 5 · 21 to 27 Dec 2026 (Maria, 21 Dec: new week; Week 4 page kept at week-4/) ===== */
 /* SL = [day from Mon 21 Dec, am|pm] per post. am = 6:30 am, pm = 8:30 pm UK */
 const W2C={L:[
- [`merryxmas`,`reel`,`Merry Christmas`,`img/wk5/p-merry-christmas/1.jpg?v=2`,[],`img/wk5/p-merry-christmas/1.mp4?v=2`,`Merry Christmas from all of us at Seventy Six 🎄
+ [`xmascollab`,`photo`,`Merry Christmas (collab)`,`img/wk5/p-merry-christmas/tree-collab.jpg`,[],``,`Merry Christmas from all of us at Seventy Six 🎄
 Wishing you a magical day with your family and loved ones ✨
 
 Thank you for such a lovely year 💚
 
-#seventysixsalon #merrychristmas #chelmsfordhair #chelmsford #essexhairdresser`],
+#seventysixsalon #merrychristmas #chelmsfordhair #greatdunmow #essexhairdresser`],
 ],X:[],SL:[[4,'am']]};
 const W2D={L:[
- [`merryxmas`,`reel`,`Merry Christmas`,`img/wk5/p-merry-christmas/1.jpg?v=2`,[],`img/wk5/p-merry-christmas/1.mp4?v=2`,`Merry Christmas from all of us at Seventy Six 🎄
+ [`xmascollab`,`photo`,`Merry Christmas (collab)`,`img/wk5/p-merry-christmas/tree-collab.jpg`,[],``,`Merry Christmas from all of us at Seventy Six 🎄
 Wishing you a magical day with your family and loved ones ✨
 
 Thank you for such a lovely year 💚
 
-#seventysixsalon #merrychristmas #greatdunmow #dunmowhair #essexhairdresser`],
+#seventysixsalon #merrychristmas #chelmsfordhair #greatdunmow #essexhairdresser`],
 ],X:[],SL:[[4,'am']]};
 const W2D_CV={};
 const W2C_CV={};
@@ -490,7 +490,7 @@ function vidCtl(vd){const pm=vd.closest('.pm');if(!pm)return;const c=document.cr
 /* the list a post belongs to, for the previous / next arrows (feed order for the grid, own list for the extra reels) */
 const w2list=(X,k)=>X.O.includes(k)?X.O:(X.X||[]).map(r=>r[0]);
 function openW2(X,k){CUR={X,k};SI=0;
- const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='glamvs'||k==='kelseyglam'||k==='extguide';
+ const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='xmascollab'||k==='glamvs'||k==='kelseyglam'||k==='extguide';
  const li=X.L.findIndex(r=>r[0]===k),when=li<0?'Ready for Week 6':w2slot(X,li).replace(', ',' · ')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
