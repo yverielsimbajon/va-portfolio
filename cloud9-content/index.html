@@ -7,7 +7,7 @@
 <title>Cloud 9 · Social Media Contents</title>
 <meta name="description" content="Instagram content for Cloud 9 Window Cleaning, prepared by Maria.">
 <meta property="og:title" content="Cloud 9 · Social media contents">
-<meta property="og:description" content="November 30 to December 6. Instagram and LinkedIn posts with captions.">
+<meta property="og:description" content="December 28 to January 3. Instagram and LinkedIn posts with captions.">
 <meta property="og:image" content="https://themariaoffice.com/cloud9-content/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -126,6 +126,7 @@ footer{text-align:center;padding:30px 16px 50px;color:var(--soft);font-size:13px
 .pnav{position:fixed;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:61}
 .pnav svg{width:16px;height:16px}.pnav.p{left:18px}.pnav.n{right:18px}
 .pnav[disabled]{opacity:0;pointer-events:none}
+@media(max-width:600px){nav .links{gap:14px}nav .links a{font-size:10.5px;letter-spacing:.06em;white-space:nowrap}}
 @media(max-width:820px){
  #pop{padding:0;background:#fff;align-items:stretch}
  .pc{flex-direction:column;max-height:none;height:100%;width:100%;border-radius:0;overflow-y:auto}
@@ -200,13 +201,13 @@ body.li nav .links{visibility:hidden}
 
 <nav><div class="wrap">
   <a href="#top"><img src="img/logo-blue.png" alt="Cloud 9 Window Cleaning"></a>
-  <div class="links"><a href="#next">This week</a><a href="#past">Past weeks</a></div>
+  <div class="links"><a href="#next">This week</a><a href="#coming">Coming up</a><a href="#past">Past weeks</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
-  <div class="date">December 21 to December 27</div>
+  <div class="date">December 28 to January 3</div>
 
 </div></header>
 <div class="platbar">
@@ -227,11 +228,22 @@ body.li nav .links{visibility:hidden}
   </div>
 </div></section>
 
+<section id="coming"><div class="wrap">
+  <div class="caps">Coming up</div>
+  <h2>Posts for the next weeks</h2>
+  <p class="lead">January 4 to January 15. Click any post to see it with its caption.</p>
+  <div class="past">
+    <div><div class="wk"><small>Next week</small>January 4 to January 10</div><div class="ig" id="ig-w9"></div></div>
+    <div><div class="wk"><small>After that</small>January 11 to January 15</div><div class="ig" id="ig-w10"></div></div>
+  </div>
+</div></section>
+
 <section id="past"><div class="wrap">
   <div class="caps">Past weeks</div>
   <h2>Feeds from the previous weeks</h2>
   <p class="lead">What went out so far. Click any post to see it with its caption.</p>
   <div class="past">
+    <div><div class="wk"><small>Week 7</small>December 21 to December 27</div><div class="ig" id="ig-w7"></div></div>
     <div><div class="wk"><small>Week 6</small>December 14 to December 20</div><div class="ig" id="ig-w6"></div></div>
     <div><div class="wk"><small>Week 5</small>December 7 to December 13</div><div class="ig" id="ig-w5"></div></div>
     <div><div class="wk"><small>Week 4</small>November 30 to December 6</div><div class="ig" id="ig-w4"></div></div>
@@ -245,18 +257,28 @@ body.li nav .links{visibility:hidden}
 <div id="v-li" hidden>
 <section class="lisec"><div class="wrap">
   <div class="caps" style="text-align:center">LinkedIn · Company page</div>
-  <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for the rest of December, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
+  <p class="lead" style="text-align:center;margin:8px auto 0">Cloud 9 company page posts for December 28 to January 3, every Monday, Wednesday and Friday at 8:00 AM Sydney time.</p>
   <div class="lifeed">
     <div class="linote"><b>Posting schedule</b>
-      <table><tr><td>Fri 18 Dec</td><td>You can watch us arrive (live GPS tracking, carousel)</td></tr><tr><td>Mon 21 Dec</td><td>Windows are the first thing guests notice</td></tr><tr><td>Wed 23 Dec</td><td>Why the afternoon sun shows every speck</td></tr><tr><td>Fri 25 Dec</td><td>Merry Christmas from our team</td></tr><tr><td>Mon 28 Dec</td><td>The team behind every clean</td></tr><tr><td>Wed 30 Dec</td><td>Living by the beach? Your glass feels it</td></tr></table>
+      <table><tr><td>Mon 28 Dec</td><td>The team behind every clean</td></tr><tr><td>Wed 30 Dec</td><td>Living by the beach? Your glass feels it</td></tr><tr><td>Fri 1 Jan</td><td>Happy New Year from the Cloud 9 team</td></tr><tr><td>Mon 4 Jan</td><td>Three plans, clear glass all year</td></tr><tr><td>Wed 6 Jan</td><td>What we do on every visit</td></tr><tr><td>Fri 8 Jan</td><td>Listing photos start with clear glass</td></tr><tr><td>Mon 11 Jan</td><td>A coastal home, cleaned top to bottom (carousel)</td></tr><tr><td>Wed 13 Jan</td><td>Why windows streak</td></tr><tr><td>Fri 15 Jan</td><td>In our clients' own words</td></tr></table>
     </div>
     <div id="li-feed"></div>
+  </div>
+
+  <div class="lisub"><div class="caps">Coming up</div>
+  <h2>LinkedIn posts for January</h2>
+  <p class="lead" style="margin:8px auto 0">January 4 to January 15.</p></div>
+  <div class="lifeed">
+    <div class="liwk"><div class="wk"><small>Next week</small>January 4 to January 10</div><div id="li-w9"></div></div>
+    <div class="liwk"><div class="wk"><small>After that</small>January 11 to January 15</div><div id="li-w10"></div></div>
   </div>
 
   <div class="lisub"><div class="caps">Past weeks</div>
   <h2>LinkedIn posts so far</h2>
   <p class="lead" style="margin:8px auto 0">What went out on the company page.</p></div>
   <div class="lifeed">
+    <div class="liwk"><div class="wk"><small>Week 7</small>December 21 to December 27</div><div id="li-w7"></div></div>
+    <div class="liwk"><div class="wk"><small>Week 6</small>December 14 to December 20</div><div id="li-w6"></div></div>
     <div class="liwk"><div class="wk"><small>Week 5</small>December 7 to December 13</div><div id="li-w5"></div></div>
     <div class="liwk"><div class="wk"><small>Week 4</small>November 30 to December 6</div><div id="li-w4"></div></div>
     <div class="liwk"><div class="wk"><small>Week 3</small>November 23 to November 29</div><div id="li-w3"></div></div>
@@ -795,8 +817,53 @@ Ready for yours? Book your clean today: 0485 013 333 or cloud9windowcleaning.com
 
 #cloud9windowcleaning #sydneywindowcleaning #windowcleaning #glassbalustrade`,{video:'img/reel-waterfront.mp4?v=2'}),
 ];
-/* ---------- January: moved from Sat 19 Dec (replaced by Dear Santa), 17 Dec ---------- */
-const JAN=[
+/* ---------- main week: 28 Dec to 3 Jan (added 25 Dec) ---------- */
+const W8=[
+ C('reel','Mon 28 Dec','img/reel-before-after.jpg',`Before. After. ✨
+
+Skylights, solar panels, windows, pool fence glass, and the frames, tracks and sills too.
+
+That's a Cloud 9 clean.
+
+Book yours: 0485 013 333 or cloud9windowcleaning.com.au
+
+#windowcleaning #sydney #beforeandafter #cloud9windowcleaning`,{video:'img/reel-before-after.mp4'}),
+ C('carousel','Tue 29 Dec','img/w8-beach-1.jpg',`Big glass. Bigger view. 🌊
+
+This black beach house looks straight out over the dunes to the ocean, so the glass really matters here.
+
+Glass, frames, tracks and sills are all included in our 4-in-1 clean, so the whole window gets looked after.
+
+Is your view ready for summer? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #beachhouse #cleanwindows`,{slides:S('img/w8-beach',4)}),
+ C('reel','Wed 30 Dec','img/reel-street-quiz-josch.jpg',`Street quiz: window cleaner edition 🧽
+
+Meet Josch from the Cloud 9 team. We stopped him between jobs and asked three quick questions.
+
+Two happy customers down already, and the best part of his day? Seeing their reactions to sparkling clean windows.
+
+His number one tip: be a perfectionist. Every mark, every spot, and a final look around so the customer is 100% happy.
+
+How many did you guess right? Comment your score out of 3 👇
+
+#windowcleaning #sydney #cloud9windowcleaning #cleanwindows`,{video:'img/reel-street-quiz-josch.mp4'}),
+ C('carousel','Thu 31 Dec','img/w8-reviews-1.jpg',`Kind words to finish 2026. 💙
+
+Thank you Angela, Heather and Connie. Kai and Max will love reading these.
+
+Reviews like yours are the best way to end the year, and we can't wait to see you all again in 2027.
+
+Want clear glass for the new year? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w8-reviews',4)}),
+ C('photo','Fri 1 Jan','img/w8-new-year.jpg',`Happy New Year, Sydney. ✨
+
+Here's to a crystal clear 2027. Thank you for a wonderful year, we can't wait to see you again.
+
+From all of us at Cloud 9 Window Cleaning.
+
+#cloud9windowcleaning #sydneywindowcleaning #happynewyear #sydney`),
  C('carousel','Sat 2 Jan','img/w6-plans-1.jpg',`Clean windows, all year round. ✨
 
 Our maintenance plans keep your glass looking its best between visits.
@@ -808,6 +875,146 @@ Triannual and biannual (every 4 or 6 months): free Cloud 9 Rainblock Tech, a 14-
 Which plan suits your home? Ask our team for your quote: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaning #windowcleaning #maintenanceplan`,{slides:S('img/w6-plans',4)}),
+ C('carousel','Sun 3 Jan','img/w8-streak-1.jpg',`Why your windows always streak 🤔
+
+Tap water carries dissolved minerals. When the water dries, the minerals stay behind as spots.
+
+Cleaning in direct sun dries the cleaner before it can be wiped off, so the residue shows as streaks.
+
+Pure (deionised) water has no minerals. It picks up dirt and dries without spots.
+
+Pro tip: clean in the shade or on a cloudy day. Slower drying gives a cleaner finish.
+
+Want it done properly? Book Cloud 9 on 0485 013 333 or at cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #windowcleaningsydney #streakfreewindows`,{slides:S('img/w8-streak',6)}),
+];
+/* ---------- coming up: 4 to 10 Jan, 11 to 15 Jan ---------- */
+const W9=[
+ C('reel','Mon 4 Jan','img/reel-new-year-clear-view.jpg',`New year, clear view. ✨
+
+Every pane wiped by hand, every corner given a second look, until the sky comes back in the glass.
+
+It's a simple way to make the whole home feel fresh for 2027.
+
+Book your first clean of the year: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #newyear #cleanwindows`,{video:'img/reel-new-year-clear-view.mp4'}),
+ C('carousel','Tue 5 Jan','img/w9-new-home-1.jpg',`New home? Start with clear glass. 🏡
+
+The best time to clean the windows is before the furniture goes in, while every pane is easy to reach.
+
+One clean covers four parts: glass, frames, tracks and sills.
+
+You settle in. We'll do the glass.
+
+Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #newhome #sydneyhomes`,{slides:S('img/w9-new-home',4)}),
+ C('reel','Wed 6 Jan','img/reel-pool-fence-by-hand.jpg',`It's pool fence day. 🏊
+
+Wiped down by hand, edges and corners too, so all you see is the pool.
+
+We clean glass pool fences and balustrades across the North Shore, Northern Beaches, Sutherland Shire and beyond.
+
+Book yours: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #poolfence #glassbalustrade #sydneywindowcleaning`,{video:'img/reel-pool-fence-by-hand.mp4'}),
+ C('photo','Thu 7 Jan','img/w9-gordon.jpg',`"Very quick and efficient." ⭐⭐⭐⭐⭐
+
+"Kai came and did my windows on a quarterly plan. Very quick and efficient. Would recommend"
+- Gordon K., Google review
+
+Thank you, Gordon! With a view like that, we understand why the glass matters.
+
+Ask us about a quarterly plan: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #googlereviews #cleanwindows`),
+ C('carousel','Fri 8 Jan','img/w9-visit-1.jpg',`What happens on a Cloud 9 visit? Here's how it goes.
+
+Punctual and fully equipped, we arrive ready to start.
+
+Then the clean. We scrub off the dirt and grime, finish the glass streak-free, and detail the frames, sills and corners.
+
+To finish, Rainblock Tech: a protective coating that repels water and dirt. It's free on our maintenance plans.
+
+Matt, Alexis and Killian are just a few of the friendly faces on our team. Swipe to see what our clients say about them.
+
+Ready for windows cleaned properly? Call 0485 013 333 or book at cloud9windowcleaning.com.au ✨
+
+#cloud9windowcleaning #sydneywindowcleaning #windowcleaningsydney #northshoresydney`,{slides:S('img/w9-visit',6)}),
+ C('carousel','Sat 9 Jan','img/w9-listing-1.jpg',`Selling or renting? Listing photos start with clear glass.
+
+Today the first viewing happens online. People scroll the photos before they book an inspection.
+
+Windows show up in almost every shot. With the sun behind the glass, dust and water spots show clearly on camera.
+
+Before photo day, we take care of the glass: our 4-in-1 window deep clean, frames, tracks and sills, glass balustrades and pool fences.
+
+Bright rooms. Clear views. Ready for listing day.
+
+Book your clean before the photographer: 0485 013 333 or cloud9windowcleaning.com.au ✨
+
+#Cloud9WindowCleaning #SydneyRealEstate #WindowCleaningSydney #ListingReady`,{slides:S('img/w9-listing',5)}),
+ C('photo','Sun 10 Jan','img/w9-how-often.jpg',`How often should windows be cleaned?
+
+It depends on the home. Salt air, trees, a pool or a busy road all make glass dirty sooner.
+
+That's why we have three plans:
+Quarterly: every 3 months
+Triannual: 3 times a year
+Biannual: twice a year
+
+Not sure which one suits you? Tell us about your home and we'll help you choose: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #maintenanceplan #cleanwindows`),
+];
+const W10=[
+ C('reel','Mon 11 Jan','img/reel-two-cleaners.jpg',`Two cleaners. One window. 💙
+
+Some call it too much. We call it teamwork.
+
+Tag the person you'd trust with the other end of the cloth.
+
+Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #teamwork #windowcleaner`,{video:'img/reel-two-cleaners.mp4'}),
+ C('carousel','Tue 12 Jan','img/w10-pool-fence-1.jpg',`Why do pool fences go cloudy? 🏊
+
+Every splash dries on the glass in the sun. The water disappears, but its minerals stay behind as cloudy spots.
+
+Swipe to see the same fence before and after our clean.
+
+Clear fence, better swim. Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #poolfence #glassbalustrade #sydneywindowcleaning`,{slides:S('img/w10-pool-fence',4)}),
+ C('reel','Wed 13 Jan','img/reel-harbour-house.jpg',`Harbour view, and all that glass. 🌊
+
+Every balustrade one by one, then the doors, tracks and all.
+
+When the view is this good, the glass should disappear.
+
+Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #glassbalustrade #sydneyharbour`,{video:'img/reel-harbour-house.mp4'}),
+ C('carousel','Thu 14 Jan','img/w10-reviews-1.jpg',`New year, new kind words. 💙
+
+Thank you Cherrie, Christine and Rita. Rohan, Josch and Max will be so happy to read these.
+
+Glass roofs, upstairs windows, skylights: if it's glass, we love making it shine.
+
+Your windows could be next. Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w10-reviews',4)}),
+ C('photo','Fri 15 Jan','img/w10-skylight.jpg',`Your skylight is a window too. ☁️
+
+Leaves and dust settle up there, where you rarely look. Then one day the room just feels a little darker.
+
+This is the same kind of clean we give your windows, a little closer to the sky.
+
+Ask us to add your skylights to your next clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #skylight #sydneywindowcleaning #cleanwindows`),
 ];
 /* reserved for later, hidden from the planner for now */
 const RESERVED=[
@@ -834,9 +1041,12 @@ We clean windows, frames, tracks and sills, so the whole window is clean, not ju
 /* cover picker: remember the chosen cover in this browser */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-for(const p of [...NEXT,...DEC,...W5,...W6,...W7,...JAN]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
+for(const p of [...NEXT,...DEC,...W5,...W6,...W7,...W8,...W9,...W10]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
+ 'ig-dec':[...W8].reverse().concat([...W7].reverse().slice(0,2)),
+ 'ig-w9':[...W9].reverse().concat([...W8].reverse().slice(0,2)),
+ 'ig-w10':[...W10].reverse().concat([...W9].reverse().slice(0,1)),
+ 'ig-w7':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
  'ig-w6':[...W6].reverse().concat([...W5].reverse().slice(0,2)),
  'ig-w5':[...W5].reverse().concat([...DEC].reverse().slice(0,2)),
  'ig-w4':[...DEC].reverse().concat(['Sun 29 Nov','Sat 28 Nov'].map(d=>NEXT.find(p=>p.day===d)).filter(Boolean)),
@@ -854,7 +1064,7 @@ function dayOf(g,i){return (SLOTDAY[g]&&SLOTDAY[g][i])||GRIDS[g][i].day}
 
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W7.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W8.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
  $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=()=>openPost(b.dataset.g,+b.dataset.i)});
 }
 for(const id of Object.keys(GRIDS))renderGrid(id);
@@ -1100,6 +1310,87 @@ Salt also holds moisture, so over time it can leave build-up in the tracks and m
 Our team cleans the glass, frames, tracks and sills, plus glass balustrades, across the North Shore, Northern Beaches and Sutherland Shire. Regular quarterly, triannual or biannual maintenance plans keep the salt from building up and the ocean view clear.
 
 #NorthernBeaches #Sydney #WindowCleaning`},
+ {date:'Fri 1 Jan',tag:'Image post',type:'New Year',img:LIMG+'post-jan01-new-year.jpg?v=1',
+  cap:`Here's to a clear 2027.
+
+Happy New Year from everyone at Cloud 9.
+
+Thank you to the homeowners across Sydney who opened their doors to our team in 2026, and to the people on our crew who looked after every one of those homes.
+
+We're looking forward to seeing you again this year.
+
+#HappyNewYear #Sydney #Teamwork`},
+ {date:'Mon 4 Jan',tag:'Image post',type:'Maintenance plans',img:LIMG+'post-jan04-plans.jpg?v=1',
+  cap:`Three plans, clear glass all year.
+
+Regular care keeps windows clear between visits, and takes one more job off the household list.
+
+Quarterly: every 3 months, with 365-day unlimited touch-ups, hard water spot removal and free Cloud 9 Rainblock Tech.
+
+Triannual and biannual: 3 times or twice a year, with a 14-day rain warranty, hard water spot removal and free Cloud 9 Rainblock Tech.
+
+To find the plan that suits your home, call 0485 013 333 or visit cloud9windowcleaning.com.au
+
+#HomeCare #PropertyMaintenance #Sydney`},
+ {date:'Wed 6 Jan',tag:'Image post',type:'How we work',img:LIMG+'post-jan06-every-visit.jpg?v=1',
+  cap:`What happens when our team cleans your windows?
+
+First we scrub, so dirt, grime and stubborn residue come off the glass.
+
+Then we clean with pure deionised water. It has no minerals to leave behind, so the glass dries clear.
+
+And we finish the detail: frames, tracks and sills are cleaned too.
+
+The same steps, in every home.
+
+#WindowCleaning #QualityService #Sydney`},
+ {date:'Fri 8 Jan',tag:'Image post',type:'Property insight',img:LIMG+'post-jan08-listing.jpg?v=1',
+  cap:`Listing photos start with clear glass.
+
+Most buyers see a home online before they book an inspection, and windows show up in almost every shot. With the sun behind the glass, dust and water spots show clearly on camera.
+
+Before photo day, our team can clean the windows, frames, tracks and sills, plus glass balustrades and pool fences.
+
+If you work in property, we'd love to help get your next listing ready: 0485 013 333.
+
+#RealEstate #PropertyMarketing #Sydney`},
+ {date:'Mon 11 Jan',tag:'Document carousel',type:'On the job',doc:'A coastal home, cleaned top to bottom',
+  imgs:[1,2,3,4].map(i=>LIMG+`post-jan11-coastal-${i}.jpg?v=1`),
+  cap:`A coastal home, cleaned top to bottom.
+
+Homes that face the sea get the best views in Sydney, and the most salt on the glass.
+
+On this one, our team looked after tall panes on more than one level, with glass, frames, tracks and sills cleaned together.
+
+The result is simple: you see the ocean, not the window.
+
+#CoastalLiving #WindowCleaning #Sydney`},
+ {date:'Wed 13 Jan',tag:'Image post',type:'Industry insight',img:LIMG+'post-jan13-streaks.jpg?v=1',
+  cap:`Why do windows streak, even after a careful clean?
+
+Two common reasons:
+
+Tap water carries dissolved minerals. When it dries, the minerals stay on the glass as spots.
+
+Direct sun dries the cleaner before it can be wiped off, so the residue shows as streaks.
+
+Our team cleans with pure deionised water, which leaves no minerals behind.
+
+A tip for home: clean in the shade or on a cloudy day. Slower drying gives a better finish.
+
+#WindowCleaning #HomeCare #Sydney`},
+ {date:'Fri 15 Jan',tag:'Image post',type:'Client reviews',img:LIMG+'post-jan15-clients.jpg?v=1',
+  cap:`In our clients' own words.
+
+"Professional, courteous and meticulous."
+"Very quick and efficient."
+"Windows are shining now."
+
+Three Google reviews from three Sydney homes. We share every one of them with the team, because they are the people who earn them.
+
+Thank you to everyone who takes a minute to leave a review.
+
+#CustomerExperience #Teamwork #Sydney`},
 ];
 const LIDAN=[
  {date:'Tue 15 Dec',tag:'Photo post',type:'Year in review',img:LIMG+'dan-3-team-full.jpg?v=1',wide:true,
@@ -1171,18 +1462,18 @@ Proud of the crew. Swipe for a normal day on the job.
 (function(){
  const MO={Nov:10,Dec:11,Jan:12,Feb:13,Mar:14,Apr:15},dk=d=>{const [,n,m]=d.split(' ');return MO[m]*100+ +n};
  LIP.sort((a,b)=>dk(a.date)-dk(b.date));
- const st=p=>dk(p.date)<1107||['Mon 7 Dec'].includes(p.date);
+ const st=p=>dk(p.date)<1126?'Posted':dk(p.date)<=1130?'Scheduled':'Planned';
  const inW=(a,b)=>LIP.filter(p=>dk(p.date)>=a&&dk(p.date)<=b);
  const CO=`<div class="lia"><img src="img/logo-blue.png" alt="Cloud 9"></div><div class="who"><b>Cloud 9 Window Cleaning</b>Window cleaning · Sydney, NSW<br>Now · 🌐</div>`;
  const DN=`<div class="lia dan"><img src="${LIMG}dan-avatar.jpg?v=2" alt="Daniel Vincent"></div><div class="who"><b>Daniel Vincent</b>Founder &amp; Owner, Cloud 9 Window Cleaning<br>Now · 🌐</div>`;
- [[inW(1118,1131),'#li-feed',CO],[inW(1107,1113),'#li-w5',CO],[inW(1030,1106),'#li-w4',CO],[inW(1023,1029),'#li-w3',CO],[LIDAN,'#li-dan',DN]].forEach(([L,sel,who])=>{
+ [[inW(1128,1203),'#li-feed',CO],[inW(1204,1210),'#li-w9',CO],[inW(1211,1217),'#li-w10',CO],[inW(1121,1127),'#li-w7',CO],[inW(1114,1120),'#li-w6',CO],[inW(1107,1113),'#li-w5',CO],[inW(1030,1106),'#li-w4',CO],[inW(1023,1029),'#li-w3',CO],[LIDAN,'#li-dan',DN]].forEach(([L,sel,who])=>{
  const f=$(sel);
  L.forEach((p,k)=>{
   const media=p.imgs?`<div class="lid${p.gal?' gal':''}"><div class="bar"><b>${p.doc||''}</b><span class="pg">1 / ${p.imgs.length}</span></div><div class="trk">${p.imgs.map((u,i)=>`<img src="${u}" alt="Slide ${i+1}" loading="lazy">`).join('')}</div><button class="nv p" aria-label="Previous" disabled>&#8249;</button><button class="nv n" aria-label="Next">&#8250;</button></div>`
    :p.video?`<div class="liv"><img src="${p.video}" alt="${p.type}" loading="lazy"><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div><span class="dur">${p.dur}</span></div>`
    :`<div class="lim${p.wide?' wide':''}"><img src="${p.img}" alt="${p.type}" loading="lazy"></div>`;
   const el=document.createElement('article');el.className='lic';
-  el.innerHTML=`<div class="lit"><b style="color:#2F6BFF">${k+1}</b> ${p.tag} · ${p.type}<span class="dt">${L===LIDAN?'':`<span class="listat${st(p)?'':' sc'}">${st(p)?'Posted':'Scheduled'}</span>`}${p.date} · 8:00 AM</span></div>
+  el.innerHTML=`<div class="lit"><b style="color:#2F6BFF">${k+1}</b> ${p.tag} · ${p.type}<span class="dt">${L===LIDAN?'':`<span class="listat${st(p)==='Posted'?'':' sc'}">${st(p)}</span>`}${p.date} · 8:00 AM</span></div>
    <div class="lih">${who}<span class="fl">+ Follow</span></div>
    ${p.opts?`<div class="liopts">${Object.keys(p.opts).map((o,i)=>`<button data-o="${o}"${i?'':' class="on"'}>Caption ${o}</button>`).join('')}</div>`:''}<div class="licap"></div>${media}
    <div class="liacts"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>`;

@@ -177,8 +177,15 @@ body.editing .ek:focus{outline:2px solid #2F6BFF;background:#F4F7FF}
       <tr><td>Fri 25 Dec</td><td>Merry Christmas from our team</td></tr>
       <tr><td>Mon 28 Dec</td><td>The team behind every clean</td></tr>
       <tr><td>Wed 30 Dec</td><td>Living by the beach? Your glass feels it</td></tr>
+      <tr><td>Fri 1 Jan</td><td>Happy New Year from the Cloud 9 team</td></tr>
+      <tr><td>Mon 4 Jan</td><td>Three plans, clear glass all year</td></tr>
+      <tr><td>Wed 6 Jan</td><td>What we do on every visit</td></tr>
+      <tr><td>Fri 8 Jan</td><td>Listing photos start with clear glass</td></tr>
+      <tr><td>Mon 11 Jan</td><td>A coastal home, cleaned top to bottom (carousel)</td></tr>
+      <tr><td>Wed 13 Jan</td><td>Why windows streak</td></tr>
+      <tr><td>Fri 15 Jan</td><td>In our clients' own words</td></tr>
     </table>
-    <p class="small">All posts at 8:00 AM Sydney time. 18 to 30 December are scheduled on LinkedIn. The James welcome goes out on Monday 30 November. New posts get added every week to keep the Monday, Wednesday, Friday rhythm.</p>
+    <p class="small">All posts at 8:00 AM Sydney time. 18 to 30 December are scheduled on LinkedIn. 1 to 15 January are ready to schedule. The James welcome goes out on Monday 30 November. New posts get added every week to keep the Monday, Wednesday, Friday rhythm.</p>
   </div>
 </div>
 <main class="feed feed2" id="feed"></main>
@@ -371,6 +378,87 @@ Salt also holds moisture, so over time it can leave build-up in the tracks and m
 Our team cleans the glass, frames, tracks and sills, plus glass balustrades, across the North Shore, Northern Beaches and Sutherland Shire. Regular quarterly, triannual or biannual maintenance plans keep the salt from building up and the ocean view clear.
 
 #NorthernBeaches #Sydney #WindowCleaning`},
+ {date:'Fri 1 Jan',tag:'Image post',type:'New Year',img:'img/post-jan01-new-year.jpg?v=1',
+  cap:`Here's to a clear 2027.
+
+Happy New Year from everyone at Cloud 9.
+
+Thank you to the homeowners across Sydney who opened their doors to our team in 2026, and to the people on our crew who looked after every one of those homes.
+
+We're looking forward to seeing you again this year.
+
+#HappyNewYear #Sydney #Teamwork`},
+ {date:'Mon 4 Jan',tag:'Image post',type:'Maintenance plans',img:'img/post-jan04-plans.jpg?v=1',
+  cap:`Three plans, clear glass all year.
+
+Regular care keeps windows clear between visits, and takes one more job off the household list.
+
+Quarterly: every 3 months, with 365-day unlimited touch-ups, hard water spot removal and free Cloud 9 Rainblock Tech.
+
+Triannual and biannual: 3 times or twice a year, with a 14-day rain warranty, hard water spot removal and free Cloud 9 Rainblock Tech.
+
+To find the plan that suits your home, call 0485 013 333 or visit cloud9windowcleaning.com.au
+
+#HomeCare #PropertyMaintenance #Sydney`},
+ {date:'Wed 6 Jan',tag:'Image post',type:'How we work',img:'img/post-jan06-every-visit.jpg?v=1',
+  cap:`What happens when our team cleans your windows?
+
+First we scrub, so dirt, grime and stubborn residue come off the glass.
+
+Then we clean with pure deionised water. It has no minerals to leave behind, so the glass dries clear.
+
+And we finish the detail: frames, tracks and sills are cleaned too.
+
+The same steps, in every home.
+
+#WindowCleaning #QualityService #Sydney`},
+ {date:'Fri 8 Jan',tag:'Image post',type:'Property insight',img:'img/post-jan08-listing.jpg?v=1',
+  cap:`Listing photos start with clear glass.
+
+Most buyers see a home online before they book an inspection, and windows show up in almost every shot. With the sun behind the glass, dust and water spots show clearly on camera.
+
+Before photo day, our team can clean the windows, frames, tracks and sills, plus glass balustrades and pool fences.
+
+If you work in property, we'd love to help get your next listing ready: 0485 013 333.
+
+#RealEstate #PropertyMarketing #Sydney`},
+ {date:'Mon 11 Jan',tag:'Document carousel',type:'On the job',doc:'A coastal home, cleaned top to bottom',
+  imgs:[1,2,3,4].map(i=>`img/post-jan11-coastal-${i}.jpg?v=1`),
+  cap:`A coastal home, cleaned top to bottom.
+
+Homes that face the sea get the best views in Sydney, and the most salt on the glass.
+
+On this one, our team looked after tall panes on more than one level, with glass, frames, tracks and sills cleaned together.
+
+The result is simple: you see the ocean, not the window.
+
+#CoastalLiving #WindowCleaning #Sydney`},
+ {date:'Wed 13 Jan',tag:'Image post',type:'Industry insight',img:'img/post-jan13-streaks.jpg?v=1',
+  cap:`Why do windows streak, even after a careful clean?
+
+Two common reasons:
+
+Tap water carries dissolved minerals. When it dries, the minerals stay on the glass as spots.
+
+Direct sun dries the cleaner before it can be wiped off, so the residue shows as streaks.
+
+Our team cleans with pure deionised water, which leaves no minerals behind.
+
+A tip for home: clean in the shade or on a cloudy day. Slower drying gives a better finish.
+
+#WindowCleaning #HomeCare #Sydney`},
+ {date:'Fri 15 Jan',tag:'Image post',type:'Client reviews',img:'img/post-jan15-clients.jpg?v=1',
+  cap:`In our clients' own words.
+
+"Professional, courteous and meticulous."
+"Very quick and efficient."
+"Windows are shining now."
+
+Three Google reviews from three Sydney homes. We share every one of them with the team, because they are the people who earn them.
+
+Thank you to everyone who takes a minute to leave a review.
+
+#CustomerExperience #Teamwork #Sydney`},
 ];
 const MO={Nov:10,Dec:11,Jan:12,Feb:13,Mar:14,Apr:15};const dk=d=>{const [,n,m]=d.split(' ');return MO[m]*100+ +n};POSTS.sort((a,b)=>dk(a.date)-dk(b.date));POSTS.forEach(p=>p.time='8:00 AM');
 const DAN=[
