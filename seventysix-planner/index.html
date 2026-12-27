@@ -303,6 +303,7 @@ body.kim .st-row figcaption b{font-size:22px}
 .wk2top p{color:#4A423D;max-width:640px;margin:8px auto 0}
 .w2extra{display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:10px}
 .w2extra .t{border-radius:6px}
+.wrap .w2extra.inout.three{grid-template-columns:repeat(3,minmax(0,220px))}.wrapnote{background:#fff;border:1px solid var(--line);border-left:3px solid var(--green);padding:12px 16px;margin:0 0 16px;max-width:700px;color:#4A423D}
 .w2extra.inout{grid-template-columns:repeat(6,minmax(0,1fr))}.w2extra.inout .t:after{content:attr(data-n);position:absolute;left:6px;top:6px;background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px}@media(max-width:700px){.w2extra.inout{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tmk{position:absolute;left:6px;bottom:6px;background:#2F3B2F;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px}
 .pm .tomake{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(47,59,47,.92);color:#fff;text-align:center;padding:14px 20px;border-radius:10px;font-weight:700;font-size:15px;line-height:1.3}.pm .tomake small{font-weight:400;font-size:12.5px}
@@ -345,7 +346,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
  <div class="name">Seventy Six Salon</div>
  <div class="sub">Chelmsford · Great Dunmow</div>
  <h1>Your Week<br>28 December to 3 January</h1>
- <p>Hi Kimmy! Here is the new week, Monday 28 December to Sunday 3 January. Monday's, Tuesday's and Wednesday's posts for both salons, and Thursday's, Friday's and Sunday's Chelmsford posts are ready, and the rest is coming soon. Tap anything to see it big. There is also <a href="#profile" style="color:var(--green)">an idea for your Instagram profiles</a> at the end.</p>
+ <p>Hi Kimmy! Here is the new week, Monday 28 December to Sunday 3 January. Monday's, Tuesday's and Wednesday's posts for both salons, and Thursday's, Friday's and Sunday's Chelmsford posts are ready, and the rest is coming soon. Tap anything to see it big. New: please pick your favourite 2026 Wrapped design for <a href="#wrapped-c" style="color:var(--green)">Chelmsford</a> and <a href="#wrapped-d" style="color:var(--green)">Dunmow</a>. There is also <a href="#profile" style="color:var(--green)">an idea for your Instagram profiles</a> at the end.</p>
  <div class="for">Prepared for Kimmy</div>
  <div class="by">by Maria · The Maria Office</div>
 </div></section>
@@ -366,6 +367,13 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
   <p style="color:#4A423D;margin:4px 0 14px">One of these goes on the Chelmsford feed. Tap a design, then swipe through its slides. Let Maria know which number you like best.</p>
   <div class="w2extra inout" id="w2extra-c"></div>
 </section>
+<section class="wrap sec" id="wrapped-c">
+  <div class="caps">Pick your favourite · Chelmsford</div>
+  <h2>2026 Wrapped · 3 designs</h2>
+  <p style="color:#4A423D;margin:4px 0 14px">Our year in numbers, for the Chelmsford feed. Tap a design, then swipe through its slides. Let Maria know which number you like best.</p>
+  <div class="wrapnote"><b>The numbers are estimates for now.</b> Before we post, please send Maria the real ones: appointments, services, minutes in our chairs, colours, highlights and balayage, blowdrys, extensions, busiest day and top 5 colours.</div>
+  <div class="w2extra inout three" id="w2wrap-c"></div>
+</section>
 <section class="wrap sec" id="stories">
   <div class="caps">Stories · Chelmsford</div>
   <h2>Chelmsford stories · 28 December to 3 January</h2>
@@ -382,6 +390,13 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
   </div>
   <div class="side"><div class="dunplan" id="w2plan-d"></div></div>
 </div>
+<section class="wrap sec" id="wrapped-d">
+  <div class="caps">Pick your favourite · Great Dunmow</div>
+  <h2>2026 Wrapped · 3 designs</h2>
+  <p style="color:#4A423D;margin:4px 0 14px">Our year in numbers, for the Great Dunmow feed. Tap a design, then swipe through its slides. Let Maria know which number you like best.</p>
+  <div class="wrapnote"><b>The numbers are estimates for now.</b> Before we post, please send Maria the real ones: appointments, services, minutes in our chairs, colours, highlights and balayage, blowdrys, extensions, busiest day and top 5 colours. Please also confirm that Dunmow opened in June.</div>
+  <div class="w2extra inout three" id="w2wrap-d"></div>
+</section>
 <section class="wrap sec" id="stories-dun">
   <div class="caps">Stories · Great Dunmow</div>
   <h2>Great Dunmow stories · 28 December to 3 January</h2>
@@ -402,6 +417,9 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 .pf-hl .pf-im{width:100%;height:100%;border-radius:50%;object-fit:cover}.pf-hl i:empty::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#efefef}
 .pf-hl em{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%}.pf-hl em img{height:34px}
 .pf-hl span{display:block;margin-top:5px;font-size:11px;color:#262626;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-hl[hidden]{display:none}
+.pf-bd{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;border-top:1px solid var(--line);padding:12px 0 4px}.pf-bd>b{grid-column:1/-1;font-weight:600;font-size:14px}.pf-bd .pf-hl{padding:4px 0 10px}.pf-bd .pf-hl>div{width:76px}.pf-bd .pf-hl i{width:72px;height:72px}
+@media(max-width:760px){.pf-bd{grid-template-columns:minmax(0,1fr)}.pf-bd .pf-hl{gap:4px}.pf-bd .pf-hl>div{width:62px}.pf-bd .pf-hl i{width:58px;height:58px}}
 .pf-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pf-act button{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:30px;padding:8px 16px;font-weight:600;font-size:13.5px}
 .pf-act button.on{background:var(--green);color:#fff}.pf-act .cp{border-color:var(--line);color:var(--black)}
@@ -415,33 +433,25 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 </style>
 <!-- Instagram profile proposal (Maria, 27 Dec 2026): name, bio, highlights. On Kimmy's planner since 27 Dec (Maria). -->
 <section class="wrap sec pf" id="profile">
-  <div class="caps">Pick your favourite · Instagram profile</div>
-  <h2>A clearer profile for both salons</h2>
-  <p class="lead">Here is an idea for a new name, bio and highlights. Tap Bio 1 or Bio 2 to see each one, then let Maria know which you like best and anything you want to change. Nothing has changed on Instagram.</p>
+  <div class="caps">Instagram profile · idea</div>
+  <h2>A new name and highlights for both salons</h2>
+  <p class="lead">Here is an idea for a new name and highlights. The bio stays as it is. Let Maria know what you think and anything you want to change. Nothing has changed on Instagram.</p>
   <div class="pf-salon" data-s="c"><h3 class="serif">Chelmsford</h3>
-  <div class="pf-two"><div class="pf-ph"><div class="pf-tag">Now</div><div class="ig-head"><div class="av" style="background:#000"><img src="img/logo-white.png" alt=""></div><div><b>seventysixsalon</b><div class="pf-st"><span><b>1,489</b>posts</span><span><b>2,505</b>followers</span><span><b>902</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">SEVENTYSIX | CHELMSFORD SALON</b><div>HAIR • MAKEUP • BRIDAL ( CM6 1QT )<br>Owner <span class="at">@hair_bykimberley</span> <span class="at">@seventysixsalon_dunmow</span><br>🎨 Colour Experts<br>👰 Bridal Hair &amp; Makeup <span class="at">@seventysixbridal</span></div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>book.heygoldie.com/Seventy-six-salon and 3 more</span></div><div class="pf-hl"><div><i><img class=pf-im src=img/profile/c-aftercare.jpg alt=></i><span>Aftercare</span></div><div><i><img class=pf-im src=img/profile/c-team-76.jpg alt=></i><span>Team 76</span></div><div><i><img class=pf-im src=img/profile/c-policy.jpg alt=></i><span>Policy</span></div><div><i><img class=pf-im src=img/profile/c-bridal-makeup.jpg alt=></i><span>Bridal Makeup</span></div><div><i></i><span>The Salon</span></div><div><i><img class=pf-im src=img/profile/c-find-us.jpg alt=></i><span>Find us</span></div></div></div><div class="pf-ph new"><div class="pf-tag">Proposed</div><div class="ig-head"><div class="av" style="background:#000"><img src="img/logo-white.png" alt=""></div><div><b>seventysixsalon</b><div class="pf-st"><span><b>1,489</b>posts</span><span><b>2,505</b>followers</span><span><b>902</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">Seventy Six | Chelmsford Hair &amp; Makeup Salon</b><div class="pf-b" data-b="0">Colour, cuts, extensions, makeup &amp; bridal<br>⭐ 69 client reviews<br>🖤 Owner <span class="at">@hair_bykimberley</span><br>📍 CM6 1QT · <span class="at">@seventysixsalon_dunmow</span><br>👇 Book on WhatsApp</div><div class="pf-b" data-b="1" hidden>Hair that feels like you 🖤<br>Colour, extensions, makeup &amp; bridal<br>By <span class="at">@hair_bykimberley</span> &amp; team<br>📍 CM6 1QT · <span class="at">@seventysixsalon_dunmow</span><br>👇 Book on WhatsApp</div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>wa.me/447432027611 and more</span></div><div class="pf-hl"><div><i><em style="background:#EFE6E0"><img src="img/logo-black.png" alt=""></em></i><span>Start Here</span></div><div><i><em style="background:#EFE6E0"><img src="img/logo-black.png" alt=""></em></i><span>Extensions</span></div><div><i><em style="background:#EFE6E0"><img src="img/logo-black.png" alt=""></em></i><span>Makeup</span></div><div><i><em style="background:#EFE6E0"><img src="img/logo-black.png" alt=""></em></i><span>Reviews</span></div><div><i><em style="background:#EFE6E0"><img src="img/logo-black.png" alt=""></em></i><span>Book</span></div></div></div></div>
-  <div class="pf-act"><button class="on" data-pick="0">Bio 1 · with proof</button><button data-pick="1">Bio 2 · warmer</button></div>
+  <div class="pf-two"><div class="pf-ph"><div class="pf-tag">Now</div><div class="ig-head"><div class="av" style="background:#000"><img src="img/logo-white.png" alt=""></div><div><b>seventysixsalon</b><div class="pf-st"><span><b>1,489</b>posts</span><span><b>2,505</b>followers</span><span><b>902</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">SEVENTYSIX | CHELMSFORD SALON</b><div>HAIR • MAKEUP • BRIDAL ( CM6 1QT )<br>Owner <span class="at">@hair_bykimberley</span> <span class="at">@seventysixsalon_dunmow</span><br>🎨 Colour Experts<br>👰 Bridal Hair &amp; Makeup <span class="at">@seventysixbridal</span></div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>book.heygoldie.com/Seventy-six-salon and 3 more</span></div><div class="pf-hl"><div><i><img class=pf-im src=img/profile/c-aftercare.jpg alt=></i><span>Aftercare</span></div><div><i><img class=pf-im src=img/profile/c-team-76.jpg alt=></i><span>Team 76</span></div><div><i><img class=pf-im src=img/profile/c-policy.jpg alt=></i><span>Policy</span></div><div><i><img class=pf-im src=img/profile/c-bridal-makeup.jpg alt=></i><span>Bridal Makeup</span></div><div><i></i><span>The Salon</span></div><div><i><img class=pf-im src=img/profile/c-find-us.jpg alt=></i><span>Find us</span></div></div></div><div class="pf-ph new"><div class="pf-tag">Proposed</div><div class="ig-head"><div class="av" style="background:#000"><img src="img/logo-white.png" alt=""></div><div><b>seventysixsalon</b><div class="pf-st"><span><b>1,489</b>posts</span><span><b>2,505</b>followers</span><span><b>902</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">Seventy Six | Chelmsford Hair &amp; Makeup Salon</b><div>HAIR • MAKEUP • BRIDAL ( CM6 1QT )<br>Owner <span class="at">@hair_bykimberley</span> <span class="at">@seventysixsalon_dunmow</span><br>🎨 Colour Experts<br>👰 Bridal Hair &amp; Makeup <span class="at">@seventysixbridal</span></div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>book.heygoldie.com/Seventy-six-salon and 3 more</span></div><div class="pf-hl" data-o="1"><div><i><img class=pf-im src="img/profile/covers/c1.png" alt=""></i><span>Start Here</span></div><div><i><img class=pf-im src="img/profile/covers/c1.png" alt=""></i><span>Extensions</span></div><div><i><img class=pf-im src="img/profile/covers/c1.png" alt=""></i><span>Makeup</span></div><div><i><img class=pf-im src="img/profile/covers/c1.png" alt=""></i><span>Reviews</span></div><div><i><img class=pf-im src="img/profile/covers/c1.png" alt=""></i><span>Book</span></div></div></div></div>
+  
 </div>
   <div class="pf-salon" data-s="d"><h3 class="serif">Great Dunmow</h3>
-  <div class="pf-two"><div class="pf-ph"><div class="pf-tag">Now</div><div class="ig-head"><div class="av" style="background:#fff"><img src="img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><div class="pf-st"><span><b>171</b>posts</span><span><b>611</b>followers</span><span><b>45</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">SEVENTY SIX SALON DUNMOW</b><div>HAIR • MAKEUP • BRIDAL ( CM6 1BD )<br>Owner <span class="at">@hair_bykimberley</span> <span class="at">@seventysixsalon</span><br>🎨 Colour, Cut &amp; Extension specialists<br>🖤 Makeup &amp; Lessons<br>📞 07432027611</div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>book.heygoldie.com/Seventy-six-salon and 2 more</span></div><div class="pf-hl"><div><i><img class=pf-im src=img/profile/d-reno-bts.jpg alt=></i><span>RENO BTS</span></div><div><i><img class=pf-im src=img/profile/d-booking-links.jpg alt=></i><span>BOOKING LINKS</span></div><div><i><img class=pf-im src=img/profile/d-the-team.jpg alt=></i><span>THE TEAM</span></div></div></div><div class="pf-ph new"><div class="pf-tag">Proposed</div><div class="ig-head"><div class="av" style="background:#fff"><img src="img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><div class="pf-st"><span><b>171</b>posts</span><span><b>611</b>followers</span><span><b>45</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">Seventy Six | Dunmow Hair &amp; Makeup Salon</b><div class="pf-b" data-b="0">Colour, cuts, extensions, makeup &amp; bridal<br>⭐ 69 client reviews<br>🖤 Owner <span class="at">@hair_bykimberley</span><br>📍 CM6 1BD · <span class="at">@seventysixsalon</span><br>👇 Book on WhatsApp</div><div class="pf-b" data-b="1" hidden>Hair that feels like you 🖤<br>Colour, extensions, makeup &amp; bridal<br>By <span class="at">@hair_bykimberley</span> &amp; team<br>📍 CM6 1BD · <span class="at">@seventysixsalon</span><br>👇 Book on WhatsApp</div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>wa.me/447432027611 and more</span></div><div class="pf-hl"><div><i><em style="background:#2F4B3A"><img src="img/logo-white.png" alt=""></em></i><span>Start Here</span></div><div><i><em style="background:#2F4B3A"><img src="img/logo-white.png" alt=""></em></i><span>Extensions</span></div><div><i><em style="background:#2F4B3A"><img src="img/logo-white.png" alt=""></em></i><span>Makeup</span></div><div><i><em style="background:#2F4B3A"><img src="img/logo-white.png" alt=""></em></i><span>Reviews</span></div><div><i><em style="background:#2F4B3A"><img src="img/logo-white.png" alt=""></em></i><span>Book</span></div></div></div></div>
-  <div class="pf-act"><button class="on" data-pick="0">Bio 1 · with proof</button><button data-pick="1">Bio 2 · warmer</button></div>
+  <div class="pf-two"><div class="pf-ph"><div class="pf-tag">Now</div><div class="ig-head"><div class="av" style="background:#fff"><img src="img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><div class="pf-st"><span><b>171</b>posts</span><span><b>611</b>followers</span><span><b>45</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">SEVENTY SIX SALON DUNMOW</b><div>HAIR • MAKEUP • BRIDAL ( CM6 1BD )<br>Owner <span class="at">@hair_bykimberley</span> <span class="at">@seventysixsalon</span><br>🎨 Colour, Cut &amp; Extension specialists<br>🖤 Makeup &amp; Lessons<br>📞 07432027611</div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>book.heygoldie.com/Seventy-six-salon and 2 more</span></div><div class="pf-hl"><div><i><img class=pf-im src=img/profile/d-reno-bts.jpg alt=></i><span>RENO BTS</span></div><div><i><img class=pf-im src=img/profile/d-booking-links.jpg alt=></i><span>BOOKING LINKS</span></div><div><i><img class=pf-im src=img/profile/d-the-team.jpg alt=></i><span>THE TEAM</span></div></div></div><div class="pf-ph new"><div class="pf-tag">Proposed</div><div class="ig-head"><div class="av" style="background:#fff"><img src="img/logo-black.png" alt=""></div><div><b>seventysixsalon_dunmow</b><div class="pf-st"><span><b>171</b>posts</span><span><b>611</b>followers</span><span><b>45</b>following</span></div></div></div><div class="ig-bio"><b class="pf-nm">Seventy Six | Dunmow Hair &amp; Makeup Salon</b><div>HAIR • MAKEUP • BRIDAL ( CM6 1BD )<br>Owner <span class="at">@hair_bykimberley</span> <span class="at">@seventysixsalon</span><br>🎨 Colour, Cut &amp; Extension specialists<br>🖤 Makeup &amp; Lessons<br>📞 07432027611</div><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>book.heygoldie.com/Seventy-six-salon and 2 more</span></div><div class="pf-hl" data-o="1"><div><i><img class=pf-im src="img/profile/covers/d1.png" alt=""></i><span>Start Here</span></div><div><i><img class=pf-im src="img/profile/covers/d1.png" alt=""></i><span>Extensions</span></div><div><i><img class=pf-im src="img/profile/covers/d1.png" alt=""></i><span>Makeup</span></div><div><i><img class=pf-im src="img/profile/covers/d1.png" alt=""></i><span>Reviews</span></div><div><i><img class=pf-im src="img/profile/covers/d1.png" alt=""></i><span>Book</span></div></div></div></div>
+  
 </div>
   <h3 class="serif">Highlights, the same five for both salons</h3>
   <table><thead><tr><th>Highlight</th><th>What goes inside</th><th>Chelmsford, from</th><th>Dunmow, from</th></tr></thead><tbody><tr><th>Start Here</th><td data-l="What goes inside">Kimmy, the girls, both salons and where to find us</td><td data-l="Chelmsford, from">Team 76, The Salon, Find us</td><td data-l="Dunmow, from">The Team, Reno BTS</td></tr><tr><th>Extensions</th><td data-l="What goes inside">Nanos, tapes and wefts, colour matching and how to look after them</td><td data-l="Chelmsford, from">New, plus Aftercare</td><td data-l="Dunmow, from">New</td></tr><tr><th>Makeup</th><td data-l="What goes inside">1 to 1 lessons, party makeup and bridal, with the @seventysixbridal tag</td><td data-l="Chelmsford, from">Bridal Makeup, plus lessons</td><td data-l="Dunmow, from">New</td></tr><tr><th>Reviews</th><td data-l="What goes inside">The client review stories we have already made</td><td data-l="Chelmsford, from">New</td><td data-l="Dunmow, from">New</td></tr><tr><th>Book</th><td data-l="What goes inside">The WhatsApp link, what to send us and the cancellation policy</td><td data-l="Chelmsford, from">Policy, plus how to book</td><td data-l="Dunmow, from">Booking Links, plus the policy</td></tr></tbody></table>
   <h3 class="serif">Why change it</h3>
   <ul class="pf-why">
     <li><b>Name:</b> the words "hair" and "makeup" aren't in either name now. Adding them with the town helps people who search for a salon nearby.</li>
-    <li><b>Bio:</b> it says what we do, why to trust us, where we are and what to tap. The WhatsApp link goes first, above Goldie, and takes the place of the phone number on Dunmow. The @seventysixbridal tag moves from the Chelmsford bio to the Makeup highlight.</li>
-    <li><b>Highlights:</b> each one answers a question a new client has. Covers use the black logo for Chelmsford and the white logo for Dunmow.</li>
+    <li><b>Highlights:</b> each one answers a question a new client has. Covers are black for Chelmsford and white for Dunmow, the same as the profile pictures.</li>
   </ul>
 </section>
-<script>
-(()=>{const B={"c": ["Colour, cuts, extensions, makeup & bridal\n⭐ 69 client reviews\n🖤 Owner @hair_bykimberley\n📍 CM6 1QT · @seventysixsalon_dunmow\n👇 Book on WhatsApp", "Hair that feels like you 🖤\nColour, extensions, makeup & bridal\nBy @hair_bykimberley & team\n📍 CM6 1QT · @seventysixsalon_dunmow\n👇 Book on WhatsApp"], "d": ["Colour, cuts, extensions, makeup & bridal\n⭐ 69 client reviews\n🖤 Owner @hair_bykimberley\n📍 CM6 1BD · @seventysixsalon\n👇 Book on WhatsApp", "Hair that feels like you 🖤\nColour, extensions, makeup & bridal\nBy @hair_bykimberley & team\n📍 CM6 1BD · @seventysixsalon\n👇 Book on WhatsApp"]},N={"c": "Seventy Six | Chelmsford Hair & Makeup Salon", "d": "Seventy Six | Dunmow Hair & Makeup Salon"};
-document.querySelectorAll('.pf-salon').forEach(w=>{let k=0;const s=w.dataset.s;
- w.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{k=+b.dataset.pick;w.querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('on',x===b));w.querySelectorAll('.pf-b').forEach(x=>x.hidden=+x.dataset.b!==k);});
- w.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const l=b.dataset.copy==='name'?'Copy name':'Copy bio';let ok=true;try{await navigator.clipboard.writeText(b.dataset.copy==='name'?N[s]:B[s][k]);}catch(e){ok=false;}b.textContent=ok?'Copied':"Couldn't copy";setTimeout(()=>b.textContent=l,1500);});
-});})();
-</script>
 <div class="stbox" id="stbox"><button class="sx" aria-label="Close">×</button><button class="snav sprev" aria-label="Previous story">‹</button><img alt=""><video playsinline loop controls style="display:none"></video><button class="snav snext" aria-label="Next story">›</button><div class="slbl"></div><div class="sdots"></div></div>
 <footer>Prepared for Kimmy · by Maria · The Maria Office<br><a class="lastwk" href="week-5/">21 to 27 December</a> · <a class="lastwk" href="week-4/">14 to 20 December</a> · <a class="lastwk" href="week-3/">7 to 13 December</a> · <a class="lastwk" href="week-2/">30 November to 6 December</a> · <a class="lastwk" href="week-1/">23 to 29 November</a></footer>
 <div id="pop" role="dialog" aria-modal="true" aria-label="Instagram post">
@@ -566,6 +576,19 @@ Stylist @emma_oliver_hair at 76 Chelmsford
 Message us on WhatsApp 07432 027611
 
 #seventysixsalon #chelmsfordhair #hairtrends2027 #inandout #essexhairdresser`],
+],P:[
+ [`wrap1`,`carousel`,`Option 1 · Spotify style`,`img/wk6/c-wrapped/o1/1.jpg`,[`img/wk6/c-wrapped/o1/2.jpg`,`img/wk6/c-wrapped/o1/3.jpg`,`img/wk6/c-wrapped/o1/4.jpg`,`img/wk6/c-wrapped/o1/5.jpg`,`img/wk6/c-wrapped/o1/6.jpg`,`img/wk6/c-wrapped/o1/7.jpg`,`img/wk6/c-wrapped/o1/8.jpg`,`img/wk6/c-wrapped/o1/9.jpg`,`img/wk6/c-wrapped/o1/10.jpg`],``,`2026, all wrapped up at 76 Chelmsford 🤍
+Thank you for every appointment, every colour and every chat in our chairs. Which one were you here for? 👇
+
+#seventysixsalon #chelmsfordhair #2026wrapped #balayage #essexhairdresser`,`The numbers and top 5 colours are estimates for now, please send Maria the real ones.`],
+ [`wrap2`,`carousel`,`Option 2 · Photo and glass panel`,`img/wk6/c-wrapped/o2/1.jpg`,[`img/wk6/c-wrapped/o2/2.jpg`,`img/wk6/c-wrapped/o2/3.jpg`,`img/wk6/c-wrapped/o2/4.jpg`,`img/wk6/c-wrapped/o2/5.jpg`,`img/wk6/c-wrapped/o2/6.jpg`,`img/wk6/c-wrapped/o2/7.jpg`,`img/wk6/c-wrapped/o2/8.jpg`],``,`2026, all wrapped up at 76 Chelmsford 🤍
+Thank you for every appointment, every colour and every chat in our chairs. Which one were you here for? 👇
+
+#seventysixsalon #chelmsfordhair #2026wrapped #balayage #essexhairdresser`,`The numbers and top 5 colours are estimates for now, please send Maria the real ones.`],
+ [`wrap3`,`carousel`,`Option 3 · Text on photo`,`img/wk6/c-wrapped/o3/1.jpg`,[`img/wk6/c-wrapped/o3/2.jpg`,`img/wk6/c-wrapped/o3/3.jpg`,`img/wk6/c-wrapped/o3/4.jpg`,`img/wk6/c-wrapped/o3/5.jpg`,`img/wk6/c-wrapped/o3/6.jpg`,`img/wk6/c-wrapped/o3/7.jpg`,`img/wk6/c-wrapped/o3/8.jpg`,`img/wk6/c-wrapped/o3/9.jpg`],``,`2026, all wrapped up at 76 Chelmsford 🤍
+Thank you for every appointment, every colour and every chat in our chairs. Which one were you here for? 👇
+
+#seventysixsalon #chelmsfordhair #2026wrapped #balayage #essexhairdresser`,`The numbers and top 5 colours are estimates for now, please send Maria the real ones.`],
 ],SL:[[0,'am'],[0,'pm'],[1,'am'],[1,'pm'],[2,'am'],[2,'pm'],[3,'pm'],[4,'pm'],[6,'am']]};
 const W2D={L:[
  [`madibabylights`,`carousel`,`Half head of babylights · Madison`,`img/wk6/d-madi-babylights/1.jpg`,[`img/wk6/d-madi-babylights/2.jpg`,`img/wk6/d-madi-babylights/3.jpg`],``,`Half head of babylights ✨ Very fine highlights for a soft, natural-looking blonde.
@@ -588,11 +611,24 @@ Stylist @hair.bymadison_x
 Message us on WhatsApp 07432 027611
 
 #seventysixsalon #copperhair #gingerhair #babylights #dunmowhair`],
-],X:[],SL:[[0,'am'],[1,'am'],[2,'am']]};
+],X:[],P:[
+ [`wrap1`,`carousel`,`Option 1 · Spotify style`,`img/wk6/d-wrapped/o1/1.jpg`,[`img/wk6/d-wrapped/o1/2.jpg`,`img/wk6/d-wrapped/o1/3.jpg`,`img/wk6/d-wrapped/o1/4.jpg`,`img/wk6/d-wrapped/o1/5.jpg`,`img/wk6/d-wrapped/o1/6.jpg`,`img/wk6/d-wrapped/o1/7.jpg`,`img/wk6/d-wrapped/o1/8.jpg`,`img/wk6/d-wrapped/o1/9.jpg`,`img/wk6/d-wrapped/o1/10.jpg`],``,`Our first 2026 at 76 Dunmow, all wrapped up 🤍
+We only opened in June and you have already kept our chairs so busy. Thank you! Which one were you here for? 👇
+
+#seventysixsalon #dunmowhair #2026wrapped #blondehair #essexhairdresser`,`The numbers and top 5 colours are estimates for now, please send Maria the real ones. Please also confirm that Dunmow opened in June.`],
+ [`wrap2`,`carousel`,`Option 2 · Photo and glass panel`,`img/wk6/d-wrapped/o2/1.jpg`,[`img/wk6/d-wrapped/o2/2.jpg`,`img/wk6/d-wrapped/o2/3.jpg`,`img/wk6/d-wrapped/o2/4.jpg`,`img/wk6/d-wrapped/o2/5.jpg`,`img/wk6/d-wrapped/o2/6.jpg`,`img/wk6/d-wrapped/o2/7.jpg`,`img/wk6/d-wrapped/o2/8.jpg`],``,`Our first 2026 at 76 Dunmow, all wrapped up 🤍
+We only opened in June and you have already kept our chairs so busy. Thank you! Which one were you here for? 👇
+
+#seventysixsalon #dunmowhair #2026wrapped #blondehair #essexhairdresser`,`The numbers and top 5 colours are estimates for now, please send Maria the real ones. Please also confirm that Dunmow opened in June.`],
+ [`wrap3`,`carousel`,`Option 3 · Text on photo`,`img/wk6/d-wrapped/o3/1.jpg`,[`img/wk6/d-wrapped/o3/2.jpg`,`img/wk6/d-wrapped/o3/3.jpg`,`img/wk6/d-wrapped/o3/4.jpg`,`img/wk6/d-wrapped/o3/5.jpg`,`img/wk6/d-wrapped/o3/6.jpg`,`img/wk6/d-wrapped/o3/7.jpg`,`img/wk6/d-wrapped/o3/8.jpg`,`img/wk6/d-wrapped/o3/9.jpg`],``,`Our first 2026 at 76 Dunmow, all wrapped up 🤍
+We only opened in June and you have already kept our chairs so busy. Thank you! Which one were you here for? 👇
+
+#seventysixsalon #dunmowhair #2026wrapped #blondehair #essexhairdresser`,`The numbers and top 5 colours are estimates for now, please send Maria the real ones. Please also confirm that Dunmow opened in June.`],
+],SL:[[0,'am'],[1,'am'],[2,'am']]};
 const W2D_CV={};
 const W2C_CV={};
 [W2C,W2D].forEach(X=>{X.I={};X.S={};X.V={};X.TY={};X.CAP={};X.W={};X.N={};
- [...X.L,...(X.X||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
+ [...X.L,...(X.X||[]),...(X.P||[])].forEach(([k,ty,w,img,sl,vid,cap,need])=>{X.I[k]=img;X.S[k]=sl;if(vid)X.V[k]=vid;X.TY[k]=ty;X.CAP[k]=cap;X.W[k]=w;if(need)X.N[k]=need});
  X.O=[]});
 W2C.id='c';W2D.id='d';W2D.CV=W2D_CV;W2C.CV=W2C_CV;
 const w2slot=(X,i)=>{const s=X.SL[i];return w2f(s[0])+', '+(s[1]==='am'?'6:30 am':'8:30 pm')};
@@ -602,13 +638,14 @@ const w2O=X=>{X.O=X.L.map(r=>r[0]).reverse().filter(k=>!X.keep||X.keep.includes(
 function renderW2(){
  const f=w2f;
  [['W2C',W2C,'c','Chelmsford'],['W2D',W2D,'d','Dunmow']].forEach(([T,X,id,nm])=>{
-  const tile=k=>`<div class="t w2" data-k="${k}"${k.startsWith('inout')?` data-n="Option ${k.slice(5)}"`:''}><img src="${X.I[k]}" alt="" draggable="false">${ICO[X.TY[k]||'photo']}${X.TY[k]==='reel'&&!X.V[k]?'<span class="tmk">To make</span>':''}</div>`;
+  const tile=k=>`<div class="t w2" data-k="${k}"${/^(inout|wrap)\d/.test(k)?` data-n="Option ${k.replace(/\D/g,'')}"`:''}><img src="${X.I[k]}" alt="" draggable="false">${ICO[X.TY[k]||'photo']}${X.TY[k]==='reel'&&!X.V[k]?'<span class="tmk">To make</span>':''}</div>`;
   if($('#w2grid-'+id))$('#w2grid-'+id).innerHTML=X.O.map(tile).join('');
   if(X.X&&$('#w2extra-'+id))$('#w2extra-'+id).innerHTML=X.X.map(r=>tile(r[0])).join('');
+  if(X.P&&$('#w2wrap-'+id))$('#w2wrap-'+id).innerHTML=X.P.map(r=>tile(r[0])).join('');
   const L=$('#w2plan-'+id);if(!L)return;
   L.innerHTML='<h4>'+nm+' posting schedule (UK time)</h4><ol>'+X.L.map(([k],i)=>{
    return `<li><b>${w2slot(X,i)}</b> · ${X.O.includes(k)?`<a href="#" data-k="${k}">${X.W[k]}</a>`:`<span style="color:#8a8079">${X.W[k]} · to make</span>`}${X.N[k]?` <span class="need2">· ${X.N[k]}</span>`:''}</li>`}).join('')+'</ol>';
-  document.querySelectorAll('#w2grid-'+id+' .t, '+(X.X?'#w2extra-'+id+' .t, ':'')+'#w2plan-'+id+' a').forEach(el=>{el.onclick=e=>{e.preventDefault();if(W2DRAG.done){W2DRAG.done=false;return}openW2(X,el.dataset.k)}});})}
+  document.querySelectorAll('#w2grid-'+id+' .t, '+(X.X?'#w2extra-'+id+' .t, ':'')+(X.P?'#w2wrap-'+id+' .t, ':'')+'#w2plan-'+id+' a').forEach(el=>{el.onclick=e=>{e.preventDefault();if(W2DRAG.done){W2DRAG.done=false;return}openW2(X,el.dataset.k)}});})}
 const w2f=d=>{const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],x=new Date(2026,11,28+d);return DN[(x.getDay()+6)%7]+' '+x.getDate()+' '+['Jan',,,,,,,,,,'Nov','Dec'][x.getMonth()]};
 /* videos checklist: base list from the week + her own added lines, ticks saved in this browser */
 function drawVid(X,nm){const CK=$('#w2chk-'+X.id),kb='w2vid-wk2-'+X.id;
@@ -648,10 +685,10 @@ function vidCtl(vd){const pm=vd.closest('.pm');if(!pm)return;const c=document.cr
  r.addEventListener('change',()=>{drag=false;upd()});
  ['mousedown','touchstart','pointerdown'].forEach(e=>c.addEventListener(e,ev=>ev.stopPropagation(),{passive:true}));upd()}
 /* the list a post belongs to, for the previous / next arrows (feed order for the grid, own list for the extra reels) */
-const w2list=(X,k)=>X.O.includes(k)?X.O:(X.X||[]).map(r=>r[0]);
+const w2list=(X,k)=>X.O.includes(k)?X.O:((X.P||[]).some(r=>r[0]===k)?X.P:X.X||[]).map(r=>r[0]);
 function openW2(X,k){CUR={X,k};SI=0;
  const imgs=[(X.CV&&X.CV[k])||X.I[k]].concat(X.S[k]||[]),vid=X.V[k],ty=X.TY[k],chelm=X.id==='c',collab=k==='xmascollab'||k==='glamvs'||k==='kelseyglam'||k==='extguide';
- const li=X.L.findIndex(r=>r[0]===k),when=li<0?(k.startsWith('inout')?'Pick your favourite':'Ready for Week 6'):w2slot(X,li).replace(', ',' · ')+' UK';
+ const li=X.L.findIndex(r=>r[0]===k),when=li<0?(/^(inout|wrap)\d/.test(k)?'Pick your favourite':'Ready for Week 6'):w2slot(X,li).replace(', ',' · ')+' UK';
  const media=(!vid&&ty==='reel')?`<img src="${imgs[0]}" alt=""><div class="tomake">Reel to make<br><small>waiting for Kimmy's videos</small></div>`:vid?`<video id="pv" src="${vid}" poster="${imgs[0]}" playsinline loop autoplay></video><button class="snd" id="snd" aria-label="Sound">${SND_ON}</button>`
   :imgs.length<2?`<img src="${imgs[0]}" alt="">`
   :`<img class="sz" src="${X.I[k]}" alt=""><div class="track" id="tk">${imgs.map(u=>/\.mp4$/.test(u)?`<video src="${u}" poster="${u.replace(/\.mp4$/,'-poster.jpg')}" muted loop autoplay playsinline></video>`:`<img src="${u}" alt="" draggable="false">`).join('')}</div><button class="sa p" id="sp" aria-label="Previous slide">${ARL}</button><button class="sa n" id="sn" aria-label="Next slide">${ARR}</button><div class="dots">${imgs.map(()=>'<i></i>').join('')}</div>`;
