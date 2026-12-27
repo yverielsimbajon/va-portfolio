@@ -392,7 +392,7 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 <script>
 document.querySelectorAll('.lo').forEach(s=>{
  const on=(bar,b)=>bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- const V=s.querySelector('[data-views]');V.querySelectorAll('button').forEach(b=>b.onclick=()=>{on(V,b);s.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==b.dataset.v)});
+ const V=s.querySelector('[data-views]');if(V)V.querySelectorAll('button').forEach(b=>b.onclick=()=>{on(V,b);s.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==b.dataset.v)});
  const C=s.querySelector('[data-covers]');if(C)C.querySelectorAll('button').forEach(b=>b.onclick=()=>{on(C,b);s.querySelectorAll('[data-cv]').forEach(v=>v.hidden=v.dataset.cv!==b.dataset.c)});
 });
 </script>
