@@ -237,7 +237,7 @@ body.kim .knav{display:block;position:sticky;top:0;z-index:30;background:rgba(24
 .knav .brand span{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.2em;text-transform:uppercase}
 .knav .links{display:flex;gap:20px}
 .knav .links a{text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--soft)}
-@media(max-width:700px){.knav .links{display:none}}
+@media(max-width:1100px){.knav .links{display:none}}
 body.kim .khero{display:block;padding:90px 0 80px;text-align:center;background:var(--paper)}
 .khero img{height:170px;margin:0 auto 30px}
 .khero .name{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,36px);letter-spacing:.24em;text-transform:uppercase}
@@ -339,14 +339,14 @@ body.kim .tabs,body.kim .bfbar,body.kim #reset,body.kim #days,body.kim #copy{dis
 <body class="kim">
 <nav class="knav"><div class="wrap">
  <a class="brand" href="#top"><img src="img/logo-black.png" alt="76"><span>Seventy Six</span></a>
- <div class="links"><a href="#feed-chelm">Chelmsford feed</a><a href="#stories">Chelmsford stories</a><a href="#feed-dun">Dunmow feed</a><a href="#stories-dun">Dunmow stories</a><a href="#profile">Profile</a></div>
+ <div class="links"><a href="#feed-chelm">Chelmsford feed</a><a href="#stories">Chelmsford stories</a><a href="#feed-dun">Dunmow feed</a><a href="#stories-dun">Dunmow stories</a><a href="#profile">Profile</a><a href="#valentines">Valentine’s</a></div>
 </div></nav>
 <section class="khero" id="top"><div class="wrap">
  <img src="img/logo-black.png" alt="Seventy Six Salon logo">
  <div class="name">Seventy Six Salon</div>
  <div class="sub">Chelmsford · Great Dunmow</div>
  <h1>Your Week<br>28 December to 3 January</h1>
- <p>Hi Kimmy! Here is the new week, Monday 28 December to Sunday 3 January. Monday's to Thursday's and Saturday's posts for both salons, and Friday evening's and Sunday's Chelmsford posts are ready, and the rest is coming soon. Tap anything to see it big. New: please pick your favourite 2026 Wrapped design for <a href="#wrapped-c" style="color:var(--green)">Chelmsford</a> and <a href="#wrapped-d" style="color:var(--green)">Dunmow</a>. There is also <a href="#profile" style="color:var(--green)">an idea for your Instagram profiles</a> at the end.</p>
+ <p>Hi Kimmy! Here is the new week, Monday 28 December to Sunday 3 January. Monday's to Thursday's and Saturday's posts for both salons, and Friday evening's and Sunday's Chelmsford posts are ready, and the rest is coming soon. Tap anything to see it big. New: please pick your favourite 2026 Wrapped design for <a href="#wrapped-c" style="color:var(--green)">Chelmsford</a> and <a href="#wrapped-d" style="color:var(--green)">Dunmow</a>. There is also <a href="#profile" style="color:var(--green)">an idea for your Instagram profiles</a> at the end. Also new: our <a href="#valentines" style="color:var(--green)">Valentine's plan</a> for February, ready for you to look at.</p>
  <div class="for">Prepared for Kimmy</div>
  <div class="by">by Maria · The Maria Office</div>
 </div></section>
@@ -467,6 +467,51 @@ document.querySelectorAll('.pf-salon').forEach(w=>{
  w.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{w.querySelectorAll('[data-pick]').forEach(y=>y.classList.toggle('on',y===x));w.querySelectorAll('[data-o]').forEach(y=>y.hidden=y.dataset.o!==x.dataset.pick);});
 });
 </script>
+<style>
+.vt{scroll-margin-top:70px;padding-bottom:50px}.vt h3{font-weight:500;font-size:28px;margin:34px 0 12px}.vt h4{font-weight:500;font-size:25px;line-height:1.1}
+.vt-ofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:4px}
+.vt-of img{width:100%;aspect-ratio:1;object-fit:cover}.vt-of h4{margin:14px 0 6px}.vt-of p{color:#4A423D}
+.vt-of dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:10px;font-size:14px}.vt-of dt{color:var(--green);font-weight:600}
+.vt-plus{margin-top:22px;max-width:760px;color:#4A423D}.vt-plus b{color:var(--black)}
+.vt-wk{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:10px 34px;border-top:1px solid var(--line);padding:18px 0;max-width:980px}
+.vt-wk p{color:#4A423D}.vt-wk .vt-d{color:var(--green);font-weight:600;margin:3px 0 6px}
+.vt-wk ul{list-style:none}.vt-wk li{padding:0 0 9px}.vt-wk li span{color:var(--soft);font-size:13px;white-space:nowrap}.vt-wk li span::before{content:"("}.vt-wk li span::after{content:")"}
+.vt-wk .vt-s{font-size:14px}.vt-s b{color:var(--black)}
+.vt-q{max-width:760px;margin-left:20px}.vt-q li{padding:0 0 9px 6px;color:#4A423D}.vt-q li::marker{color:var(--green);font-weight:600}.vt-q b{color:var(--black)}
+.vt-end{max-width:760px;color:#4A423D;margin-top:14px}.vt-end a{color:var(--green)}
+@media(max-width:760px){.vt-ofs{grid-template-columns:minmax(0,1fr);gap:30px}.vt-wk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!-- Valentine's plan (Maria, 27 Dec 2026): from the 19 ideas in Kimmy's guide (18 Nov) + 76 Strategy v5 PDF. Proposal, waiting for Kimmy's answers. -->
+<section class="wrap sec vt" id="valentines">
+  <div class="caps">Planning ahead · February 2027</div>
+  <h2>Valentine’s at Seventy Six</h2>
+  <p class="lead">Remember the Valentine’s ideas in your guide, from before our first week of posts? I picked the strongest ones and made them into one simple plan for both salons. Our message is <b>love your hair, whoever you’re with</b>, so it’s for couples, best friends, mums and anyone treating herself. Our big day is <b>Galentine’s, Saturday 13 February</b>. This is only an idea until you say yes.</p>
+  <h3 class="serif">Three things to offer</h3>
+  <div class="vt-ofs">
+    <div class="vt-of"><img src="img/valentines/bestie.jpg" alt="Two styling chairs side by side at the Dunmow salon" loading="lazy"><h4 class="serif">1. Bring your bestie</h4><p>Two people book together for Saturday 13 February and sit side by side. They both get a small saving or a little treat.</p><dl><dt>For</dt><dd>Best friends, sisters, mums and daughters</dd><dt>You choose</dt><dd>The saving or treat, and how many pairs</dd></dl></div>
+    <div class="vt-of"><img src="img/valentines/makeup.jpg" alt="Our client after her makeup with Kelsey" loading="lazy"><h4 class="serif">2. Date night makeup lesson</h4><p>A 1 to 1 lesson with Kelsey. Our client brings her own makeup bag and products, and learns her date night look at her own pace.</p><dl><dt>For</dt><dd>Clients who love makeup</dd><dt>You choose</dt><dd>The price (it’s £100 now) and Kelsey’s free times</dd></dl></div>
+    <div class="vt-of"><img src="img/valentines/voucher.jpg" alt="Seventy Six gift voucher cards" loading="lazy"><h4 class="serif">3. Gift vouchers</h4><p>A voucher for hair or makeup. If we send them by message or email too, people can buy one right up to Sunday 14 February.</p><dl><dt>For</dt><dd>Partners, parents and friends buying a gift</dd><dt>You choose</dt><dd>The amounts (£20 to £100 at Christmas)</dd></dl></div>
+  </div>
+  <p class="vt-plus"><b>And a little thank you:</b> a handwritten card or a small rose for every client that week. It’s a kind touch, and clients love to share it on their stories.</p>
+  <h3 class="serif">What we post, week by week</h3>
+  <div>
+    <div class="vt-wk"><div><h4 class="serif">Bring your bestie</h4><p class="vt-d">25 to 31 January</p><p>We start early, while there are still two chairs free at the same time.</p></div><div><ul><li><b>Bring your bestie.</b> Two friends having their hair done side by side. <span>Both salons</span></li></ul><p class="vt-s"><b>Stories:</b> a “best friend or mum?” poll, then the bestie offer with the WhatsApp link.</p></div></div>
+    <div class="vt-wk"><div><h4 class="serif">Choose your treat</h4><p class="vt-d">1 to 7 February</p><p>This is when people decide, so we show them a colour, a lesson and a gift.</p></div><div><ul><li><b>Your Valentine’s hair, planned.</b> When to book your colour, gloss and blowdry. <span>Chelmsford</span></li><li><b>Which shade are you falling for?</b> Four real colours by the girls. Clients comment their favourite. <span>Chelmsford</span></li><li><b>The hair our girls love most.</b> Each stylist shares the hair she loves doing. <span>Dunmow</span></li><li><b>Learn your date night look.</b> Kelsey’s makeup lesson. <span>Both salons</span></li><li><b>The gift she’ll really use.</b> Our gift vouchers. <span>Both salons</span></li></ul><p class="vt-s"><b>Stories:</b> free lesson times, gift vouchers and colour appointments.</p></div></div>
+    <div class="vt-wk"><div><h4 class="serif">Love your hair</h4><p class="vt-d">8 to 14 February</p><p>We fill the last appointments, then finish with a warm thank you.</p></div><div><ul><li><b>Dinner, girls’ night or a night in?</b> Three blowdry looks to choose from. <span>Chelmsford</span></li><li><b>The little things.</b> Clients with their card or rose. <span>Dunmow</span></li><li><b>Love from all of us at 76.</b> A thank you from you and the girls, on Sunday 14 February. <span>Both salons</span></li></ul><p class="vt-s"><b>Stories:</b> free appointments each morning, then last-minute vouchers from Friday to Sunday.</p></div></div>
+  </div>
+  <h3 class="serif">What I need from you by Friday 22 January</h3>
+  <ol class="vt-q">
+    <li><b>The three offers:</b> yes or no to each one?</li>
+    <li><b>Bring your bestie:</b> what saving or treat, and how many pairs on Saturday 13 February?</li>
+    <li><b>Makeup lesson:</b> is it still £100, and when is Kelsey free?</li>
+    <li><b>Blowdry lesson:</b> would one of the girls like to teach one too?</li>
+    <li><b>Gift vouchers:</b> which amounts, and who can reply to voucher messages on Sunday 14 February?</li>
+    <li><b>Thank you gift:</b> a card or a rose, and what’s the budget?</li>
+    <li><b>Opening hours:</b> what are they at each salon that week?</li>
+  </ol>
+  <p class="vt-end"><b>From the girls, in January:</b> photos of two clients who come in together, new makeup lesson photos from Kelsey, and one photo with a short answer from each Dunmow stylist: “What hair do you love doing most?”</p>
+  <p class="vt-end">The other ideas are saved for another time. You can still see them all in <a href="https://themariaoffice.com/seventysixsocialmedia/#valentines" target="_blank" rel="noopener">your guide</a>, so tell me if there’s one you’d love to add.</p>
+</section>
 <div class="stbox" id="stbox"><button class="sx" aria-label="Close">×</button><button class="snav sprev" aria-label="Previous story">‹</button><img alt=""><video playsinline loop controls style="display:none"></video><button class="snav snext" aria-label="Next story">›</button><div class="slbl"></div><div class="sdots"></div></div>
 <footer>Prepared for Kimmy · by Maria · The Maria Office<br><a class="lastwk" href="week-5/">21 to 27 December</a> · <a class="lastwk" href="week-4/">14 to 20 December</a> · <a class="lastwk" href="week-3/">7 to 13 December</a> · <a class="lastwk" href="week-2/">30 November to 6 December</a> · <a class="lastwk" href="week-1/">23 to 29 November</a></footer>
 <div id="pop" role="dialog" aria-modal="true" aria-label="Instagram post">
