@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cloud 9 · Instagram Profile</title>
+<meta name="description" content="Name, bio and story highlight options for the Cloud 9 Instagram profile, prepared by Maria.">
+<meta property="og:title" content="Cloud 9 · Your Instagram profile">
+<meta property="og:description" content="Three quick picks: the name, the highlight covers and the bio.">
+<meta property="og:image" content="https://themariaoffice.com/cloud9-instagram/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://themariaoffice.com/cloud9-instagram/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/c1-2.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FC;--ink:#0F2547;--soft:#53637D;--line:#DCE3EF;--royal:#2F6BFF;--deep:#1F56DB;--sun:#FDC840}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+/* hero */
+.hero{background:var(--royal);color:#fff;padding:36px 0 56px}
+.hero img{height:46px;width:auto;margin-bottom:52px}
+.hero h1{font-size:clamp(38px,6.6vw,68px);max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{margin-top:18px;font-size:18px;font-weight:500;max-width:46ch}
+/* picks */
+.picks{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:64px;padding-top:64px;padding-bottom:72px;align-items:start}
+.step{margin-bottom:64px}.step:last-child{margin-bottom:0}
+.step h2,.inside h2,.reply h2{font-size:clamp(26px,3.6vw,36px)}
+.step>p,.inside>.wrap>p{color:var(--soft);margin:10px 0 22px;max-width:56ch}
+.opt{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 54px 18px 18px;margin-bottom:12px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt::after{content:"";position:absolute;right:18px;top:18px;width:24px;height:24px;border-radius:50%;border:2px solid #B9C5D9}
+.opt:has(:checked){border-color:var(--royal);box-shadow:inset 0 0 0 1px var(--royal)}
+.opt:has(:checked)::after{border:8px solid var(--royal)}
+.opt:has(:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.opt b{display:block;font-size:17px;font-weight:700;line-height:1.35}
+.opt b span{color:var(--deep);font-weight:600;font-size:14px;margin-left:6px;white-space:nowrap}
+.opt small{display:block;color:var(--soft);font-size:14.5px;line-height:1.5;margin-top:3px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px;max-width:440px}
+.row img{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.step>.note{border-top:2px solid var(--sun);padding-top:16px;margin:28px 0 0;font-size:15px;color:#33445F;max-width:60ch}
+.bio{margin-top:10px;font-size:15px;line-height:1.55}
+.bio i,.ig i{display:inline-block;width:1.15em;height:1.15em;background:center/contain no-repeat;vertical-align:-.2em;margin-right:5px}
+.au{background-image:url(img/e-1f1e6-1f1fa.png)!important}.st{background-image:url(img/e-2b50.png)!important}.su{background-image:url(img/e-1f31f.png)!important}.cl{background-image:url(img/e-2601-fe0f.png)!important}.dn{background-image:url(img/e-1f447.png)!important}
+.why{list-style:none;margin-top:20px;font-size:15px;color:#33445F;max-width:60ch}
+.why li{padding:12px 0;border-top:1px solid var(--line)}
+.why b{font-weight:700;color:var(--ink)}
+/* phone */
+.phone{position:sticky;top:24px}
+.ig{background:#fff;color:#0C1014;border:1px solid var(--line);border-radius:28px;overflow:hidden;font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4}
+.ig .top{text-align:center;font-weight:700;font-size:16px;padding:16px 12px 6px;display:flex;justify-content:center;align-items:center;gap:5px}
+.ig .top svg{width:16px;height:16px;flex:none}
+.head{display:flex;gap:18px;align-items:center;padding:10px 16px}
+.av{width:80px;height:80px;border-radius:50%;background:var(--royal);display:grid;place-items:center;flex:none}.av img{width:60px}
+.nm{font-weight:600;font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
+.stats{display:flex;gap:16px;font-size:13.5px}.stats b{display:block;font-size:15px}
+.ibio{padding:2px 16px 0}.ibio a{color:#1D4E9E;font-weight:600;text-decoration:none}
+.ibio .tag{color:#1D4E9E}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px}
+.btns span{background:#EFF1F4;border-radius:10px;text-align:center;font-weight:600;padding:7px}
+.btns span:first-child{background:#4A5DF9;color:#fff}
+.hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:4px 12px 16px;text-align:center;font-size:11.5px;white-space:nowrap}
+.hl div img{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #D5D9DF;margin-bottom:6px}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.gr img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cap{font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
+/* inside */
+.inside{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0}
+.ln{display:grid;grid-template-columns:72px minmax(0,1fr) 330px;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.ln>img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.ln h3{font-size:21px;margin-bottom:6px}.ln p{color:var(--soft);font-size:15.5px;max-width:48ch}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.th img{border-radius:8px;width:100%;aspect-ratio:10/13;object-fit:cover}
+/* reply */
+.reply{background:var(--royal);color:#fff;padding:72px 0}
+.reply .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.reply p{margin-top:14px;font-weight:500;max-width:42ch}
+.ans{background:#fff;color:var(--ink);border-radius:14px;padding:22px}
+.ans pre{font:500 16px/1.65 'Plus Jakarta Sans',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.ans button{margin-top:18px;width:100%;border:0;border-radius:10px;background:var(--sun);color:var(--ink);font-weight:700;font-size:16px;padding:14px;cursor:pointer}
+.ans button:hover{background:#FFD562}.ans button:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+footer{padding:28px 0;font-size:14px;color:var(--soft)}
+@media (max-width:940px){.picks{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:40px}.phone{position:static;max-width:390px;margin:0 auto;width:100%}.ln{grid-template-columns:56px minmax(0,1fr);gap:16px}.ln>img{width:56px;height:56px}.th{grid-column:1/-1;max-width:420px}.reply .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding-bottom:44px}.hero img{margin-bottom:36px}}
+@media (max-width:420px){.row{gap:8px}.opt{padding-right:50px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning" width="126" height="46">
+  <h1>Your profile, <em>polished.</em></h1>
+  <p>Hi Daniel, here are three quick picks for the Cloud 9 Instagram: the name, the highlight covers and the bio. Tap what you like and the preview updates for you.</p>
+</div></header>
+
+<main class="wrap picks">
+  <div>
+    <section class="step">
+      <h2>Pick the name</h2>
+      <p>This is the line under your handle, and Instagram uses it in search. Adding “Sydney” tells people right away where you work. The handle @cloud9windowcleaningau stays the same.</p>
+      <label class="opt"><input type="radio" name="n" value="A" checked><b>Cloud 9 Window Cleaning Sydney <span>Our pick</span></b><small>Name A. Your full business name, plus the city people search for.</small></label>
+      <label class="opt"><input type="radio" name="n" value="B"><b>Cloud 9 Window &amp; Solar Cleaning Sydney</b><small>Name B. Shows two of your services at once.</small></label>
+      <label class="opt"><input type="radio" name="n" value="C"><b>Cloud 9 | Window Cleaning Sydney</b><small>Name C. Short and neat, with the brand name on its own.</small></label>
+      <p class="note">Your account has the blue tick, so Meta reviews a new name first. It can take up to 3 days, and Meta may remove the tick if it can’t verify the name. Name A is the closest to your current one, which is why we suggest it.</p>
+    </section>
+
+    <section class="step">
+      <h2>Pick the highlight covers</h2>
+      <p>Five highlights, in the order a new customer needs them: Start Here, Services, Results, Reviews, Free Quote.</p>
+      <label class="opt"><input type="radio" name="c" value="1" checked><b>Icons <span>Our pick</span></b><small>Covers 1. White line icons on royal blue, easy to read on a small screen.</small><span class="row" data-c="1"></span></label>
+      <label class="opt"><input type="radio" name="c" value="2"><b>Clouds</b><small>Covers 2. The same icons inside a Cloud 9 cloud.</small><span class="row" data-c="2"></span></label>
+      <label class="opt"><input type="radio" name="c" value="3"><b>Words</b><small>Covers 3. One bold word each, with a touch of sunshine yellow.</small><span class="row" data-c="3"></span></label>
+      <label class="opt"><input type="radio" name="c" value="4"><b>Photos</b><small>Covers 4. Your own team, ute and jobs, with a royal blue ring.</small><span class="row" data-c="4"></span></label>
+    </section>
+
+    <section class="step">
+      <h2>Refresh the bio</h2>
+      <p>Your words stay. Three small updates make it work a little harder.</p>
+      <label class="opt"><input type="radio" name="b" value="new" checked><b>Updated bio <span>Our pick</span></b><div class="bio"><i class="au"></i>Sydney’s No. 1 Window Cleaning Company<br><i class="st"></i>5.0 on Google, 1,100+ reviews<br><i class="cl"></i>Making you feel on Cloud 9<br><i class="dn"></i>Get your free quote</div></label>
+      <label class="opt"><input type="radio" name="b" value="now"><b>Keep the current bio</b><div class="bio"><i class="au"></i>Sydney’s #1 Window Cleaning Company<br><i class="su"></i>1250+ 5 star reviews<br><i class="cl"></i>Making you feel on Cloud 9</div></label>
+      <ul class="why">
+        <li><b>Update “#1” into “No. 1”.</b> Instagram turns #1 into a hashtag link that takes people away from your page.</li>
+        <li><b>Update “1250+” into “1,100+”.</b> Google shows 1,120 reviews today (28 December), so the two numbers match. If 1,250 includes other sites, tell us and we will word it that way.</li>
+        <li><b>Add “Get your free quote”.</b> The website link can then open your Contact page directly.</li>
+      </ul>
+    </section>
+  </div>
+
+  <aside class="phone" aria-label="Preview of the Instagram profile">
+    <div class="ig">
+      <div class="top">cloud9windowcleaningau <svg viewBox="0 0 24 24" role="img" aria-label="Verified"><path fill="#0095F6" d="M12 1l2.700 2.300 3.500-.4 1.200 3.300 3.200 1.500-.6 3.500L23.500 14l-2.400 2.600.1 3.500-3.500.8-1.900 3-3.300-1.200L9.200 24l-2-2.900-3.500-.7V16.900L1.200 14.300l1.400-3.200L2 7.600l3.200-1.500 1.200-3.300 3.500.4z" transform="translate(-.4 -.6)"/><path d="M7.500 12.300l3 3 6-6.300" fill="none" stroke="#fff" stroke-width="2.200"/></svg></div>
+      <div class="head"><div class="av"><img src="img/logo-white.png" alt=""></div><div><div class="nm" id="nm" aria-live="polite"></div><div class="stats"><span><b>118</b>posts</span><span><b>392</b>followers</span><span><b>0</b>following</span></div></div></div>
+      <div class="ibio" id="ibio"></div>
+      <div class="btns"><span>Follow</span><span>Message</span></div>
+      <div class="hl" id="hl"></div>
+      <div class="gr"><img src="img/g1.jpg" alt=""><img src="img/g2.jpg" alt=""><img src="img/g3.jpg" alt=""><img src="img/g4.jpg" alt=""><img src="img/g5.jpg" alt=""><img src="img/g6.jpg" alt=""></div>
+    </div>
+    <p class="cap">Preview with your picks. Your live profile stays as it is until you say yes.</p>
+  </aside>
+</main>
+
+<section class="inside"><div class="wrap">
+  <h2>What goes inside each highlight</h2>
+  <p>We can fill all five from posts we already have, so there is nothing extra to film.</p>
+  <div id="ins"></div>
+</div></section>
+
+<section class="reply"><div class="wrap">
+  <div><h2>Send us your picks</h2><p>Copy your answer and paste it in our WhatsApp chat. Mixing is fine too, like “Name A, but with the photo covers”.</p></div>
+  <div class="ans"><pre id="ans"></pre><button type="button" id="cp">Copy my answer</button></div>
+</div></section>
+<footer><div class="wrap">Prepared by Maria for Cloud 9 Window Cleaning, 28 December 2026</div></footer>
+
+<script>
+const T=['Start Here','Services','Results','Reviews','Free Quote'],CV={1:'Icons',2:'Clouds',3:'Words',4:'Photos'},
+N={A:'Cloud 9 Window Cleaning Sydney',B:'Cloud 9 Window & Solar Cleaning Sydney',C:'Cloud 9 | Window Cleaning Sydney'},
+INS=[['Who we are, where we work across Sydney, and what a Cloud 9 visit is like.',['s1','s2','s3'],['Meet the team reel','Team photo post','GPS tracking carousel']],
+['Windows, frames, tracks and sills, solar panels, glass balustrades and pool fences.',['v1','v2','v3'],['More than just glass carousel','Solar panels carousel','Pool fence reel']],
+['Before and afters, big glass and clear views from real jobs.',['r3b','r1','r2'],['Before and after reel','Harbour view reel','Waterfront home reel']],
+['Real Google reviews from Sydney homeowners, with new ones added every week.',['w1','w2','w3'],['Review from Andrew L.','Review from Matti H.','Review from Jude L.']],
+['How to book, the three maintenance plans, and answers to common questions.',['q1','q2','q3'],['Book your clean post','Maintenance plans carousel','Five questions carousel']]];
+const $=s=>document.querySelector(s),v=n=>$(`input[name=${n}]:checked`).value;
+document.querySelectorAll('.row').forEach(r=>r.innerHTML=T.map((t,i)=>`<img src="img/c${r.dataset.c}-${i+1}.webp" alt="${t}" width="320" height="320">`).join(''));
+$('#ins').innerHTML=INS.map((x,i)=>`<div class="ln"><img data-i="${i+1}" alt=""><div><h3>${T[i]}</h3><p>${x[0]}</p></div><div class="th">${x[1].map((f,j)=>`<img src="img/${f}.jpg" alt="${x[2][j]}" loading="lazy" width="300" height="390">`).join('')}</div></div>`).join('');
+function draw(){
+  const n=v('n'),c=v('c'),b=v('b');
+  $('#nm').textContent=N[n];
+  $('#ibio').innerHTML=b==='new'?'<i class="au"></i>Sydney’s No. 1 Window Cleaning Company<br><i class="st"></i>5.0 on Google, 1,100+ reviews<br><i class="cl"></i>Making you feel on Cloud 9<br><i class="dn"></i>Get your free quote<br><a>www.cloud9windowcleaning.com.au</a>':'<i class="au"></i>Sydney’s <span class="tag">#1</span> Window Cleaning Company<br><i class="su"></i>1250+ 5 star reviews<br><i class="cl"></i>Making you feel on Cloud 9<br><a>www.cloud9windowcleaning.com.au</a>';
+  $('#hl').innerHTML=T.map((t,i)=>`<div><img src="img/c${c}-${i+1}.webp" alt="">${t}</div>`).join('');
+  document.querySelectorAll('.ln>img').forEach(m=>m.src=`img/c${c}-${m.dataset.i}.webp`);
+  $('#ans').textContent=`Name ${n}: ${N[n]}\nCovers ${c}: ${CV[c]}\nBio: ${b==='new'?'use the updated one':'keep the current one'}`;
+}
+document.addEventListener('change',draw);draw();
+$('#cp').onclick=async e=>{const t=$('#ans').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNodeContents($('#ans'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+  e.target.textContent=ok?'Copied':'Press and hold the text to copy';setTimeout(()=>e.target.textContent='Copy my answer',2200)};
+</script>
+</body>
+</html>
