@@ -1468,7 +1468,7 @@ Proud of the crew. Swipe for a normal day on the job.
  const inW=(a,b)=>LIP.filter(p=>dk(p.date)>=a&&dk(p.date)<=b);
  const CO=`<div class="lia"><img src="img/logo-blue.png" alt="Cloud 9"></div><div class="who"><b>Cloud 9 Window Cleaning</b>Window cleaning · Sydney, NSW<br>Now · 🌐</div>`;
  const DN=`<div class="lia dan"><img src="${LIMG}dan-avatar.jpg?v=2" alt="Daniel Vincent"></div><div class="who"><b>Daniel Vincent</b>Founder &amp; Owner, Cloud 9 Window Cleaning<br>Now · 🌐</div>`;
- [[inW(1128,1203),'#li-feed',CO],[inW(1204,1210),'#li-w9',CO],[inW(1211,1217),'#li-w10',CO],[inW(1121,1127),'#li-w7',CO],[inW(1114,1120),'#li-w6',CO],[inW(1107,1113),'#li-w5',CO],[inW(1030,1106),'#li-w4',CO],[inW(1023,1029),'#li-w3',CO],[LIDAN,'#li-dan',DN]].forEach(([L,sel,who])=>{
+ [[inW(1128,1203),'#li-feed',CO],[inW(1204,1210),'#li-w9',CO],[inW(1211,1217),'#li-w10',CO],[inW(1121,1127),'#li-w7',CO],[inW(1114,1120),'#li-w6',CO],[inW(1107,1113),'#li-w5',CO],[inW(1101,1106),'#li-w4',CO],[inW(1023,1030),'#li-w3',CO],[LIDAN,'#li-dan',DN]].forEach(([L,sel,who])=>{
  const f=$(sel);
  L.forEach((p,k)=>{
   const media=p.imgs?`<div class="lid${p.gal?' gal':''}"><div class="bar"><b>${p.doc||''}</b><span class="pg">1 / ${p.imgs.length}</span></div><div class="trk">${p.imgs.map((u,i)=>`<img src="${u}" alt="Slide ${i+1}" loading="lazy">`).join('')}</div><button class="nv p" aria-label="Previous" disabled>&#8249;</button><button class="nv n" aria-label="Next">&#8250;</button></div>`
