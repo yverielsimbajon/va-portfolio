@@ -7,7 +7,7 @@
 <title>Cloud 9 · Social Media Contents</title>
 <meta name="description" content="Instagram content for Cloud 9 Window Cleaning, prepared by Maria.">
 <meta property="og:title" content="Cloud 9 · Social media contents">
-<meta property="og:description" content="December 28 to January 3. Instagram and LinkedIn posts with captions.">
+<meta property="og:description" content="Instagram and LinkedIn posts with captions.">
 <meta property="og:image" content="https://themariaoffice.com/cloud9-content/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,6 +24,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 button{font-family:inherit}
+[hidden]{display:none!important}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 section{padding:64px 0 76px}
 section+section{border-top:1px solid var(--line)}
@@ -201,13 +202,13 @@ body.li nav .links{visibility:hidden}
 
 <nav><div class="wrap">
   <a href="#top"><img src="img/logo-blue.png" alt="Cloud 9 Window Cleaning"></a>
-  <div class="links"><a href="#next">This week</a><a href="#coming">Coming up</a><a href="#past">Past weeks</a></div>
+  <div class="links"><a href="#next" hidden>This week</a><a href="#coming" hidden>Coming up</a><a href="#past">Past weeks</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
-  <div class="date">December 28 to January 3</div>
+  <div class="date" id="hdate">Instagram posts up to December 27</div>
 
 </div></header>
 <div class="platbar">
@@ -218,7 +219,8 @@ body.li nav .links{visibility:hidden}
 </div>
 
 <div id="v-ig">
-<section id="next"><div class="wrap">
+<!-- Instagram 28 Dec onwards is hidden for now (Maria, 28 Dec): remove "hidden" from #next, #coming and the two nav links to show it again -->
+<section id="next" hidden><div class="wrap">
   <div class="caps" style="text-align:center">Instagram · Feed preview</div>
   <p class="lead" style="text-align:center;margin:8px auto 0">Click each photo to see the post with its caption.</p>
   <div class="ig" id="ig-dec"></div>
@@ -228,7 +230,7 @@ body.li nav .links{visibility:hidden}
   </div>
 </div></section>
 
-<section id="coming"><div class="wrap">
+<section id="coming" hidden><div class="wrap">
   <div class="caps">Coming up</div>
   <h2>Posts for the next weeks</h2>
   <p class="lead">January 4 to January 15. Click any post to see it with its caption.</p>
@@ -551,7 +553,17 @@ Spot-free windows across the North Shore, Northern Beaches, Sutherland Shire and
 📞 0485 013 333 · cloud9windowcleaning.com.au
 
 #Cloud9WindowCleaning #WindowCleaningSydney #PureWater`,{slides:S('img/w4-water-spots',7)}),
- C('carousel','Tue 1 Dec','img/w4-salt-air-1.jpg',`Living by the beach? Your glass feels it. 🌊
+ C('reel','Tue 1 Dec','img/reel-christmas-partner.jpg',`Cute Christmas idea: your partner books your window clean... and pays for it ✨🎄
+
+Sparkling glass just in time for the guests, the tree and the summer light.
+
+We clean windows, frames, tracks and sills, plus solar panels, glass balustrades and pool fences, across the North Shore, Northern Beaches, Sutherland Shire and beyond.
+
+Tag the one who should book it 👀
+📞 0485 013 333 · cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #WindowCleaningSydney #ChristmasGiftIdeas`,{video:'img/reel-christmas-partner.mp4'}),
+ C('carousel','Wed 2 Dec','img/w4-salt-air-1.jpg',`Living by the beach? Your glass feels it. 🌊
 
 Sea breeze carries tiny drops of salty water. They land on your windows, dry, and leave a fine salt film behind.
 
@@ -563,16 +575,6 @@ We clean windows, frames, tracks and sills, plus glass balustrades, so your ocea
 📞 0485 013 333 · cloud9windowcleaning.com.au
 
 #NorthernBeaches #WindowCleaningSydney #Cloud9WindowCleaning`,{slides:S('img/w4-salt-air',5)}),
- C('reel','Wed 2 Dec','img/reel-christmas-partner.jpg',`Cute Christmas idea: your partner books your window clean... and pays for it ✨🎄
-
-Sparkling glass just in time for the guests, the tree and the summer light.
-
-We clean windows, frames, tracks and sills, plus solar panels, glass balustrades and pool fences, across the North Shore, Northern Beaches, Sutherland Shire and beyond.
-
-Tag the one who should book it 👀
-📞 0485 013 333 · cloud9windowcleaning.com.au
-
-#Cloud9WindowCleaning #WindowCleaningSydney #ChristmasGiftIdeas`,{video:'img/reel-christmas-partner.mp4'}),
  C('carousel','Thu 3 Dec','img/w4-reviews-1.jpg?v=2',`Kind words from the people we clean for. 💙
 
 Every week our team gets to see homes across Sydney shine a little brighter, and reading reviews like these is the best part of the job.
@@ -582,7 +584,15 @@ Thank you Mary, Catherine and Sofia for taking the time to share your experience
 Ready for your own spotless glass? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:['img/w4-reviews-1.jpg?v=2',...S('img/w4-reviews',5).slice(1)]}),
- C('carousel','Fri 4 Dec','img/w4-bird-droppings-1.jpg',`Bird droppings on glass? Act early. 🐦
+ C('reel','Fri 4 Dec','img/reel-warming-up.jpg',`Warming up to make your windows sparkle ✨
+
+Stretched, smiling and ready to go. The Cloud 9 team is all warmed up for summer cleans across the North Shore, Northern Beaches, Sutherland Shire and beyond.
+
+Book your clean today 💙
+📞 0485 013 333 · cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #WindowCleaningSydney #TeamCulture`,{video:'img/reel-warming-up.mp4'}),
+ C('carousel','Sat 5 Dec','img/w4-bird-droppings-1.jpg',`Bird droppings on glass? Act early. 🐦
 
 Fresh droppings wipe off easily. Left in the Sydney sun, they dry hard and bake onto the glass, and get much tougher to shift.
 
@@ -591,14 +601,6 @@ A gentle, early clean is kinder to your windows than scrubbing later.
 Book your clean on 0485 013 333 or at cloud9windowcleaning.com.au
 
 #WindowCleaningSydney #Cloud9WindowCleaning #GlassCare`,{slides:S('img/w4-bird-droppings',4)}),
- C('reel','Sat 5 Dec','img/reel-warming-up.jpg',`Warming up to make your windows sparkle ✨
-
-Stretched, smiling and ready to go. The Cloud 9 team is all warmed up for summer cleans across the North Shore, Northern Beaches, Sutherland Shire and beyond.
-
-Book your clean today 💙
-📞 0485 013 333 · cloud9windowcleaning.com.au
-
-#Cloud9WindowCleaning #WindowCleaningSydney #TeamCulture`,{video:'img/reel-warming-up.mp4'}),
  C('reel','Sun 6 Dec','img/reel-trust-solar.jpg',`"I trust you" ☀️ The trust:
 
 A much-needed clean on these solar panels. Dust and grime off, glass shining again.
@@ -632,7 +634,18 @@ We use soft nylon brushes and pure deionised water. Chemical-free, and safe for 
 Want your windows looking their best? Book your clean today: 0485 013 333 or cloud9windowcleaning.com.au
 
 #Cloud9WindowCleaning #SydneyWindowCleaning #WindowCleaning #NorthernBeaches`,{slides:S('img/w5-more-than-glass',4)}),
- C('reel','Wed 9 Dec','img/reel-james-story.jpg',`How James met Dan 💙
+ C('photo','Wed 9 Dec','img/w5-team-1000.jpg',`1,000+ five-star Google reviews. 💙
+
+This milestone belongs to our team and to every Sydney homeowner who trusted us with their home.
+
+Each review comes from a real job: a technician arriving on time, taking care of the property, and leaving the glass spotless.
+
+Thank you for your support. Here's to the next 1,000.
+
+📞 0485 013 333 · cloud9windowcleaning.com.au
+
+#Cloud9WindowCleaning #SydneyWindowCleaning #GoogleReviews`),
+ C('reel','Thu 10 Dec','img/reel-james-story.jpg',`How James met Dan 💙
 
 At our 1,000 reviews celebration, James Spenceley, founder of Vocus, shared where his own story started: cleaning wheelie bins as a kid, long before he built a business of his own.
 
@@ -644,17 +657,6 @@ Book your clean: 0485 013 333
 cloud9windowcleaning.com.au
 
 #Cloud9WindowCleaning #SydneyWindowCleaning #TeamCulture #SmallBusiness`,{video:'img/reel-james-story.mp4'}),
- C('photo','Thu 10 Dec','img/w5-team-1000.jpg',`1,000+ five-star Google reviews. 💙
-
-This milestone belongs to our team and to every Sydney homeowner who trusted us with their home.
-
-Each review comes from a real job: a technician arriving on time, taking care of the property, and leaving the glass spotless.
-
-Thank you for your support. Here's to the next 1,000.
-
-📞 0485 013 333 · cloud9windowcleaning.com.au
-
-#Cloud9WindowCleaning #SydneyWindowCleaning #GoogleReviews`),
  C('carousel','Fri 11 Dec','img/w5-sun-speck-1.jpg',`Ever noticed your windows look clean all morning, then the afternoon sun hits and every speck shows up? ☀️
 
 Here's the simple science. When the sun sits low, its light hits the glass at an angle. Tiny bits of dust and film catch that light and bounce it straight to your eyes.
@@ -1462,7 +1464,7 @@ Proud of the crew. Swipe for a normal day on the job.
 (function(){
  const MO={Nov:10,Dec:11,Jan:12,Feb:13,Mar:14,Apr:15},dk=d=>{const [,n,m]=d.split(' ');return MO[m]*100+ +n};
  LIP.sort((a,b)=>dk(a.date)-dk(b.date));
- const st=p=>dk(p.date)<1126?'Posted':dk(p.date)<=1130?'Scheduled':'Planned';
+ const st=p=>dk(p.date)<1129?'Posted':dk(p.date)<=1130?'Scheduled':'Planned';
  const inW=(a,b)=>LIP.filter(p=>dk(p.date)>=a&&dk(p.date)<=b);
  const CO=`<div class="lia"><img src="img/logo-blue.png" alt="Cloud 9"></div><div class="who"><b>Cloud 9 Window Cleaning</b>Window cleaning · Sydney, NSW<br>Now · 🌐</div>`;
  const DN=`<div class="lia dan"><img src="${LIMG}dan-avatar.jpg?v=2" alt="Daniel Vincent"></div><div class="who"><b>Daniel Vincent</b>Founder &amp; Owner, Cloud 9 Window Cleaning<br>Now · 🌐</div>`;
@@ -1488,7 +1490,7 @@ Proud of the crew. Swipe for a normal day on the job.
    nx.onclick=()=>tr.scrollTo({left:(cur()+1)*tr.clientWidth,behavior:'smooth'});}
  });
  });
- const show=v=>{document.querySelectorAll('.plat button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#v-ig').hidden=v!=='ig';$('#v-li').hidden=v!=='li';document.body.classList.toggle('li',v==='li')};
+ const show=v=>{document.querySelectorAll('.plat button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#v-ig').hidden=v!=='ig';$('#v-li').hidden=v!=='li';$('#hdate').textContent=v==='li'?'LinkedIn posts, December 28 to January 15':'Instagram posts up to December 27';document.body.classList.toggle('li',v==='li')};
  document.querySelectorAll('.plat button').forEach(b=>b.onclick=()=>{show(b.dataset.v);history.replaceState(null,'',b.dataset.v==='li'?'#linkedin':location.pathname+location.search)});
  if(location.hash==='#linkedin')show('li');
 })();
