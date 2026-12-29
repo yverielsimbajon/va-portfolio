@@ -208,7 +208,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       </div>
 
       <div class="send">
-        <button class="btn" type="submit" id="sendBtn">Send to Maria</button>
+        <button class="btn" type="submit" id="sendBtn">Send to Admin</button>
         <div class="progress" id="progress">
           <div class="p-photo"><img src="img/arorah-brian.jpg" alt="" width="1358" height="1159"></div>
           <div class="pct serif"><span id="pPct">0</span><small>%</small></div>
@@ -477,7 +477,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
     document.body.classList.remove('is-sending');
     if (!ok.length) {
       st.files.forEach(it => { it.state = ''; }); renderFiles();
-      showAlert('Those files didn\'t send. Check your internet and tap Send to Maria again. If it keeps happening, send them to Maria by message.');
+      showAlert('Those files didn\'t send. Check your internet and tap Send to Admin again. If it keeps happening, send them to Maria by message.');
       return;
     }
     showThanks(meta, st.files.filter(x => x.state === 'ok'), failed.length, noteLost);
