@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F3EC">
-<title>Send your photos</title>
-<meta name="description" content="Upload your photos and videos for Love &amp; Sound Therapies. Pick a topic, add your photos, and send.">
-<meta property="og:title" content="Send your photos">
-<meta property="og:description" content="Upload your photos and videos here. Pick a topic, add your photos, and send.">
+<title>Send your videos and photos</title>
+<meta name="description" content="Upload your photos and videos for Love &amp; Sound Therapies. Pick a topic, add your videos and photos, and send.">
+<meta property="og:title" content="Send your videos and photos">
+<meta property="og:description" content="Upload your videos and photos here. Pick a topic, add them, and send.">
 <meta property="og:site_name" content="Love &amp; Sound Therapies">
-<meta property="og:image" content="https://themariaoffice.com/arorah-content-upload/img/og.jpg?v=2">
+<meta property="og:image" content="https://themariaoffice.com/arorah-content-upload/img/og-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -102,6 +102,9 @@ h1,h2,.serif{font-family:var(--serif);font-stretch:62.5%;font-variation-settings
 .tile.ok .x,.tile.busy .x,.sending .x{display:none}
 .count{margin-top:14px;font-size:18px;font-weight:500;color:var(--plum)}
 .count:empty{display:none}
+.desc{display:block;width:100%;min-height:150px;border:1.5px solid var(--stone);border-radius:0;background:var(--ivory);padding:16px 18px;font-size:19px;line-height:1.5;resize:vertical}
+.desc:focus{outline:2px solid var(--plum);outline-offset:0;border-color:var(--plum)}
+.desc::placeholder{color:var(--soft);opacity:1}
 .note{margin-top:12px;font-size:16px;color:var(--err)}
 .note:empty{display:none}
 
@@ -171,8 +174,8 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
 
   <section class="intro">
     <div class="caps kicker">For Arorah</div>
-    <h1>Send your photos</h1>
-    <p>Pick what it is about, add your photos and videos, then tap Send. I'll do the rest.</p>
+    <h1>Send your videos and photos</h1>
+    <p>Pick what it is about, add your videos and photos, then tap Send. I'll do the editing.</p>
     <div class="photo"><img src="img/arorah-brian.jpg" alt="Arorah and Brian talking in the sanctuary" width="1358" height="1159"></div>
   </section>
 
@@ -187,7 +190,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       </div>
 
       <div class="step" id="s-files">
-        <div class="step-h"><h2>Photos &amp; videos</h2><small>Choose as many as you like.</small></div>
+        <div class="step-h"><h2>Videos &amp; photos</h2><small>Choose as many as you like.</small></div>
         <p class="need">Please add at least one photo or video.</p>
         <label class="drop" id="drop">
           <input type="file" id="picker" accept="image/*,video/*" multiple aria-label="Add photos or videos">
@@ -197,6 +200,11 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
         <div class="files" id="files"></div>
         <p class="count" id="count" aria-live="polite"></p>
         <p class="note" id="skipped" aria-live="polite"></p>
+      </div>
+
+      <div class="step" id="s-desc">
+        <div class="step-h"><h2><label for="desc">Description</label></h2><small>Optional. You can leave this empty.</small></div>
+        <textarea class="desc" id="desc" rows="4" maxlength="1000" placeholder="Type an optional description about the videos or photos you're going to send"></textarea>
       </div>
 
       <div class="send">
@@ -220,7 +228,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       <div class="t-thumbs" id="tThumbs"></div>
       <dl class="receipt" id="tReceipt"></dl>
       <div class="warn" id="tWarn"></div>
-      <button class="btn" type="button" id="againBtn">Send more photos</button>
+      <button class="btn" type="button" id="againBtn">Send more</button>
     </div>
   </section>
 
@@ -236,7 +244,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
   /* ===== settings ===== */
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz2dyy8hBSjv4Nzsqu74GVACDZ74XVoeOw5o3laNORSIloqpE30XlvZz4rB2W9HyWjr/exec'; // Google Apps Script web app (Maria's account)
   // [what Arorah sees, name of the Drive folder]. Folder names must match CONFIG.TOPICS in the Apps Script.
-  const TOPICS = [['Sound & Gong Therapy'],['9D Breathwork'],['The Frequency Spa'],['The Sanctuary Collection'],['The place','The sanctuary'],['Photos of me']];
+  const TOPICS = [['Sound & Gong Therapy'],['9D Breathwork'],['The Frequency Spa'],['The Sanctuary Collection'],['The place','The sanctuary'],['Photos of me'],['Random videos & photos','Something else']];
   const CHUNK_DIRECT = 8 * 1024 * 1024;   // multiples of 256 KB (Drive rule)
   const CHUNK_PROXY = 4 * 1024 * 1024;
   const MAX_FILE = 4 * 1024 * 1024 * 1024;
@@ -423,7 +431,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
     window.scrollTo(0, 0);
     // batch = one folder in Drive for this send (topic / date and time)
     const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    const meta = { topic:st.topic, label:st.label, batch };
+    const meta = { topic:st.topic, label:st.label, details:$('desc').value.trim(), batch };
     const todo = st.files.filter(it => it.state !== 'ok');
     const totalBytes = todo.reduce((a,b) => a + b.file.size, 0) || 1;
     let doneBytes = 0;
@@ -506,7 +514,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
     if (noteLost) warn.push('Your files are saved, but I may not see them straight away. Please message Maria to say you sent them.');
     $('tWarn').textContent = warn.join(' ');
     $('tWarn').classList.toggle('show', !!warn.length);
-    $('againBtn').textContent = failed ? 'Try the missing files again' : 'Send more photos';
+    $('againBtn').textContent = failed ? 'Try the missing files again' : 'Send more';
     $('againBtn').dataset.mode = failed ? 'retry' : 'new';
   }
 
@@ -520,7 +528,7 @@ footer .serif{font-size:27px;line-height:1.2;color:var(--plum)}
       return;
     }
     st.files.forEach(it => URL.revokeObjectURL(it.url));
-    st.files = []; st.topic = ''; st.label = '';
+    st.files = []; st.topic = ''; st.label = ''; $('desc').value = '';
     document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed','false'));
     $('skipped').textContent = ''; $('pBar').style.width = '0';
     renderFiles();
