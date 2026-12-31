@@ -858,8 +858,8 @@ Regular cleans keep the windows bright all year, so the view is always ready whe
 Would you like the same for your home? Call 0485 013 333 to book your clean.
 
 #cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w8-stijn',3)}),
- /* planned for Fri 1 Jan, not live yet (Maria, 31 Dec); takes the place of the fireworks photo in W8NOTPOSTED */
- C('carousel','Fri 1 Jan','img/w8-wrapped-1.jpg',`That's our 2026, wrapped. ✨
+ /* planned, not live yet (Maria, 31 Dec): Wrapped at 10 pm, then Happy New Year at 12 am */
+ C('carousel','Thu 31 Dec','img/w8-wrapped-1.jpg',`That's our 2026, wrapped. ✨
 
 Homes across the North Shore, Northern Beaches, Sutherland Shire and beyond. Windows, solar panels, and a lot of kind words along the way.
 
@@ -870,6 +870,13 @@ Here's to more bright, crystal clear windows in 2027. Happy New Year, Sydney. �
 Ready to start the year with a clear view? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaning #happynewyear #2026wrapped`,{slides:S('img/w8-wrapped',8)}),
+ C('photo','Fri 1 Jan','img/w8-new-year.jpg',`Happy New Year, Sydney. ✨
+
+Here's to a crystal clear 2027. Thank you for a wonderful year, we can't wait to see you again.
+
+From all of us at Cloud 9 Window Cleaning.
+
+#cloud9windowcleaning #sydneywindowcleaning #happynewyear #sydney`),
 ];
 /* made 25 Dec but NOT posted yet, kept here and not shown (Maria): move a post into W8 once it is live */
 const W8NOTPOSTED=[
@@ -911,13 +918,6 @@ Reviews like yours are the best way to end the year, and we can't wait to see yo
 Want clear glass for the new year? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
 
 #cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w8-reviews',4)}),
- C('photo','Fri 1 Jan','img/w8-new-year.jpg',`Happy New Year, Sydney. ✨
-
-Here's to a crystal clear 2027. Thank you for a wonderful year, we can't wait to see you again.
-
-From all of us at Cloud 9 Window Cleaning.
-
-#cloud9windowcleaning #sydneywindowcleaning #happynewyear #sydney`),
  C('carousel','Sat 2 Jan','img/w6-plans-1.jpg',`Clean windows, all year round. ✨
 
 Our maintenance plans keep your glass looking its best between visits.
@@ -1097,7 +1097,7 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 for(const p of [...NEXT,...DEC,...W5,...W6,...W7,...W8,...W9,...W10]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...W8].reverse().concat([...W7].reverse().slice(0,1)),
+ 'ig-dec':[...W8].reverse(),
  'ig-w9':[...W9].reverse().concat([...W8].reverse().slice(0,2)),
  'ig-w10':[...W10].reverse().concat([...W9].reverse().slice(0,1)),
  'ig-w7':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
