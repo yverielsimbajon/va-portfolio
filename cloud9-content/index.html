@@ -74,6 +74,7 @@ nav .links a:hover{color:var(--royal)}
 .cpr button.on span{background:#2F6BFF}
 .ov{position:relative}
 .prevlbl{position:absolute;left:calc(100%/3 + 1px);right:0;top:calc(200%/3 + 7%);display:flex;justify-content:center;pointer-events:none;z-index:2}
+.prevlbl.one{left:calc(200%/3 + 2px);top:calc(50% + 7%)}
 .prevlbl.row{position:static;grid-column:1/-1;padding:10px 0}
 .prevlbl span{background:#fff;color:var(--ink);font-size:clamp(11px,2.6vw,14px);font-weight:700;line-height:1;white-space:nowrap;padding:9px 16px;border-radius:30px;box-shadow:0 4px 14px rgba(15,37,71,.25)}
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:13px;color:var(--soft)}
@@ -208,7 +209,7 @@ body.li nav .links{visibility:hidden}
 <header class="hero" id="top"><div class="wrap">
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
-  <div class="date" id="hdate">Instagram posts up to December 31</div>
+  <div class="date" id="hdate">Instagram posts up to January 1</div>
 
 </div></header>
 <div class="platbar">
@@ -857,6 +858,18 @@ Regular cleans keep the windows bright all year, so the view is always ready whe
 Would you like the same for your home? Call 0485 013 333 to book your clean.
 
 #cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w8-stijn',3)}),
+ /* planned for Fri 1 Jan, not live yet (Maria, 31 Dec); takes the place of the fireworks photo in W8NOTPOSTED */
+ C('carousel','Fri 1 Jan','img/w8-wrapped-1.jpg',`That's our 2026, wrapped. ✨
+
+Homes across the North Shore, Northern Beaches, Sutherland Shire and beyond. Windows, solar panels, and a lot of kind words along the way.
+
+Thank you to every customer who trusted us with their home this year, and to our team for the care they put into every clean.
+
+Here's to more bright, crystal clear windows in 2027. Happy New Year, Sydney. 💙
+
+Ready to start the year with a clear view? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #happynewyear #2026wrapped`,{slides:S('img/w8-wrapped',8)}),
 ];
 /* made 25 Dec but NOT posted yet, kept here and not shown (Maria): move a post into W8 once it is live */
 const W8NOTPOSTED=[
@@ -1084,7 +1097,7 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 for(const p of [...NEXT,...DEC,...W5,...W6,...W7,...W8,...W9,...W10]){if(p.covers){const s=lsGet(p.coverKey),c=p.covers.find(x=>x[0]===s);if(c){p.img=c[1];if(p.slides)p.slides[0]=c[1]}}}
 const GRIDS={
- 'ig-dec':[...W8].reverse().concat([...W7].reverse().slice(0,2)),
+ 'ig-dec':[...W8].reverse().concat([...W7].reverse().slice(0,1)),
  'ig-w9':[...W9].reverse().concat([...W8].reverse().slice(0,2)),
  'ig-w10':[...W10].reverse().concat([...W9].reverse().slice(0,1)),
  'ig-w7':[...W7].reverse().concat([...W6].reverse().slice(0,2)),
@@ -1105,7 +1118,7 @@ function dayOf(g,i){return (SLOTDAY[g]&&SLOTDAY[g][i])||GRIDS[g][i].day}
 
 function renderGrid(id){
  const list=GRIDS[id];
- $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W8.length)?'<div class="prevlbl"><span>Previous week\'s posts</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
+ $('#'+id).innerHTML=HEAD+'<div class="ov">'+list.map((p,i)=>((id==='ig-dec'&&i===W8.length)?'<div class="prevlbl one"><span>Previous week</span></div>':'')+`<button class="tile" data-g="${id}" data-i="${i}" aria-label="Open post"><img src="${p.img}" alt="" loading="lazy" draggable="false">${ICO[p.type]}${p.covers?`<span class="cv">Pick cover</span>`:''}<span class="day">${dayOf(id,i)}</span></button>`).join('')+'</div>';
  $('#'+id).querySelectorAll('.tile').forEach(b=>{b.onclick=()=>openPost(b.dataset.g,+b.dataset.i)});
 }
 for(const id of Object.keys(GRIDS))renderGrid(id);
@@ -1529,7 +1542,7 @@ Proud of the crew. Swipe for a normal day on the job.
    nx.onclick=()=>tr.scrollTo({left:(cur()+1)*tr.clientWidth,behavior:'smooth'});}
  });
  });
- const show=v=>{document.querySelectorAll('.plat button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#v-ig').hidden=v!=='ig';$('#v-li').hidden=v!=='li';$('#hdate').textContent=v==='li'?'LinkedIn posts, December 28 to January 15':'Instagram posts up to December 31';document.body.classList.toggle('li',v==='li')};
+ const show=v=>{document.querySelectorAll('.plat button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#v-ig').hidden=v!=='ig';$('#v-li').hidden=v!=='li';$('#hdate').textContent=v==='li'?'LinkedIn posts, December 28 to January 15':'Instagram posts up to January 1';document.body.classList.toggle('li',v==='li')};
  document.querySelectorAll('.plat button').forEach(b=>b.onclick=()=>{show(b.dataset.v);history.replaceState(null,'',b.dataset.v==='li'?'#linkedin':location.pathname+location.search)});
  if(location.hash==='#linkedin')show('li');
 })();
