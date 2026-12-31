@@ -16,6 +16,11 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex, nofollow
 
+# Arorah's marketing plan (Love & Sound): private, but show the link preview
+/arorah-marketing-plan/*
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
 # Cloud 9 team upload page: private, but show the link preview
 /cloud9-content-upload/*
   ! X-Robots-Tag
