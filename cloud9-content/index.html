@@ -202,13 +202,13 @@ body.li nav .links{visibility:hidden}
 
 <nav><div class="wrap">
   <a href="#top"><img src="img/logo-blue.png" alt="Cloud 9 Window Cleaning"></a>
-  <div class="links"><a href="#next" hidden>This week</a><a href="#coming" hidden>Coming up</a><a href="#past">Past weeks</a></div>
+  <div class="links"><a href="#next">This week</a><a href="#coming" hidden>Coming up</a><a href="#past">Past weeks</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <img src="img/logo-white.png" alt="Cloud 9 Window Cleaning">
   <h1>Social media contents</h1>
-  <div class="date" id="hdate">Instagram posts up to December 27</div>
+  <div class="date" id="hdate">Instagram posts up to December 31</div>
 
 </div></header>
 <div class="platbar">
@@ -219,9 +219,9 @@ body.li nav .links{visibility:hidden}
 </div>
 
 <div id="v-ig">
-<!-- Instagram 28 Dec onwards is hidden for now (Maria, 28 Dec): remove "hidden" from #next, #coming and the two nav links to show it again -->
-<section id="next" hidden><div class="wrap">
-  <div class="caps" style="text-align:center">Instagram · Feed preview</div>
+<!-- #next shows only the posts already live this week (Maria, 31 Dec). Coming weeks stay hidden: remove "hidden" from #coming and its nav link to show them -->
+<section id="next"><div class="wrap">
+  <div class="caps" style="text-align:center">Instagram · This week, from December 28</div>
   <p class="lead" style="text-align:center;margin:8px auto 0">Click each photo to see the post with its caption.</p>
   <div class="ig" id="ig-dec"></div>
   <div class="legend">
@@ -819,8 +819,47 @@ Ready for yours? Book your clean today: 0485 013 333 or cloud9windowcleaning.com
 
 #cloud9windowcleaning #sydneywindowcleaning #windowcleaning #glassbalustrade`,{video:'img/reel-waterfront.mp4?v=2'}),
 ];
-/* ---------- main week: 28 Dec to 3 Jan (added 25 Dec) ---------- */
+/* ---------- this week: 28 Dec to 3 Jan. ONLY what is really live on Instagram (checked 31 Dec, Maria) ---------- */
 const W8=[
+ C('reel','Mon 28 Dec','img/reel-beach-house.jpg',`Dirty windows? We're on our way. 🌊
+
+This black beach house looks straight out over the dunes to the ocean. Big glass, and an even bigger view.
+
+Glass, frames, tracks and sills are all part of our 4-in-1 clean, so the whole window gets looked after.
+
+Is your view ready for summer? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #beachhouse #cleanwindows`,{video:'img/reel-beach-house.mp4'}),
+ C('reel','Tue 29 Dec','img/reel-spot-the-glass.jpg',`Can you spot the glass? 👀
+
+That's the goal with every pool fence we clean. You see the sky, you see the pool, and the glass just disappears.
+
+We clean glass pool fences and balustrades across the North Shore, Northern Beaches, Sutherland Shire and beyond.
+
+Is your pool fence this clear? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #poolfence #glasspoolfence #sydneywindowcleaning`,{video:'img/reel-spot-the-glass.mp4'}),
+ C('reel','Wed 30 Dec','img/reel-reviews-montage.jpg',`We cleaned their windows. Then they posted this. ⭐
+
+These are all real Google reviews, with the photos our customers posted themselves. High windows, solar panels, pool glass, and one very satisfying before and after.
+
+Thank you Sophia, Lionel, Tony, Sam, YUI, James and both our Denises. The team loves reading these.
+
+Want to see through your windows again too? Book your clean: 0485 013 333 or cloud9windowcleaning.com.au
+
+#cloud9windowcleaning #sydneywindowcleaning #googlereviews #cleanwindows`,{video:'img/reel-reviews-montage.mp4'}),
+ C('carousel','Thu 31 Dec','img/w8-stijn-1.jpg',`Clear glass, happy home. 💙
+
+Thank you, Stijn, for the kind words. It's a joy to look after a home like yours, and we can't wait to see you again at the next clean.
+
+Regular cleans keep the windows bright all year, so the view is always ready when you are.
+
+Would you like the same for your home? Call 0485 013 333 to book your clean.
+
+#cloud9windowcleaning #sydneywindowcleaner #googlereviews #cleanwindows`,{slides:S('img/w8-stijn',3)}),
+];
+/* made 25 Dec but NOT posted yet, kept here and not shown (Maria): move a post into W8 once it is live */
+const W8NOTPOSTED=[
  C('reel','Mon 28 Dec','img/reel-before-after.jpg',`Before. After. ✨
 
 Skylights, solar panels, windows, pool fence glass, and the frames, tracks and sills too.
@@ -1490,7 +1529,7 @@ Proud of the crew. Swipe for a normal day on the job.
    nx.onclick=()=>tr.scrollTo({left:(cur()+1)*tr.clientWidth,behavior:'smooth'});}
  });
  });
- const show=v=>{document.querySelectorAll('.plat button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#v-ig').hidden=v!=='ig';$('#v-li').hidden=v!=='li';$('#hdate').textContent=v==='li'?'LinkedIn posts, December 28 to January 15':'Instagram posts up to December 27';document.body.classList.toggle('li',v==='li')};
+ const show=v=>{document.querySelectorAll('.plat button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#v-ig').hidden=v!=='ig';$('#v-li').hidden=v!=='li';$('#hdate').textContent=v==='li'?'LinkedIn posts, December 28 to January 15':'Instagram posts up to December 31';document.body.classList.toggle('li',v==='li')};
  document.querySelectorAll('.plat button').forEach(b=>b.onclick=()=>{show(b.dataset.v);history.replaceState(null,'',b.dataset.v==='li'?'#linkedin':location.pathname+location.search)});
  if(location.hash==='#linkedin')show('li');
 })();
