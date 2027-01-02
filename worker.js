@@ -68,6 +68,52 @@ const blockedHtml = (html) => new Response(html, {
   headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
 });
 const lockedPage = (next, wrong) => blockedPage(next, wrong, "Thank you for viewing", "Thank you for viewing", "");
+// Arorah's marketing plan (Maria, 2027-01-02): the page, its photos and its videos open only with its own password.
+// Kept as SHA-256 of "arorah-plan|<password>|<STATS_KEY>". Capital letters and spaces around the password don't matter.
+// Maria's own cookie does not skip it, so she sees the same page as Arorah. Only the link preview files stay open.
+const PLAN_PATH = "/arorah-marketing-plan";
+const PLAN_COOKIE = "__plan";
+const PLAN_PW_HASH = "e4a29dbcafd6616d77d501f2ff9c4d01034a94ac72266641fe5b0f7fd1b29332";
+const PLAN_OPEN_FILES = new Set(["og.jpg", "icon.png", "logo-ivory.png"].map((f) => PLAN_PATH + "/img/" + f));
+const isPlanPath = (pathname) => {
+  let p = pathname;
+  try { p = decodeURIComponent(p); } catch {}
+  p = p.replace(/[\\/]+/g, "/").toLowerCase();
+  return p === PLAN_PATH || p.startsWith(PLAN_PATH + "/");
+};
+const isPlanPassword = async (pw, env) => !!pw && !!env.STATS_KEY && (await sha("arorah-plan|" + pw.trim().toLowerCase() + "|" + env.STATS_KEY)) === PLAN_PW_HASH;
+// Changing the password also changes this token, so everyone is asked again
+const planToken = async (env) => (env.STATS_KEY ? await sha("plan-cookie|" + PLAN_PW_HASH + "|" + env.STATS_KEY) : "");
+const planPage = (wrong) => `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#20182B"><title>Marketing Plan | Love &amp; Sound Therapies</title><meta property="og:title" content="Marketing Plan, January and February 2027"><meta property="og:description" content="For Arorah, from Maria."><meta property="og:site_name" content="Love &amp; Sound Therapies"><meta property="og:image" content="https://themariaoffice.com${PLAN_PATH}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:url" content="https://themariaoffice.com${PLAN_PATH}/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${PLAN_PATH}/img/icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,400&family=Poppins:wght@400;500&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 22px;background:#20182B;color:#F7F3EC;font:400 20px/1.5 Poppins,system-ui,sans-serif;text-align:center}main{width:min(420px,100%)}img{width:120px;height:auto;margin:0 auto 24px;display:block}h1{font:400 64px/1 'Noto Serif Display',Georgia,serif;font-stretch:62.5%;letter-spacing:-.01em;margin-bottom:28px}label{display:block;margin-bottom:12px}input[name=pw]{width:100%;min-height:60px;padding:12px 16px;border:1px solid #C6A4DF;background:#F7F3EC;color:#20182B;font:inherit;font-size:22px;text-align:center}button{width:100%;min-height:60px;margin-top:14px;border:0;background:#C6A4DF;color:#20182B;font:inherit;font-weight:500;cursor:pointer}:focus-visible{outline:3px solid #E7DCEC;outline-offset:3px}.show{display:flex;gap:10px;align-items:center;justify-content:center;margin:18px 0 0;font-size:18px;min-height:44px}.show input{width:22px;height:22px;accent-color:#C6A4DF}.wrong{margin-bottom:16px;color:#E7DCEC;font-weight:500}</style></head><body><main><img src="${PLAN_PATH}/img/logo-ivory.png" alt="Love &amp; Sound Therapies"><h1>Marketing Plan</h1>${wrong ? '<p class="wrong" role="alert">That password is not right. Please try again.</p>' : ""}<form method="post" action="${PLAN_PATH}/"><label for="pw">Please type the password</label><input id="pw" type="password" name="pw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><label class="show"><input type="checkbox" onclick="document.getElementById('pw').type=this.checked?'text':'password'">Show password</label><button type="submit">Open</button></form></main></body></html>`;
+// 200 (not 401) so WhatsApp and Messenger still show the link preview
+const planHtml = (wrong) => new Response(planPage(wrong), {
+  headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+});
+// Returns the password page (or the answer to a typed password), or null when the visitor may see the plan
+async function planGate(request, env, pathname) {
+  if (!isPlanPath(pathname) || PLAN_OPEN_FILES.has(pathname)) return null;
+  if (request.method === "POST") {
+    let pw = "";
+    try { pw = String((await request.formData()).get("pw") || ""); } catch {}
+    if (await isPlanPassword(pw, env)) {
+      return new Response(null, {
+        status: 303,
+        headers: {
+          Location: PLAN_PATH + "/", "cache-control": "no-store",
+          "Set-Cookie": `${PLAN_COOKIE}=${await planToken(env)}; Max-Age=15552000; Path=${PLAN_PATH}; Secure; HttpOnly; SameSite=Lax`,
+        },
+      });
+    }
+    await new Promise((r) => setTimeout(r, 1500)); // slows down guessing
+    return planHtml(true);
+  }
+  const t = await planToken(env);
+  if (t && cookieValue(request, PLAN_COOKIE) === t) return null;
+  return (request.headers.get("accept") || "").includes("text/html") || /\/$|\.html$|plan$/i.test(pathname)
+    ? planHtml(false)
+    : new Response(null, { status: 403, headers: { "cache-control": "no-store" } });
+}
 const withMe = (path) =>path + (path.includes("?") ? "&" : "?") + "me=1";
 
 const sha = async (text) => {
@@ -223,6 +269,8 @@ export default {
     if (isLockedPath(pathname + search) && !(await isOwnerCookie(request, env))) {
       return blockedHtml(lockedPage(pathname + search, false));
     }
+    const plan = await planGate(request, env, pathname);
+    if (plan) return plan;
     if (pathname === "/api/e") return recordEvent(request, env, ctx);
     // Home page: hidden from Google, but keep link previews (_headers can't change the header on "/")
     if (pathname === "/") {
