@@ -8,6 +8,8 @@ const EVENT_TYPES = new Set(["visit", "print", "save", "rclick", "copy", "drag",
 const NOISY = /bot|crawl|spider|preview|facebookexternalhit|whatsapp|slurp|headless|lighthouse|monitor/i;
 const TTL = 60 * 60 * 24 * 180;
 const PUSH_TYPES = { print: "Print attempt", save: "Save attempt", printscreen: "PrintScreen pressed" };
+// Client pages that also push a phone alert on every visit, not only the resumes (Maria, 2027-01-02: Kiddie Angels logo options)
+const VISIT_ALERTS = [["/kiddie-angels-logos/", "Kiddie Angels logo page opened"]];
 
 // Blocked visitors (Maria, 2026-11-25): nobody in the Philippines may open any page (home, portfolio,
 // booking, every resume, now and future), except Maria's own browsers and her home WiFi. Her browsers carry the owner
@@ -114,6 +116,51 @@ async function planGate(request, env, pathname) {
     ? planHtml(false)
     : new Response(null, { status: 403, headers: { "cache-control": "no-store" } });
 }
+// Kiddie Angels logo options (Maria, 2027-01-02): the page and its pictures open only with their own password.
+// Kept as SHA-256 of "kiddie-logos|<password>|<STATS_KEY>". Capital letters and spaces don't matter.
+// Maria's own cookie does not skip it, so she sees what Judy and Annie see. Only the link preview picture stays open.
+const LOGOS_PATH = "/kiddie-angels-logos";
+const LOGOS_COOKIE = "__kalogos";
+const LOGOS_PW_HASH = "d484732003cd760e6b1dff6897d06d6dd0d6f8152d50b756622d75be93fc6144";
+const isLogosPath = (pathname) => {
+  let p = pathname;
+  try { p = decodeURIComponent(p); } catch {}
+  p = p.replace(/[\\/]+/g, "/").toLowerCase();
+  return p === LOGOS_PATH || p.startsWith(LOGOS_PATH + "/");
+};
+const isLogosPassword = async (pw, env) => !!pw && !!env.STATS_KEY && (await sha("kiddie-logos|" + pw.replace(/\s+/g, "").toLowerCase() + "|" + env.STATS_KEY)) === LOGOS_PW_HASH;
+// Changing the password also changes this token, so everyone is asked again
+const logosToken = async (env) => (env.STATS_KEY ? await sha("kiddie-logos-cookie|" + LOGOS_PW_HASH + "|" + env.STATS_KEY) : "");
+const logosPage = (wrong) => `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#08515E"><title>Kiddie Angels Logo Options | The Maria Office</title><meta property="og:title" content="Kiddie Angels Logo Options"><meta property="og:description" content="For Judy and Annie. Designed by The Maria Office."><meta property="og:site_name" content="The Maria Office"><meta property="og:image" content="https://themariaoffice.com${LOGOS_PATH}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:url" content="https://themariaoffice.com${LOGOS_PATH}/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/images/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;justify-items:center;padding:32px 22px 28px;background:#08515E;color:#fff;font:400 18px/1.55 Poppins,system-ui,sans-serif;text-align:center}main{width:min(460px,100%);align-self:center}.m{width:88px;height:88px;margin:0 auto 30px;border-radius:50%;background:#fff;display:grid;place-items:center}.m img{width:64px;height:auto}h1{font-weight:600;font-size:clamp(38px,9vw,56px);line-height:1.08;letter-spacing:-.02em}h1+p{margin:16px 0 36px;color:#D3EAED;font-size:20px}label{display:block;margin-bottom:10px;font-weight:500}input[name=pw]{width:100%;min-height:60px;padding:12px 18px;border:0;border-radius:14px;background:#fff;color:#173042;font:inherit;font-size:20px;text-align:center}button{width:100%;min-height:60px;margin-top:12px;border:0;border-radius:14px;background:#FFC21F;color:#173042;font:inherit;font-weight:600;font-size:19px;cursor:pointer}button:hover{background:#FFD057}:focus-visible{outline:3px solid #fff;outline-offset:3px}.show{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0 0;min-height:44px;font-weight:400;font-size:16px;color:#D3EAED}.show input{width:20px;height:20px;accent-color:#FFC21F}.wrong{margin-bottom:16px;font-weight:500;color:#FFE08A}footer{padding-top:28px;font-size:15px;color:#D3EAED}</style></head><body><main><div class="m"><img src="/images/logo.png" alt=""></div><h1>Kiddie Angels Logo Options</h1><p>Prepared for Judy and Annie</p>${wrong ? '<p class="wrong" role="alert">That password is not right. Please try again.</p>' : ""}<form method="post"><label for="pw">Please type your password</label><input id="pw" type="password" name="pw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="submit">View the logos</button><label class="show"><input type="checkbox" onclick="document.getElementById('pw').type=this.checked?'text':'password'">Show password</label></form></main><footer>Designed by The Maria Office</footer></body></html>`;
+// 200 (not 401) so WhatsApp and Messenger still show the link preview
+const logosHtml = (wrong) => new Response(logosPage(wrong), {
+  headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+});
+// Returns the password page (or the answer to a typed password), or null when the visitor may see the logos
+async function logosGate(request, env, pathname) {
+  if (!isLogosPath(pathname) || pathname === LOGOS_PATH + "/img/og.jpg") return null;
+  if (request.method === "POST") {
+    let pw = "";
+    try { pw = String((await request.formData()).get("pw") || ""); } catch {}
+    if (await isLogosPassword(pw, env)) {
+      return new Response(null, {
+        status: 303,
+        headers: {
+          Location: LOGOS_PATH + "/" + (new URL(request.url).searchParams.get("me") === "1" ? "?me=1" : ""), "cache-control": "no-store",
+          "Set-Cookie": `${LOGOS_COOKIE}=${await logosToken(env)}; Max-Age=15552000; Path=${LOGOS_PATH}; Secure; HttpOnly; SameSite=Lax`,
+        },
+      });
+    }
+    await new Promise((r) => setTimeout(r, 1500)); // slows down guessing
+    return logosHtml(true);
+  }
+  const t = await logosToken(env);
+  if (t && cookieValue(request, LOGOS_COOKIE) === t) return null;
+  return (request.headers.get("accept") || "").includes("text/html") || /\/$|\.html$|logos$/i.test(pathname)
+    ? logosHtml(false)
+    : new Response(null, { status: 403, headers: { "cache-control": "no-store" } });
+}
 const withMe = (path) =>path + (path.includes("?") ? "&" : "?") + "me=1";
 
 const sha = async (text) => {
@@ -148,7 +195,7 @@ async function recordEvent(request, env, ctx) {
   const key = "e:" + String(9999999999999 - ev.ts).padStart(13, "0") + ":" + vid + t + Math.random().toString(36).slice(2, 6);
   await env.EVENTS.put(key, "1", { metadata: ev, expirationTtl: TTL });
 
-  const title = t === "visit" ? (path.startsWith("/cv/") ? "Resume visit" : null) : PUSH_TYPES[t];
+  const title = t === "visit" ? (path.startsWith("/cv/") ? "Resume visit" : VISIT_ALERTS.find(([p]) => path.startsWith(p))?.[1] || null) : PUSH_TYPES[t];
   if (title && env.NTFY_TOPIC) {
     const dedupe = "n:" + vid + t + path;
     if (!(await env.EVENTS.get(dedupe))) {
@@ -271,6 +318,8 @@ export default {
     }
     const plan = await planGate(request, env, pathname);
     if (plan) return plan;
+    const logos = await logosGate(request, env, pathname);
+    if (logos) return logos;
     if (pathname === "/api/e") return recordEvent(request, env, ctx);
     // Home page: hidden from Google, but keep link previews (_headers can't change the header on "/")
     if (pathname === "/") {

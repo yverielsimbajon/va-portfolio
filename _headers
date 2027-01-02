@@ -21,6 +21,11 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex, nofollow
 
+# Kiddie Angels logo options for Judy and Annie: private, but show the link preview
+/kiddie-angels-logos/*
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, nofollow
+
 # Cloud 9 team upload page: private, but show the link preview
 /cloud9-content-upload/*
   ! X-Robots-Tag
