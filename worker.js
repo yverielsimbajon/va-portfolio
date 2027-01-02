@@ -32,7 +32,7 @@ const isOwnerKey = async (key) => !!key && (await sha(key)) === OWNER_HASH;
 // Maria's home WiFi (Maria, 2026-11-26): any device on it gets through without the cookie.
 // Kept as SHA-256 of "<public IP>|<STATS_KEY secret>" so her home IP is not readable in this public repo.
 // If her WiFi's public IP changes (router restart), make the new hash the same way and replace it here.
-const OWNER_IP_HASHES = new Set(["fedc328e7bad963b314e36a804c77a46392b378f0eaf198bfb9df283ad22e151", "622fbea19cacc6b775032435248b4c300673012ed81f0716d33373b485ca28cc"]);
+const OWNER_IP_HASHES = new Set(["5b3fccee19a1ddcb6af712f4970d2256129293ed98c7d05f4e130a9199a8647c", "fedc328e7bad963b314e36a804c77a46392b378f0eaf198bfb9df283ad22e151", "622fbea19cacc6b775032435248b4c300673012ed81f0716d33373b485ca28cc"]);
 const isOwnerIp = async (ip, env) => !!ip && !!env.STATS_KEY && OWNER_IP_HASHES.has(await sha(ip + "|" + env.STATS_KEY));
 // Maria's password (Maria, 2026-12-03): the blocked page has a small password box, so she can let any
 // browser in by typing it instead of opening the unlock link. Kept as SHA-256 of "pw|<password>|<STATS_KEY>"
